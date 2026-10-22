@@ -1,0 +1,2416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="BUSM 371-02 final review: 48 topics, 126 flashcards, and a 216-question quiz with microtests and full tests.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='4' fill='%23F4B400'/%3E%3Ccircle cx='9' cy='16' r='3' fill='%23121C27'/%3E%3C/svg%3E">
+<title>BUSM 371 Study Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}[hidden]{display:none!important}img{max-width:100%}
+
+/* Layout: sticky toolbar band; Review = index rail + stacked topic sheets; Flashcards and Quiz = one centered working column.
+   Identity: warehouse stock tags (safety-yellow № labels) on cool steel-grey paper. */
+:root{
+  --bg:#ECEFF3; --surface:#FFFFFF; --surface-2:#F4F6F9; --ink:#121C27; --ink-2:#47566A; --ink-3:#768498; --line:#D2D9E2;
+  --mark:#F4B400; --mark-ink:#1B1500; --mark-soft:#FFF3CC;
+  --btn:#121C27; --btn-ink:#FFFFFF; --focus:#1D5FD1;
+  --ok:#1C7C4E; --ok-soft:#E2F2E9; --bad:#B8322A; --bad-soft:#FBE6E4; --on-sem:#FFFFFF;
+  --shadow:0 1px 0 rgba(18,28,39,.04),0 10px 28px -16px rgba(18,28,39,.28);
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1218; --surface:#141D27; --surface-2:#1A2531; --ink:#E6ECF2; --ink-2:#A2B0BF; --ink-3:#728193; --line:#283748;
+  --mark:#F6C343; --mark-ink:#1B1500; --mark-soft:#33290C;
+  --btn:#E6ECF2; --btn-ink:#0C1218; --focus:#7FB0FF;
+  --ok:#4CC38A; --ok-soft:#10301F; --bad:#F2766C; --bad-soft:#3A1614; --on-sem:#0C1218;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C1218; --surface:#141D27; --surface-2:#1A2531; --ink:#E6ECF2; --ink-2:#A2B0BF; --ink-3:#728193; --line:#283748;
+  --mark:#F6C343; --mark-ink:#1B1500; --mark-soft:#33290C;
+  --btn:#E6ECF2; --btn-ink:#0C1218; --focus:#7FB0FF;
+  --ok:#4CC38A; --ok-soft:#10301F; --bad:#F2766C; --bad-soft:#3A1614; --on-sem:#0C1218;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.eyebrow{margin:0 0 8px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{margin:0;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:12px 0 0;max-width:62ch;color:var(--ink-2);font-size:16px}
+kbd{font-family:var(--f-mono);font-size:11px;padding:1px 5px;border-radius:4px;border:1px solid currentColor;opacity:.6}
+
+/* Top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.code{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;background:var(--mark);color:var(--mark-ink);padding:4px 8px;border-radius:4px}
+.tabs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.tab{appearance:none;border:0;background:transparent;color:var(--ink-2);font-weight:600;font-size:14px;line-height:1;padding:9px 14px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:var(--btn);color:var(--btn-ink)}
+.tab .count{font-family:var(--f-mono);font-size:11px;font-weight:500;opacity:.65}
+@media (max-width:640px){.tabs{margin-left:0;width:100%}.tab{flex:1;justify-content:center;padding:10px 6px}}
+main.wrap{padding-block:28px 72px}
+
+/* Buttons, chips, fields */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;line-height:1.2;padding:10px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+.btn:hover:not(:disabled){border-color:var(--ink-3)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btn.primary:hover:not(:disabled){border-color:var(--btn);opacity:.9}
+.btn.sm{padding:7px 11px;font-size:13px}
+.btn.lg{padding:14px 20px;font-size:16px}
+.btn.ghost{background:transparent}
+.btn.armed{border-color:var(--bad);color:var(--bad)}
+.chip{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-family:var(--f-mono);font-weight:500;font-size:12.5px;line-height:1.2;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.chip b{font-weight:600;background:var(--bad-soft);color:var(--bad);border-radius:999px;padding:1px 7px}
+.field{display:grid;gap:6px;min-width:0}
+.field>span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+select,.search{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:14px;max-width:100%}
+select{padding-right:8px;cursor:pointer}
+.search{width:100%}
+.search::placeholder{color:var(--ink-3)}
+.tag{display:inline-block;font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.04em;background:var(--mark);color:var(--mark-ink);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.flag{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
+
+/* ---------- Review ---------- */
+.hero{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.hero>div:first-child{flex:1 1 520px;min-width:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.review-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);max-height:calc(100vh - 100px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.rail-group{margin:18px 0 6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.rail-group:first-child{margin-top:0}
+.rail-list{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.rail-link{appearance:none;width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:baseline;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;font-size:13.5px;line-height:1.3;color:var(--ink-2);cursor:pointer}
+.rail-link:hover{background:var(--surface);color:var(--ink)}
+.rail-link.active{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.rail-n{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mark);align-self:center}
+.rv-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.rv-tools .search{flex:1 1 240px;width:auto}
+.jump{display:none;flex:1 1 100%}
+.jump select{width:100%}
+.rv-status{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.topics{display:grid;gap:16px}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 26px;scroll-margin-top:96px;min-width:0}
+.topic-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:12px}
+.topic-head h2{margin:0;font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;flex:1 1 auto;min-width:0}
+.meaning{margin:0 0 16px;font-size:17px;line-height:1.5;max-width:68ch}
+.formula{margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--ink-3);font-family:var(--f-mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
+.points{margin:0 0 16px;padding-left:20px;display:grid;gap:7px;max-width:74ch}
+.points li::marker{color:var(--ink-3)}
+.points.steps{list-style:none;padding-left:0;gap:0;border-top:1px solid var(--line)}
+.points.steps li{padding:7px 2px;border-bottom:1px solid var(--line)}
+.quote{margin:0 0 16px;padding:14px 18px;border-radius:8px;background:var(--surface-2);font-family:var(--f-display);font-weight:650;font-size:17px;line-height:1.4;max-width:70ch}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.note{border-radius:8px;padding:12px 14px;background:var(--surface-2);min-width:0}
+.note p{margin:0}
+.note.reminder{background:var(--mark-soft);box-shadow:inset 0 0 0 1px var(--mark)}
+.note-label{display:block;margin-bottom:4px;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.note.reminder .note-label{color:var(--ink)}
+.topic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0 0 16px}
+.shapes figure{margin:0;padding:12px 8px;border-radius:8px;background:var(--surface-2);text-align:center;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.shapes svg{width:64px;height:38px;display:block;margin:0 auto 6px}
+.shapes svg *{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.shapes svg .line{fill:none}
+.shapes b{display:block;color:var(--ink)}
+.sheet{margin-top:40px;scroll-margin-top:96px}
+.sheet h2{margin:0 0 14px;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:28px;letter-spacing:-.015em}
+.memory{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.memory-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:11px 18px;border-bottom:1px solid var(--line)}
+.memory-row:last-child{border-bottom:0}
+.memory-row dt{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--ink-2);padding-top:2px}
+.memory-row dd{margin:0;font-weight:500}
+.quotes{columns:3 260px;column-gap:14px}
+.qcell{break-inside:avoid;margin:0 0 14px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qcell p{margin:6px 0 10px;font-family:var(--f-display);font-weight:650;font-size:17px;line-height:1.35}
+.qcell cite{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.empty{padding:32px;text-align:center;color:var(--ink-2);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+@media (max-width:900px){
+  .review-grid{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .jump{display:block}
+  .topic,.sheet{scroll-margin-top:140px}
+}
+@media (max-width:560px){
+  .topic{padding:18px 16px}
+  .memory-row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+
+/* ---------- Flashcards ---------- */
+.col{max-width:780px;margin:0 auto;display:grid;gap:18px}
+.sec-head{padding-bottom:4px}
+.fc-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fc-toolbar .field{flex:1 1 260px}
+.fc-toolbar select{width:100%}
+.fc-count{margin-left:auto;font-family:var(--f-mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;padding-bottom:10px}
+.fc-stage{perspective:1800px}
+.fc-card{appearance:none;display:grid;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.2,1);border-radius:16px}
+.fc-card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;gap:14px;min-height:340px;padding:46px 32px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative}
+.face::before{content:"";position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 1px var(--line)}
+.face.back{transform:rotateY(180deg);border-top:6px solid var(--mark)}
+.face-label{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-3)}
+.face-label .known{color:var(--ok);font-weight:600}
+.face-text{margin:auto 0;font-family:var(--f-display);font-stretch:108%;font-weight:750;font-size:clamp(22px,3.6vw,32px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.face.back .face-text{font-family:var(--f-body);font-stretch:100%;font-weight:500;font-size:clamp(18px,2.6vw,22px);line-height:1.45;letter-spacing:0;text-wrap:pretty}
+.face-hint{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.fc-controls{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px}
+.fc-controls .btn{padding:13px 16px}
+.fc-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.fc-progress p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.linkbtn{appearance:none;border:0;background:none;padding:4px 0;font-size:13px;color:var(--ink-3);text-decoration:underline;cursor:pointer}
+.linkbtn.armed{color:var(--bad)}
+.hint{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--ink-3);text-align:center}
+.fc-done{display:grid;gap:14px;justify-items:start;min-height:340px;align-content:center;padding:32px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fc-done h2{margin:0;font-family:var(--f-display);font-stretch:112%;font-weight:850;font-size:28px}
+.fc-done p{margin:0;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){
+  .face{min-height:300px;padding:42px 20px 20px}
+  .fc-controls{grid-template-columns:1fr 1fr}
+  .fc-controls #fc-prev{order:3}.fc-controls #fc-next{order:4}
+}
+@media (prefers-reduced-motion:reduce){.fc-card,.meter span,.btn{transition:none}}
+
+/* ---------- Quiz ---------- */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mode{appearance:none;display:grid;gap:10px;align-content:start;text-align:left;padding:20px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer}
+.mode:hover{border-color:var(--ink-3)}
+.mode[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),var(--shadow)}
+.mode-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mode-name{font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:22px}
+.mode-num{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:40px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mode-desc{color:var(--ink-2);font-size:14.5px}
+.mode-meta{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.setup-row{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
+.setup-row .field:first-child{flex:1 1 280px}
+.setup-row select{width:100%}
+.lengths{display:flex;flex-wrap:wrap;gap:6px}
+.lengths .chip{padding:10px 14px}
+.history{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.history h2{margin:0 0 10px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.history ol{list-style:none;margin:0;padding:0;display:grid}
+.history li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.history li:first-child{border-top:0}
+.history .pct{font-family:var(--f-mono);font-weight:600;min-width:4ch;text-align:right}
+.history .when{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.qz-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.pill{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--btn);color:var(--btn-ink)}
+.qz-pos,.qz-score{font-family:var(--f-mono);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.qz-score{color:var(--ok);font-weight:600}
+.qz-head .btn{margin-left:auto}
+.pips{display:flex;gap:3px}
+.pip{flex:1 1 0;min-width:0;height:6px;border-radius:3px;background:var(--line)}
+.pip.cur{background:var(--ink-3)}
+.pip.ok{background:var(--ok)}
+.pip.bad{background:var(--bad)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);min-width:0}
+.q-topic{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--ink-2)}
+.q-text{margin:14px 0 20px;font-family:var(--f-display);font-stretch:104%;font-weight:750;font-size:clamp(20px,2.8vw,26px);line-height:1.25;letter-spacing:-.005em;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:500;font-size:15.5px;line-height:1.45;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--ink-2);background:var(--surface-2)}
+.opt:disabled{cursor:default}
+.key{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--f-mono);font-size:13px;font-weight:600}
+.opt-text{padding-top:3px}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .key{background:var(--ok);border-color:var(--ok);color:var(--on-sem)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .key{background:var(--bad);border-color:var(--bad);color:var(--on-sem)}
+.opt.is-dim{opacity:.5}
+.feedback{margin-top:18px;padding:16px;border-radius:12px;display:grid;gap:10px;background:var(--surface-2)}
+.feedback.ok{background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok)}
+.fb-title{margin:0;font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:19px}
+.feedback.ok .fb-title{color:var(--ok)}
+.feedback.bad .fb-title{color:var(--bad)}
+.fb-why{margin:0;max-width:66ch}
+.fb-block{padding:12px 14px;border-radius:10px;background:var(--surface)}
+.fb-block.bad{box-shadow:inset 0 0 0 1px var(--bad)}
+.fb-block.ok{box-shadow:inset 0 0 0 1px var(--ok)}
+.fb-label{display:block;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.fb-block.bad .fb-label{color:var(--bad)}
+.fb-block.ok .fb-label{color:var(--ok)}
+.fb-ans{margin:4px 0 4px;font-weight:700}
+.fb-actions{display:flex;justify-content:flex-end;padding-top:4px}
+.result-head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:24px 26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.big-score{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(56px,10vw,92px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big-score span{font-size:.42em;color:var(--ink-3);letter-spacing:0}
+.verdict{font-size:clamp(22px,3vw,30px)}
+.result-pct{margin:8px 0 0;font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.sub{margin:10px 0 0;font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:20px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px}
+.misses{display:grid;gap:12px}
+.miss{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;min-width:0}
+.miss h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.3}
+@media (max-width:560px){.qcard{padding:18px 16px}.result-head{padding:20px 16px}}
+</style>
+</head>
+<body>
+
+<header class="topbar"><div class="wrap">
+  <div class="brand"><span class="code">BUSM 371</span><span>Study Kit</span></div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab" data-tab="review">Review <span class="count" id="c-topics"></span></button>
+    <button class="tab" data-tab="flashcards">Flashcards <span class="count" id="c-cards"></span></button>
+    <button class="tab" data-tab="quiz">Quiz <span class="count" id="c-qs"></span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="view-review" aria-label="Review">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">BUSM 371-02 · Final review</p>
+        <h1>The whole review sheet, in your professor’s order</h1>
+        <p class="lede">Topics 1–34 follow the original review list (No. 35 was left blank). Topics 36–49 come from the other slides, readings and class discussions. Yellow dots and <span class="flag">On the test</span> mark what was called out in class.</p>
+        <ul class="stats" id="rv-stats"></ul>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" data-start="micro">Start a microtest</button>
+        <button class="btn" data-tab="flashcards">Study flashcards</button>
+      </div>
+    </div>
+    <div class="review-grid">
+      <aside class="rail" aria-label="Topic index"><nav id="rv-index"></nav></aside>
+      <div>
+        <div class="rv-tools">
+          <input class="search" id="rv-search" type="search" placeholder="Search topics, terms, quotes…" aria-label="Search topics">
+          <button class="chip" id="rv-exam" aria-pressed="false">On the test only</button>
+          <label class="jump"><select id="rv-jump" aria-label="Jump to topic"></select></label>
+        </div>
+        <p class="rv-status" id="rv-status" hidden></p>
+        <div class="topics" id="rv-topics"></div>
+        <div class="empty" id="rv-empty" hidden>No topics match that search. Try a shorter word, like “SCOR” or “cost”.</div>
+        <section class="sheet" id="rv-memory">
+          <p class="eyebrow">Last look before the exam</p>
+          <h2>Fast memory sheet</h2>
+          <dl class="memory" id="rv-memory-list"></dl>
+        </section>
+        <section class="sheet" id="rv-quotes">
+          <p class="eyebrow">Memorize the exact wording</p>
+          <h2>Quote wall</h2>
+          <div class="quotes" id="rv-quote-list"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-flashcards" aria-label="Flashcards" hidden>
+    <div class="col">
+      <div class="sec-head">
+        <p class="eyebrow">Flashcards</p>
+        <h1>Flip it, then sort it</h1>
+        <p class="lede">Say the answer out loud before you flip. Mark each card so you can come back to just the ones you’re still learning.</p>
+      </div>
+      <div class="fc-toolbar">
+        <label class="field"><span>Deck</span><select id="fc-scope"></select></label>
+        <button class="btn" id="fc-shuffle" aria-pressed="false">Shuffle: off</button>
+        <span class="fc-count" id="fc-count"></span>
+      </div>
+      <div class="fc-stage" id="fc-stage"></div>
+      <div class="fc-controls" id="fc-controls">
+        <button class="btn" id="fc-prev" aria-label="Previous card">← Prev</button>
+        <button class="btn" id="fc-learning">Still learning <kbd>1</kbd></button>
+        <button class="btn primary" id="fc-known">Got it <kbd>2</kbd></button>
+        <button class="btn" id="fc-next" aria-label="Next card">Next →</button>
+      </div>
+      <div class="fc-progress">
+        <div class="meter"><span id="fc-meter"></span></div>
+        <p id="fc-progress-text"></p>
+        <button class="linkbtn" id="fc-reset">Reset marks</button>
+      </div>
+      <p class="hint">Space flips · ← → move · 1 still learning · 2 got it</p>
+    </div>
+  </section>
+
+  <section id="view-quiz" aria-label="Quiz" hidden>
+    <div class="col" id="qz"></div>
+  </section>
+</main>
+
+<script>
+// Topics: n = number in the original review order, g = core (1–34) or extra (36–49)
+const TOPICS = [
+{n:1,g:"core",t:"Wrench time",m:"The percent of available maintenance work time spent doing hands-on maintenance.",
+ f:"Wrench Time (%) = (Time spent on hands-on tasks ÷ Total available work time) × 100",
+ p:["Average wrench time is 25–35%. Going from 35% to 55% means about 57% more hands-on work (productivity) in the example.",
+ "Five article points: (1) Measuring wrench time is hard. (2) You may make your maintenance workers nervous. (3) Measuring wrench time does not impact productivity. (4) A focus on wrench time implies all non-wrench time is wasted. (5) You don’t have to do it.",
+ "Measurement methods: self-reporting, work sampling/observation, and day-in-the-life (DILO).",
+ "Observer Effect: people may act differently when watched.",
+ "Better planning and scheduling reduce delays; not all non-wrench time is wasted."],
+ ex:"A technician spends 3.5 hours repairing during a 10-hour day, so wrench time = 35%.",
+ r:"25–35% average; 35% → 55% = a 57% jump in productivity."},
+{n:2,g:"core",t:"SCOR model",m:"Supply Chain Operations Reference model: a framework to describe, measure and improve supply chains.",
+ f:"PLAN → SOURCE → MAKE → DELIVER → RETURN",
+ p:["PLAN: suppliers, demand, equipment, systems, inventory. SOURCE: inspect, confirm, quantify, check and check again, have a backup. MAKE: test product, confirm quality, hold, package, request/receive materials. DELIVER: quotations, customer database, collections, pick and pack. RETURN: scheduling, inspection, authorization, defect status, warranty.",
+ "Four components: Performance, Processes, Practices, People.",
+ "Four levels: Top level; Configuration; Process element; Implementation.",
+ "Five performance attributes: Reliability, Responsiveness, Agility, Cost, Asset Management Efficiency.",
+ "Implementation phases: Understand the scope → Investigate causes → Identify solutions → Design solutions → Plan and launch change projects.",
+ "SCORcard uses supply-chain performance measures to compare results and guide strategic improvement."],
+ ex:"CRD plans reorder quantities, sources supplies from Grainger, receives and delivers materials to campus, and handles returns.",
+ r:"The four P components do NOT include Place."},
+{n:3,g:"core",t:"3 types of cost",m:"Three ways a decision costs a business: time, opportunity, economic.",
+ p:["Time cost: time used or lost while doing an activity.","Opportunity cost: the value of the best alternative you give up.","Economic cost: explicit money costs plus implicit/opportunity costs."],
+ ex:"Two hours manually checking inventory uses time; it also means giving up another task; economic cost counts both the paid resources and the forgone alternative."},
+{n:4,g:"core",t:"Efficient and effective",m:"Effective means doing the right thing. Efficient means using time, money and resources well.",
+ p:["E + E = Effective & efficient.","Your professor tied E + E to adding value, improving processes, saving money and improving the bottom line."],
+ q:"E + E = Effective & efficient",
+ ex:"An accurate Workday report is effective. Producing it accurately without repeated manual steps is efficient."},
+{n:5,g:"core",t:"Effective meetings (6 steps incl. zero)",m:"A meeting should have a purpose, prepared people and clear follow-up.",
+ f:"0 Have Agenda → 1 Meet & Review → 2 Effective Brainstorming → 3 MEAT of the meeting → 4 Confirm assignments going forward → 5 Send out an e-mail confirming",
+ p:["The agenda should say what participants must prepare, not only list topics.","Brainstorm openly before narrowing ideas.","Jeff Bezos/Amazon reading: silent reading of written memos before discussion improves preparation and critical thinking."],
+ ex:"Before meeting the CRD sponsor: send the agenda, have teammates prepare questions, brainstorm, decide next steps, assign tasks, send a recap.",
+ r:"Professor explicitly said the six steps (including zero) are on the test."},
+{n:6,g:"core",t:"Benchmarking",m:"Compare current performance and practices to useful standards to find improvements.",
+ f:"1st YOURself → 2nd YOUR team → 3rd YOUR closest & similar competitor → 4th YOUR industry leader (or the organization you’d like to become)",
+ p:["Process: Plan what to benchmark → Conduct research and collect data → Analyze where you are and want to be → Develop an action plan and monitor progress.",
+ "Internal = within the organization; external = outside it; competitive = direct competitors.",
+ "Quantitative uses numbers (inventory turnover, on-time delivery, perfect orders); qualitative studies best practices.",
+ "Five study types: Financial, Functional, Performance, Product, Strategic.",
+ "Three factors: Comparability, Compliance, Change.",
+ "Eight uses: set targets; know distance to target; best-in-class sustainable supply chain; reduce operating costs; build baseline; identify metrics; implement best practices; review and adjust.",
+ "Reading keywords: true view, realistic but stretching objectives, baseline, metrics, gaps."],
+ q:"YOURself! You gotta know YOU BEST and YOU FIRST",
+ ex:"CRD compares this month’s stockouts with its own past results, then with a similar warehouse."},
+{n:7,g:"core",t:"Storyboard",m:"A tool that helps plan and show ideas using pictures and short text.",
+ p:["Slides: Define the Purpose; Write a script or Outline First; Use Simple, Clear Visuals.",
+ "eLearning reading: a graphic representation of how the module unfolds shot by shot (visual, text, audio, interactions, branching).",
+ "Three benefits: saves time, makes production easier, clearest way to share vision.",
+ "Video credits Walt Disney Studios and animator Webb Smith with early storyboard development."],
+ ex:"Draw the screens of a proposed CRD inventory dashboard before building it."},
+{n:8,g:"core",t:"Project charter",m:"An internal planning document that explains why a project exists and what it will deliver.",
+ f:"1 Goals · 2 Deliverables · 3 Scope Definition · 4 Milestones · 5 Assumptions, Constraints & Dependencies · 6 Related Documents · 7 Organizational Structure · 8 Authorization",
+ p:["In Scope = what is included. Out of Scope = what is excluded.",
+ "Milestones are checkpoints; assumptions are expected conditions; dependencies are needed inputs; authorization is sponsor/manager approval.",
+ "Don’t leave “template” instructions in the final charter."],
+ ex:"CRD sponsor agrees to analyze 25–50 Grainger items, identify min/max stock levels and propose a layout; adding unrelated tasks needs agreement."},
+{n:9,g:"core",t:"ABC costing",m:"Activity-Based Costing assigns overhead/indirect costs according to the activities that cause them.",
+ f:"Activity rate = Total activity cost pool ÷ Total cost driver quantity",
+ p:["Steps: 1 Identify the activities · 2 Determine activity cost pools · 3 Calculate activity rates for each pool · 4 Allocate activity rates to products (or service) · 5 Calculate unit product costs.",
+ "Cost pool = costs of an activity; cost driver = measure that causes or allocates the cost.",
+ "Driver examples: customer orders → number of orders; production → machine setups; purchasing → purchase requisitions; assembling → direct labor hours; inspecting → inspection hours; customer service → number of customer contacts.",
+ "Transaction drivers count activities; duration drivers measure time.",
+ "Five levels: unit, batch, product, customer, organization-sustaining.",
+ "ABC can reveal hidden costs and improve pricing and process decisions."],
+ ex:"A $10 box of screws may also carry receiving, inspection, storage and reordering costs."},
+{n:10,g:"core",t:"Fishbone (5 M’s)",m:"A cause-and-effect (Ishikawa/Fishbone) diagram helps investigate WHY a problem happens.",
+ f:"Manpower · Measurement · Machinery · Methods · Material",
+ p:["Slides also show category variations: Methods, Technology, People, Environment, Product, Machine.","Put the problem at the fish head, possible causes along the bones, then investigate which are real causes."],
+ ex:"CRD stockouts could come from incorrect counts (measurement), late supply (material), or weak reorder rules (methods)."},
+{n:11,g:"core",t:"6 steps of supply chain",m:"Follow the physical movement of a product from raw materials to its final customer.",
+ f:"Raw Materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer",
+ p:["The review sheet writes “consumer” at the end; customer and consumer are often the same final person here.","Information also flows between the organizations."],
+ ex:"A light bulb starts as raw materials, is made and distributed, sold by a supplier, then used by campus."},
+{n:12,g:"core",t:"3 constraints / iron triangle",m:"The three project constraints are Scope, Time and Cost; their balance affects quality.",
+ p:["Scope = features, functionality and work. Time = schedule. Cost = resources/budget.","When one changes, the others may need to change to maintain quality.","Professor preferred “three constraints” or “triple constraints” for tests."],
+ ex:"If the sponsor wants 100 items analyzed instead of 25 without extra time or resources, quality may suffer.",
+ r:"Know TIME, SCOPE, COST."},
+{n:13,g:"core",t:"Scope creep",m:"More work added to the project little by little, often without adjusting the schedule or budget.",
+ p:["Formal wording: uncontrolled expansion of project goals, requirements or deliverables after work has been agreed upon.","Before accepting added work, ask whether it supports the project goal and seek approval for changes to time, scope or cost."],
+ ex:"Sponsor adds an automated ordering system to a project that originally only required an inventory recommendation.",
+ r:"Professor explicitly said scope creep is on the test."},
+{n:14,g:"core",t:"Business acronyms",m:"Common short terms used in business and sourcing.",
+ p:["KPI = Key Performance Indicator (important measurement).","RFQ = Request for Quote (ask for a price).","RFP = Request for Proposal (ask vendors for a detailed proposed solution).","NDA = Non-Disclosure Agreement (protect confidential information).","NCDA on the review sheet; the transcript uses NCNDA = Non-Circumvention Non-Disclosure Agreement (also prevents bypassing a business intermediary).","MOQ = Minimum Order Quantity (smallest supplier order).","ERP = Enterprise Resource Planning (software connecting business functions)."],
+ ex:"A supplier’s MOQ is 2,500 pieces; CRD has to plan purchases around that."},
+{n:15,g:"core",t:"Diagrams: Gantt, Fishbone, Pareto",m:"Three visual tools for managing projects and problems.",
+ p:["Gantt chart = tasks over time, with start/end dates and milestones.","Fishbone = possible root causes of a problem.","Pareto chart = categories sorted largest to smallest contribution, often with cumulative percentages.","Pareto procedure: choose categories/measurement/time → collect data → total by category → draw descending bars → optionally add percentages and a cumulative line."],
+ ex:"Gantt for project deadlines, Fishbone for stockouts, Pareto to find which items cause most warehouse requests."},
+{n:16,g:"core",t:"11+1 steps of implementation",m:"A step-by-step action plan from project approval to testing, rollout and continuous improvement.",
+ p:["1. Identify and approve project resource plan.","2. Establish project schedule, including formal kickoff date.","3. Review project charter, background and expectation with the project team.","4. Develop baseline selected as in scope.","5. Conduct AS IS status and process gap analysis.","6. Develop and approve solution design storyboard.","7. Build test solution, Working Model.","8. Pilot and verify solution.","9. Roll out solution to project scope and evaluate metric impact.","10. Define process control measures.","11. Scale implementation to targeted supply chains in the definition matrix.","+1 BONUS STEP: REVIEW AND ADJUST."],
+ ex:"Test reorder rules on a small set of Grainger items before recommending a warehouse-wide rollout.",
+ r:"Memorize the order, especially +1 = REVIEW AND ADJUST.",ordered:true},
+{n:17,g:"core",t:"Guest speaker notes",m:"Practical lessons shared by visiting professionals and the campus project sponsor.",
+ p:["Guest speaker: be likable, do what you say you will do, be accountable, build leadership through smaller responsibilities.","Campus Facilities/CRD briefing: real student projects included grounds manpower, devotional setup, 5S organization and CRD Keep-Stock.","CRD: identify top 25–50 frequently purchased Grainger items; min/max quantities; reorder timing; storage needs; warehouse layout; coordinate with staff and supplier.","Professor: create resume-worthy achievements, document what you did and show measurable value."],
+ ex:"Explain how the team used actual purchasing data to recommend stock levels rather than guessing."},
+{n:18,g:"core",t:"Bullwhip effect",m:"Small changes in customer demand become larger swings in orders as they move upstream.",
+ p:["Also called the Whiplash Effect.","Can begin with falling demand or unexpected rapid growth.","Contributors: delayed ordering, poor communication, demand misjudgment, disorganization.","Possible results: excess inventory, overtime, quality problems, unnecessary capacity changes, longer lead time."],
+ ex:"A temporary rise in light-bulb requests leads CRD and its suppliers to order far too much."},
+{n:19,g:"core",t:"Gap analysis",m:"A process companies use to compare current performance with desired, expected performance and create an action plan for improvement.",
+ p:["Slide steps: Define the Focus → Determine the Current State & Desired Future State → Analyze the causes of the gap and provide a solution.","Lucid reading: current state; ideal future state; gap and possible solutions; implement plan.","Four gap types (ClearPoint): Performance, Tracking, Definition, Strategy.","Use a measurable baseline, target and owner; professor asked for a working Excel gap analysis that recalculates when inputs change."],
+ ex:"Current stockouts = 5/month; target = 1/month; gap = 4/month. Investigate causes and propose a plan."},
+{n:20,g:"core",t:"Process map / flow chart",m:"A visual diagram, like a flowchart, that shows the steps, actions and decisions in a process from beginning to end.",
+ p:["Show start/end, process steps, decisions, inputs/outputs and arrows.","A swimlane map shows which person, team or department performs each step.","Six steps (quiz): Identify problem → Brainstorm activities → Figure out boundaries → Determine and sequence steps → Draw basic flowchart symbols → Finalize the process flowchart.","Map the current AS IS process before changing it; don’t draw only what you think happens."],
+ ex:"Check stock → low? → yes: reorder → receive → update inventory; no: continue monitoring."},
+{n:21,g:"core",t:"10 steps of business analysis",m:"The professor’s Business Analysis has 10 categories. “Review and adjust” belongs to the separate 11+1 plan.",
+ p:["1. Strategic Background/Profile: only relevant context; DO NOT tell them things they already know.","2. Problem/Issue (positive or negative): narrow and specific.","3. Solution: clear answer supported by numbers.","4. SWOT: focused on the issue/solution.","5. Value Proposition: numerical value of the proposed solution.","6. Critical Success Factors: external success factors.","7. Critical Business Issues: internal business issues.","8. Financial Performance: gross margin, operating margin, economic profit.","9. Internal Profile: people, facilities and operations affected inside.","10. External Profile: customers, suppliers and outside stakeholders.","Techniques: interview stakeholders; read the company website and 10-K; review business plans, competitive analysis and financial analysts.","Explain charts BEFORE the chart; everything after the solution supports the problem/solution."],
+ ex:"Analyze one precise issue, like frequent stockouts of one Grainger item, and quantify the benefit.",
+ r:"Problem → Solution → Data; the Value Proposition MUST have numbers.",ordered:true},
+{n:22,g:"core",t:"Traditional vs SCOR",m:"Know the five stages of both frameworks and why the emphasis differs.",
+ f:"Traditional: DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE\nSCOR: PLAN → SOURCE → MAKE → DELIVER → RETURN",
+ p:["Traditional MANAGE covers manufacturing through delivery/returns; SCOR names DELIVER and RETURN as separate major processes.","Know both: companies use different approaches.","Design: specs, shipping, packaging, materials. Sourcing: backup suppliers, location, quality, inspection, certifications. Planning: demand, inventory, labor, timing, budget. Procurement: contracts. Management: making, shipping, returns."],
+ ex:"CRD uses sourcing and planning; its suppliers’ delivery and return performance also matter."},
+{n:23,g:"core",t:"Pareto principle (80/20)",m:"A small share of causes often accounts for a large share of results.",
+ p:["Often called the 80/20 rule; a useful pattern, not a guarantee of exact percentages.","A Pareto chart sorts causes/items by contribution, largest first."],
+ ex:"The most-used 20% of CRD items might account for most withdrawals; verify with actual data."},
+{n:24,g:"core",t:"Employee vs employer mindset",m:"An employee mindset focuses on completing tasks; an employer mindset also asks how the work affects the business.",
+ p:["Be a value adder continuously; document improvements you made and their impact.","Skills, Experience, Networking: three major reasons to take advantage of college."],
+ q:"How can we save the company money?",
+ ex:"Instead of only finishing a Workday report, find how to make it more accurate or save users time."},
+{n:25,g:"core",t:"Minimum markup for retail",m:"Markup is the amount added to cost to set a selling price.",
+ f:"Markup % = (Selling price − Cost) ÷ Cost × 100",
+ p:["Professor mentioned “50% minimum markup” as a general retail example, while stressing real markups vary greatly by company.","He discussed Costco’s lower markup and membership revenue; treat company percentages as classroom examples, not universal rules.","Don’t confuse markup (on cost) with profit margin (on price)."],
+ ex:"A product costs $10 with a 50% markup on cost, so it sells for $15."},
+{n:26,g:"core",t:"Value proposition",m:"Explains why the proposed solution is worth doing and what benefit it creates.",
+ p:["MUST include numbers: dollars saved, revenue gained, time saved, fewer errors, or another measurable benefit.","Show why your solution beats alternatives; connect it to time, opportunity or economic costs."],
+ q:"Your value proposition tells you the value of your analysis.",
+ ex:"Estimate annual savings from avoiding emergency purchases; label estimates as assumptions.",
+ r:"“Numbers, numbers, numbers.”"},
+{n:27,g:"core",t:"SWOT",m:"Strengths, Weaknesses, Opportunities, Threats.",
+ p:["Strengths and weaknesses are internal; opportunities and threats are external.","For Business Analysis, five points in EACH category, all tied to the specific problem or solution."],
+ ex:"New CRD reorder rule: strength = fewer stockouts; weakness = extra data upkeep; opportunity = better availability; threat = supplier delays."},
+{n:28,g:"core",t:"Upstream vs downstream",m:"Upstream is toward suppliers and raw materials; downstream is toward the final customer.",
+ p:["Upstream: raw materials, manufacturers, suppliers.","Downstream: distribution, retailers, customers.","The Bullwhip Effect amplifies demand variation as orders travel upstream."],
+ ex:"Grainger is upstream of CRD; campus departments requesting supplies are downstream."},
+{n:29,g:"core",t:"Bottleneck",m:"A stage where progress is slowed, leading to delays and decreased overall efficiency.",
+ p:["Slides use COVID-19 transportation restrictions as a bottleneck example.","Improving a non-bottleneck may not speed up the entire process."],
+ ex:"If one staff member must approve every reorder and is out, purchases are delayed."},
+{n:30,g:"core",t:"SOP",m:"Standard Operating Procedure: a detailed, step-by-step document with instructions for an organization’s routine tasks and processes.",
+ p:["SOPs help tasks be performed consistently, efficiently and safely.","A process map shows the flow; an SOP explains exactly how to do each step."],
+ ex:"CRD SOP: check quantity each Friday; if below reorder point, submit a purchase request; record receipt."},
+{n:31,g:"core",t:"MLA (Manufacturing License Agreement)",m:"An agreement permitting a manufacturer to make goods to agreed specifications and responsibilities.",
+ p:["Include detailed drawings, materials, resin types, colors, quality requirements and responsibility for defects.","Electric-box knockout story: missing specifications led to a costly dispute and returns."],
+ q:"It’s not a matter of if there’s going to be an issue, it’s a matter of when.",
+ ex:"A supplier must know exactly how a part should work, not just what it looks like."},
+{n:32,g:"core",t:"Measure → manage → improve",m:"Measurements help you understand, manage and improve business performance.",
+ p:["Professor attributed the saying to Drucker and said it would be on the test.","He connected measurement to productivity, efficiency and the bottom line."],
+ q:"If you can’t measure it, you can’t manage it … if you can’t manage it, you can’t improve it.",
+ ex:"Track how often CRD runs out of screws before deciding whether new stock levels help.",
+ r:"Memorize the wording."},
+{n:33,g:"core",t:"Internal & external profile",m:"Two Business Analysis categories describing who or what is affected.",
+ p:["Internal Profile: internal operations, sites, employees, facilities, approvals and other people affected.","External Profile: customers, suppliers, markets and their requirements.","Critical Business Issues are internal; Critical Success Factors are external."],
+ ex:"A new inventory process affects CRD staff internally and Grainger/supply users externally."},
+{n:34,g:"core",t:"Process map symbols",m:"The standard flowchart shapes and what each one means.",
+ p:["Oval/Ellipse = Start/End.","Rectangle = Process/Action.","Diamond = Decision (Yes/No).","Arrow = Flow line/Direction.","Parallelogram = Input/Output or data.","Swimlanes group steps by the person or team responsible."],
+ ex:"Diamond “Below minimum?” branches to Yes: reorder; No: continue.",shapes:true},
+{n:36,g:"extra",t:"Lean Six Sigma",m:"Lean focuses on eliminating waste; Six Sigma focuses on reducing variation and improving quality.",
+ f:"DMAIC: Define → Measure → Analyze → Improve → Control",
+ p:["Lean = waste elimination, demand pull, simple and VISUAL. Six Sigma = variation reduction, VOC (Voice of Customer), statistical rigor.","Waste (“muda”) = anything that doesn’t add value.","Seven wastes: Overproduction, Inventory, Correction/Defects, Motion, Overprocessing, Conveyance, Waiting.","Process mapping: what you THINK it is vs what it ACTUALLY is vs what it SHOULD be.","Value Added = physically transforms the thing; Value Enabling = meets non-paying stakeholder requirements; Non-Value Added = everything else."],
+ q:"Lean … is based on the premise that anywhere work is being done, waste is being generated. (Barbara Wheat)",
+ ex:"Extra walking to find warehouse parts is Motion waste; extra stock is Inventory waste."},
+{n:37,g:"extra",t:"Negotiation",m:"Asking for terms and finding an agreement rather than automatically accepting the first offer.",
+ p:["“You are either NEGOTIATING or BEING NEGOTIATED.”","Learn to FLINCH: show surprise so the first offer isn’t treated as final.","Use SILENCE to your ADVANTAGE: ask, offer, then pause. “The first person that talks, loses!”","Ask for MORE THAN you WANT / WILL TAKE. “You never get what you don’t ask for!”","Information is KING/QUEEN: prepare facts.","Stay UNEMOTIONAL. Practice. Maintain WALK AWAY POWER.","Always END your negotiation on a GOOD NOTE."],
+ q:"You don’t get what you deserve, you get what you negotiate. (Karrass)",
+ ex:"Ask a supplier about price, lead time, minimum order quantity and delivery terms."},
+{n:38,g:"extra",t:"Networking",m:"Build real relationships that lead to information, support and opportunities.",
+ f:"Thought → Word/Picture → Action → Habits → Character → Environment → Destiny",
+ p:["PJ Rogers: “It doesn’t matter WHAT you know and it does not even really matter WHO you know, it matters who knows you and what they will do for you.”","Remember their name, where they’re from, your connection, and something unique.","Offer help FIRST; keep track of contacts and follow up.","Find common ground; ask them to tell you more; don’t one-up them.","Networking as a student: JOB & Opportunities!","“Those that know HOW will always have a job; those that know WHY will always be their own boss!”"],
+ q:"The richest people look for and build NETWORKS, while others look for WORK. (Robert Kiyosaki)",
+ ex:"Meet someone in a department you want to work in, ask thoughtful questions and follow up."},
+{n:39,g:"extra",t:"Rock your presentation",m:"Help your audience watch, listen, understand and be convinced.",
+ p:["0. Know your audience.","1. Overcoming fear: DO IT; write, review and practice.","2. Understand the WHY and W.I.I.F.M. = What Is In It For Them.","3. Great opening: catch attention early; avoid “ums” and “uhs.”","4. Credibility statement: why should they believe you?","5. Make your audience comfortable.","6. Power Pause: silence can be powerful.","7. Effective movement, gestures and eye contact.","8. Avoid the wall/podium; YOU present, use your slides.","9. Depending, share a brief agenda; don’t read slides.","10. Effective content; DON’T expect them to connect the dots!","11. Deliver a GREAT hook and memorable ending. GIVE THEM A REASON TO REMEMBER YOU!","12. Perfect practice: “Practice Makes Permanent.”","13. BE creative!","14. Rock your Q&A: answer concisely and KNOW your NUMBERS."],
+ ex:"Open the CRD presentation with how many stockouts occurred, then show how your solution reduces them.",ordered:true},
+{n:40,g:"extra",t:"Play the game / mindset",m:"Know your goal, role, information and choices instead of passively accepting what happens.",
+ p:["Know WHY you play, WHAT your role is and WHAT game you play.","Know your capacity: information, data, skills, knowledge, money, and people who can help.","Two things you can control: Effort and Attitude."],
+ q:"You play the game, or you let the game play you. (J Cole)",
+ ex:"Ask what the sponsor values most before proposing a solution."},
+{n:41,g:"extra",t:"Balanced Scorecard (BSC)",m:"A strategic management system connecting work and measurements to goals.",
+ p:["Developed by Kaplan and Norton.","Four perspectives: Financial/Stewardship; Customer/Stakeholder; Internal Process; Organizational Capacity/Learning & Growth.","Strategic objectives, KPIs, strategy maps, strategic initiatives and cascading align teams to the mission."],
+ ex:"Track CRD cost, campus satisfaction, inventory accuracy and staff training together."},
+{n:42,g:"extra",t:"Metrics, KPI, KBI, KRI, compliance",m:"Different measures tell a business whether work, money, risk and compliance are on track.",
+ p:["KPIs: primarily non-financial (quality, efficiency, cycle time). Example: invoices without errors.","KBIs: financial. Example: labor cost as a percentage of spend.","KRIs: early risk warnings. Example: oil-price risk.","Compliance metrics check rules. Example: SOX controls."],
+ q:"All key performance indicators (KPIs) are metrics, but not all metrics are KPIs.",
+ ex:"Stockout rate is a KPI; inventory carrying cost is financial; supplier delay risk is a KRI."},
+{n:43,g:"extra",t:"SCM core ideas & flows",m:"Supply chain management coordinates the companies and activities that move goods and information.",
+ p:["Two core ideas (NC State): a product results from the combined efforts of organizations; businesses must actively manage supply-chain activities.","Physical flows = movement and storage of goods; information flows = communication needed to coordinate.","The supply chain seeks customer value and sustainable competitive advantage.","A product’s full cost includes much more than raw materials."],
+ ex:"CRD receives goods physically and uses purchasing/inventory records as information flows."},
+{n:44,g:"extra",t:"Inventory & reorder points (CRD Keep-Stock)",m:"Keep enough supplies available without holding more than needed.",
+ p:["Top 25–50 frequently purchased Grainger products; min and max levels; reorder timing; storage requirements; warehouse layout.","Reorder point depends on demand during lead time plus any safety stock; don’t invent figures without actual data.","Balance service level, storage space, purchase cost and staff time.","Work with CRD staff and Grainger; use purchasing data, item descriptions and adjustments."],
+ ex:"If screws often run out, check demand history and supplier lead time before raising minimum stock."},
+{n:45,g:"extra",t:"Project risk, quality & benefit",m:"Projects are also judged by quality, risk and benefit, beyond the classic triple constraint.",
+ p:["ProjectManager reading adds Quality, Risk and Benefit.","Quality = meeting standards; Risk = things that might go wrong; Benefit = value achieved.","Changing scope, time or cost can affect quality."],
+ ex:"A rushed warehouse layout may meet the deadline but make frequently used items harder to reach."},
+{n:46,g:"extra",t:"SCOR people competency levels",m:"SCOR also describes employee skill levels.",
+ f:"Novice → Beginner → Competent → Proficient → Expert",
+ p:["A novice needs detailed instructions; an expert applies experience to new situations."],
+ ex:"A new warehouse employee follows an SOP; an expert can redesign the workflow."},
+{n:47,g:"extra",t:"5–5–5 study technique",m:"Short repeated review moves information into memory.",
+ p:["Review notes for 5 minutes about an hour after class, 5 minutes that evening, and 5 minutes the next morning."],
+ ex:"Review the five SCOR processes three times instead of cramming the night before."},
+{n:48,g:"extra",t:"Campus project examples",m:"Apply class tools to real business and campus operations.",
+ p:["Grounds manpower: measure tasks, area and labor hours to plan student staffing.","Devotional setup design: propose multiple layouts.","5S organization: make workspaces easier to use.","Guest speaker: leadership, accountability, reliability and being likable matter.","Professor: record accomplishments, dates and measurable outcomes for resumes."],
+ ex:"A student team measures grounds work per area to recommend staffing."},
+{n:49,g:"extra",t:"Class quotes & sayings",m:"Memorize exact phrases that appeared on slides or were called out in class. The full list is on the quote wall at the bottom of this page.",
+ p:["“Practice Makes Permanent.”","“How can we save the company money?”","“Destiny is not by Chance, it is a choice.”","“Again: COST, COST, COST” (Business Analysis)","“DO NOT go too broad. Focus on a specific, narrow problem.” (Business Analysis)"],
+ ex:"Use the measurement quote to explain why a project needs a measurable baseline."}
+];
+
+const MEMORY = [
+["SCOR","PLAN, SOURCE, MAKE, DELIVER, RETURN"],
+["Traditional","DESIGN DEVELOP, SOURCE SELECTION, PLAN, PROCURE, MANAGE"],
+["Triple constraints","TIME, SCOPE, COST"],
+["Meetings","0 Agenda · 1 Meet & Review · 2 Brainstorm · 3 MEAT · 4 Assign · 5 Confirm e-mail"],
+["Project charter","Goals, Deliverables, Scope, Milestones, Assumptions/Constraints/Dependencies, Related Documents, Org Structure, Authorization"],
+["Fishbone 5 M’s","Manpower, Measurement, Machinery, Methods, Material"],
+["Process shapes","Oval start/end · Rectangle process · Diamond decision · Parallelogram input/output · Arrow flow"],
+["11+1 bonus","REVIEW AND ADJUST"],
+["ABC rate","Cost pool ÷ Cost driver quantity"],
+["Wrench time","Hands-on task time ÷ Available work time × 100"],
+["80/20","Pareto Principle"],
+["KPI","A KPI is a metric; not every metric is a KPI"],
+["Benchmark order","Yourself → team → similar competitor → industry leader"],
+["Quote","“If you can’t measure it, you can’t manage it.”"]
+];
+
+const QUOTES = [
+["Measurement","If you can’t measure it you can’t manage it, if you can’t manage it you can’t improve it.","Review sheet (attributed to Drucker)"],
+["Negotiation","You don’t get what you deserve, you get what you negotiate.","Karrass"],
+["Negotiation","Information is KING/QUEEN.","Negotiation slides"],
+["Negotiation","You never get what you don’t ask for!","Negotiation slides"],
+["Negotiation","The first person that talks, loses!","Negotiation slides"],
+["Negotiation","You are either NEGOTIATING or BEING NEGOTIATED.","Negotiation slides"],
+["Play the game","You play the game, or you let the game play you.","J Cole"],
+["Networking","The richest people look for and build NETWORKS, while others look for WORK.","Robert Kiyosaki"],
+["Networking","It doesn’t matter WHAT you know and it does not even really matter WHO you know, it matters who knows you and what they will do for you.","PJ Rogers"],
+["Networking","Destiny is not by Chance, it is a choice.","Networking slides"],
+["Networking","Those that know HOW, will always have a job, those that know WHY will always be their own boss!","Networking slides"],
+["Presentations","Practice Makes Permanent.","Presentation slides"],
+["Presentations","DON’T expect them to connect the dots!","Presentation slides"],
+["Presentations","GIVE THEM A REASON TO REMEMBER YOU!","Presentation slides"],
+["Lean Six Sigma","Lean … is based on the premise that anywhere work is being done, waste is being generated.","Barbara Wheat"],
+["Business analysis","DO NOT go too broad. Focus on a specific, narrow problem.","Business Analysis slides"],
+["Business analysis","Again: COST, COST, COST","Business Analysis slides"],
+["Benchmarking","YOURself! You gotta know YOU BEST and YOU FIRST.","Benchmarking slides"],
+["E + E","E + E = Effective & efficient.","Class"],
+["MLA","It’s not a matter of if there’s going to be an issue, it’s a matter of when.","Professor"],
+["Mindset","How can we save the company money?","Professor"]
+];
+
+// Flashcards: [topic number, front, back]
+const CARDS = [
+[1,"What is wrench time?","The percent of available maintenance work time spent doing hands-on maintenance."],
+[1,"Wrench time formula","(Time spent on hands-on tasks ÷ Total available work time) × 100"],
+[1,"Average wrench time range","25–35%"],
+[1,"Raising wrench time from 35% to 55% means…","About 57% more hands-on work (55 ÷ 35 ≈ 1.57)."],
+[1,"Three ways to measure wrench time","Self-reporting · Work sampling/observation · Day-in-the-life (DILO)"],
+[1,"Observer Effect","People may act differently when they know they are being watched."],
+[1,"Five article points on wrench time","1 Measuring it is hard · 2 It can make workers nervous · 3 Measuring it doesn’t impact productivity · 4 It implies all non-wrench time is wasted · 5 You don’t have to do it"],
+[2,"What does SCOR stand for?","Supply Chain Operations Reference model"],
+[2,"SCOR’s five processes (in order)","PLAN → SOURCE → MAKE → DELIVER → RETURN"],
+[2,"SCOR’s four components","Performance, Processes, Practices, People (NOT Place)"],
+[2,"SCOR’s four levels","Top level · Configuration · Process element · Implementation"],
+[2,"SCOR’s five performance attributes","Reliability, Responsiveness, Agility, Cost, Asset Management Efficiency"],
+[2,"SCOR implementation phases","Understand the scope → Investigate causes → Identify solutions → Design solutions → Plan and launch change projects"],
+[2,"What happens in SCOR’s RETURN process?","Scheduling, inspection, authorization, defect status, warranty"],
+[2,"What happens in SCOR’s SOURCE process?","Inspect, confirm, quantify, check and check again, have a backup"],
+[2,"What is a SCORcard?","A tool that uses supply-chain performance measures to compare results and guide strategic improvement."],
+[3,"Time cost","Time used or lost while doing an activity."],
+[3,"Opportunity cost","The value of the best alternative you give up."],
+[3,"Economic cost","Explicit money costs plus implicit/opportunity costs."],
+[4,"Effective vs efficient","Effective = doing the right thing. Efficient = using time, money and resources well."],
+[4,"E + E = ?","Effective & efficient"],
+[5,"Six steps of an effective meeting (including zero)","0 Have Agenda · 1 Meet & Review · 2 Effective Brainstorming · 3 MEAT of the meeting · 4 Confirm assignments going forward · 5 Send out an e-mail confirming"],
+[5,"Meeting step 0","Have an agenda that says what participants must prepare."],
+[5,"Meeting step 3","The MEAT of the meeting"],
+[5,"Amazon/Bezos meeting practice","Silent reading of written memos before discussion."],
+[6,"Benchmarking order (professor’s)","1 Yourself · 2 Your team · 3 Your closest & similar competitor · 4 Your industry leader / who you want to become"],
+[6,"Benchmarking process","Plan what to benchmark → Research and collect data → Analyze gap → Action plan and monitor progress"],
+[6,"Internal vs external vs competitive benchmarking","Internal = within the org · External = outside the org · Competitive = direct competitors"],
+[6,"Five benchmarking study types","Financial, Functional, Performance, Product, Strategic"],
+[6,"Three benchmarking factors","Comparability, Compliance, Change"],
+[7,"What is a storyboard?","A tool to plan and show ideas using pictures and short text."],
+[7,"Three storyboard steps (slides)","Define the Purpose · Write a script or outline first · Use simple, clear visuals"],
+[7,"Three storyboard benefits","Saves time · Makes production easier · Clearest way to share vision"],
+[7,"Who is credited with early storyboards?","Walt Disney Studios and animator Webb Smith"],
+[8,"What is a project charter?","An internal planning document explaining why a project exists and what it will deliver."],
+[8,"Eight parts of the sample project charter","Goals · Deliverables · Scope Definition · Milestones · Assumptions, Constraints & Dependencies · Related Documents · Organizational Structure · Authorization"],
+[8,"Assumptions vs dependencies","Assumptions = expected conditions. Dependencies = needed inputs."],
+[9,"What does ABC costing do?","Assigns overhead/indirect costs according to the activities that cause them."],
+[9,"Five steps of ABC","1 Identify activities · 2 Determine cost pools · 3 Calculate activity rates · 4 Allocate rates to products/services · 5 Calculate unit product costs"],
+[9,"ABC activity rate formula","Total activity cost pool ÷ Total cost driver quantity"],
+[9,"Transaction vs duration drivers","Transaction drivers count activities; duration drivers measure time."],
+[9,"Five ABC cost levels","Unit, batch, product, customer, organization-sustaining"],
+[9,"Cost driver for purchasing materials","Number of purchase requisitions"],
+[10,"Fishbone’s 5 M’s","Manpower, Measurement, Machinery, Methods, Material"],
+[10,"Where does the problem go on a fishbone?","At the fish head; possible causes go along the bones."],
+[11,"Six stages of the supply chain","Raw Materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer"],
+[12,"The three constraints (iron triangle)","Scope, Time, Cost; their balance affects quality."],
+[12,"Scope / Time / Cost meanings","Scope = features, functionality, work · Time = schedule · Cost = resources/budget"],
+[13,"What is scope creep?","Uncontrolled expansion of project goals, requirements or deliverables after work has been agreed upon."],
+[13,"What to do before accepting extra work","Ask whether it supports the project goal; seek approval for changes to time, scope or cost."],
+[14,"KPI","Key Performance Indicator"],
+[14,"RFQ vs RFP","RFQ = Request for Quote (a price). RFP = Request for Proposal (a detailed proposed solution)."],
+[14,"NDA / NCNDA","Non-Disclosure Agreement / Non-Circumvention Non-Disclosure Agreement (also prevents bypassing an intermediary)"],
+[14,"MOQ","Minimum Order Quantity: the smallest order a supplier accepts."],
+[14,"ERP","Enterprise Resource Planning: software connecting business functions."],
+[15,"Gantt chart","Tasks over time, with start/end dates and milestones."],
+[15,"Pareto chart","Categories sorted largest to smallest contribution, often with a cumulative-percentage line."],
+[16,"11+1: the +1 bonus step","REVIEW AND ADJUST"],
+[16,"11+1 steps 1–4","1 Approve resource plan · 2 Schedule incl. kickoff date · 3 Review charter with team · 4 Develop baseline in scope"],
+[16,"11+1 steps 5–8","5 AS IS status & gap analysis · 6 Approve solution design storyboard · 7 Build test solution (Working Model) · 8 Pilot and verify"],
+[16,"11+1 steps 9–11","9 Roll out & evaluate metric impact · 10 Define process control measures · 11 Scale to targeted supply chains in the definition matrix"],
+[17,"Guest speaker’s advice","Be likable, do what you say you will do, be accountable, build leadership through smaller responsibilities."],
+[17,"CRD Keep-Stock project scope","Top 25–50 frequently purchased Grainger items; min/max; reorder timing; storage; warehouse layout"],
+[18,"Bullwhip effect","Small changes in customer demand become larger order swings as they move upstream. Also called the Whiplash Effect."],
+[18,"Bullwhip contributors","Delayed ordering, poor communication, demand misjudgment, disorganization"],
+[18,"Bullwhip results","Excess inventory, overtime, quality problems, unnecessary capacity changes, longer lead time"],
+[19,"Gap analysis","Compare current performance with desired performance and create an action plan to close the gap."],
+[19,"Gap analysis slide steps","Define the Focus → Current & Desired Future State → Analyze causes and provide solution"],
+[19,"Four gap types (ClearPoint)","Performance, Tracking, Definition, Strategy"],
+[20,"Process map","A visual diagram, like a flowchart, showing steps, actions and decisions from beginning to end."],
+[20,"Swimlane map","Shows which person, team or department performs each step."],
+[20,"Six process-map steps","Identify problem → Brainstorm activities → Figure out boundaries → Determine & sequence steps → Draw flowchart symbols → Finalize"],
+[21,"Ten Business Analysis categories","1 Strategic Background · 2 Problem/Issue · 3 Solution · 4 SWOT · 5 Value Proposition · 6 Critical Success Factors · 7 Critical Business Issues · 8 Financial Performance · 9 Internal Profile · 10 External Profile"],
+[21,"Critical Success Factors vs Critical Business Issues","Success Factors = external. Business Issues = internal."],
+[21,"Where do charts get explained?","BEFORE the chart."],
+[22,"Traditional supply chain method","DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE"],
+[22,"Traditional vs SCOR: the key difference","Traditional MANAGE covers making through delivery/returns; SCOR names DELIVER and RETURN as separate processes."],
+[23,"Pareto principle","80/20: a small share of causes often drives a large share of results. A pattern, not a guarantee."],
+[24,"Employer mindset question","“How can we save the company money?”"],
+[24,"Three reasons to take advantage of college","Skills, Experience, Networking"],
+[25,"Markup % formula","(Selling price − Cost) ÷ Cost × 100"],
+[25,"Cost $10, 50% markup on cost → price?","$15"],
+[26,"Value proposition must include…","Numbers: dollars saved, revenue gained, time saved, fewer errors."],
+[27,"SWOT: internal vs external","Strengths & Weaknesses = internal. Opportunities & Threats = external."],
+[27,"Points per SWOT category in the Business Analysis","Five in each, tied to the specific problem or solution."],
+[28,"Upstream vs downstream","Upstream = toward suppliers and raw materials. Downstream = toward the final customer."],
+[29,"Bottleneck","A stage where progress is slowed, causing delays and lower overall efficiency."],
+[30,"SOP","Standard Operating Procedure: a detailed, step-by-step document for routine tasks."],
+[30,"Process map vs SOP","The map shows the flow; the SOP explains exactly how to do each step."],
+[31,"MLA","Manufacturing License Agreement: lets a manufacturer make goods to agreed specs and responsibilities."],
+[31,"Lesson of the electric-box knockout story","Missing specifications led to a costly dispute and returns."],
+[32,"Complete the quote: “If you can’t measure it…”","…you can’t manage it; if you can’t manage it, you can’t improve it."],
+[33,"Internal vs external profile","Internal = operations, employees, facilities affected inside. External = customers, suppliers, markets."],
+[34,"Oval","Start / End"],
+[34,"Rectangle","Process / Action"],
+[34,"Diamond","Decision (Yes/No)"],
+[34,"Parallelogram","Input / Output or data"],
+[36,"Lean vs Six Sigma","Lean = waste elimination. Six Sigma = variation reduction, VOC, statistical rigor."],
+[36,"DMAIC","Define, Measure, Analyze, Improve, Control"],
+[36,"Seven wastes (slide)","Overproduction, Inventory, Correction/Defects, Motion, Overprocessing, Conveyance, Waiting"],
+[36,"Muda","Waste: anything that doesn’t add value."],
+[36,"Value Added vs Value Enabling","Value Added physically transforms the thing. Value Enabling meets non-paying stakeholder requirements."],
+[37,"Karrass negotiation quote","“You don’t get what you deserve, you get what you negotiate.”"],
+[37,"Learn to FLINCH","Show surprise so the first offer isn’t treated as final."],
+[37,"Negotiation tactics list","Flinch · Silence · Ask for more than you want · Information is king/queen · Stay unemotional · Practice · Walk-away power · End on a good note"],
+[38,"Kiyosaki networking quote","“The richest people look for and build NETWORKS, while others look for WORK.”"],
+[38,"Thought-to-destiny chain","Thought → Word/Picture → Action → Habits → Character → Environment → Destiny"],
+[38,"Networking: what do you offer first?","Help"],
+[39,"W.I.I.F.M.","What Is In It For Them"],
+[39,"Presentation step 0","Know your audience."],
+[39,"Rock your Q&A","Answer concisely and KNOW your NUMBERS."],
+[40,"Two things you can control","Effort and Attitude"],
+[40,"J Cole quote","“You play the game, or you let the game play you.”"],
+[41,"Balanced Scorecard creators","Kaplan and Norton"],
+[41,"Four BSC perspectives","Financial/Stewardship · Customer/Stakeholder · Internal Process · Organizational Capacity/Learning & Growth"],
+[42,"KPI vs KBI vs KRI","KPI = mostly non-financial performance · KBI = financial · KRI = early risk warning"],
+[42,"Are all metrics KPIs?","No. All KPIs are metrics, but not all metrics are KPIs."],
+[43,"Two supply-chain flows","Physical flows (goods) and information flows (communication)."],
+[44,"Reorder point depends on…","Demand during lead time plus any safety stock."],
+[45,"Three extras beyond the triple constraint","Quality, Risk, Benefit"],
+[46,"SCOR competency levels","Novice → Beginner → Competent → Proficient → Expert"],
+[47,"5–5–5 study technique","5 minutes an hour after class, 5 minutes that evening, 5 minutes the next morning."],
+[49,"“Destiny is not by Chance…”","“…it is a choice.”"],
+[49,"“Those that know HOW will always have a job…”","“…those that know WHY will always be their own boss!”"],
+[49,"Barbara Wheat on Lean","“Lean is based on the premise that anywhere work is being done, waste is being generated.”"],
+[49,"Business Analysis slide quote on cost","“Again: COST, COST, COST”"]
+];
+
+// Questions: [topic, question, correct, why correct, wrong1, why wrong1, wrong2, why wrong2, wrong3, why wrong3]
+const QS = [
+[1,"What does wrench time measure?",
+ "The percent of available work time spent on hands-on maintenance","That’s the definition: hands-on task time ÷ total available work time × 100.",
+ "The total hours a technician is on site","That’s the available time, which is only the denominator of the formula.",
+ "Time spent waiting for parts and approvals","That’s non-wrench time. Wrench time counts only hands-on work.",
+ "The percent of maintenance jobs finished on schedule","That’s schedule compliance, a different maintenance metric."],
+[1,"According to class, what is the average wrench time?",
+ "25–35%","The reading and exam reminder both give 25–35% as typical.",
+ "55–65%","55% was the improved figure in the example, not the average.",
+ "75–85%","Far too high. Most of a typical day goes to travel, waiting and coordination.",
+ "5–10%","Too low. The class figure is 25–35%."],
+[1,"Raising wrench time from 35% to 55% increases hands-on productivity by about how much?",
+ "57%","55 ÷ 35 ≈ 1.57, so hands-on work rises about 57%.",
+ "20%","20 is the difference in percentage points, not the relative increase.",
+ "35%","35% is the starting wrench time, not the increase.",
+ "157%","1.57 is the ratio of new to old. The increase is 57%."],
+[1,"A technician does 3.5 hours of hands-on repair in a 10-hour day. What is the wrench time?",
+ "35%","3.5 ÷ 10 = 0.35, × 100 = 35%.",
+ "65%","65% is the non-wrench share of the day (6.5 of 10 hours).",
+ "3.5%","You forgot to multiply by 100: 0.35 × 100 = 35%.",
+ "50%","That would need 5 hands-on hours out of 10."],
+[1,"Which is NOT one of the class’s wrench-time measurement methods?",
+ "Balanced scorecard review","The balanced scorecard is a strategy system. It isn’t a way to measure wrench time.",
+ "Self-reporting","Self-reporting is one of the three listed methods.",
+ "Work sampling / observation","Work sampling is one of the three listed methods.",
+ "Day-in-the-life (DILO)","DILO is one of the three listed methods."],
+[1,"What is the Observer Effect in wrench-time studies?",
+ "People act differently when they know they are being watched","That’s why observed wrench time may not reflect a normal day.",
+ "The observer’s own time counts as wrench time","Observers aren’t doing maintenance, so their time doesn’t count.",
+ "Measuring wrench time automatically raises productivity","The article says the opposite: measuring alone does not impact productivity.",
+ "Supervisors always underestimate wrench time","That isn’t the definition. The effect is about workers changing behavior when watched."],
+[1,"Which statement matches the wrench-time article’s critique?",
+ "Focusing on wrench time implies all non-wrench time is wasted, which isn’t true","Article point #4. Planning, safety talks and travel can be necessary.",
+ "Measuring wrench time directly raises productivity","Point #3 says measuring wrench time does NOT impact productivity.",
+ "Wrench time is easy to measure accurately","Point #1 says measuring it is hard.",
+ "Every company is required to measure wrench time","Point #5 says you don’t have to do it."],
+[1,"What does DILO stand for?",
+ "Day-in-the-life","DILO = day-in-the-life observation of a worker.",
+ "Daily inventory log output","Not a wrench-time term; DILO is about following a worker’s day.",
+ "Direct input labor observation","Sounds plausible, but DILO is “day-in-the-life.”",
+ "Downtime identification and logging","DILO tracks a full day of work, not only downtime."],
+[1,"Per the reviewer, what reduces delays and improves wrench time?",
+ "Better planning and scheduling","The reviewer says better planning and scheduling reduce delays.",
+ "Watching workers more closely","Close watching triggers the Observer Effect; it doesn’t remove delays.",
+ "Cutting all non-wrench time to zero","Not all non-wrench time is waste, so zero isn’t a goal.",
+ "Measuring wrench time every day","Measuring alone doesn’t change productivity (article point #3)."],
+
+[2,"What does SCOR stand for?",
+ "Supply Chain Operations Reference","SCOR = Supply Chain Operations Reference model.",
+ "Supply Chain Optimization and Reporting","Close, but the “O” is Operations and the “R” is Reference.",
+ "Sourcing, Costing, Ordering, Receiving","Those aren’t the SCOR words; SCOR is a reference model name.",
+ "Strategic Cost Operations Review","Not the name. SCOR = Supply Chain Operations Reference."],
+[2,"What is the correct order of SCOR’s five processes?",
+ "PLAN → SOURCE → MAKE → DELIVER → RETURN","This is the exact SCOR sequence from the review.",
+ "SOURCE → PLAN → MAKE → DELIVER → RETURN","PLAN comes first; you plan before you source.",
+ "PLAN → MAKE → SOURCE → DELIVER → RETURN","You must source materials before you can make the product.",
+ "DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE","That’s the Traditional method, not SCOR."],
+[2,"Which is NOT one of SCOR’s four components?",
+ "Place","Exam reminder: the four P components do NOT include Place.",
+ "Performance","Performance is one of the four components.",
+ "Practices","Practices is one of the four components.",
+ "People","People is one of the four components."],
+[2,"Which list gives SCOR’s four levels?",
+ "Top level, Configuration, Process element, Implementation","These are the four SCOR levels.",
+ "Plan, Source, Make, Deliver","Those are SCOR processes, and there are five of them.",
+ "Performance, Processes, Practices, People","Those are SCOR’s four components, not its levels.",
+ "Novice, Beginner, Competent, Expert","Those are people competency levels (and there are five)."],
+[2,"Which is NOT one of SCOR’s five performance attributes?",
+ "Profitability","The five are Reliability, Responsiveness, Agility, Cost and Asset Management Efficiency.",
+ "Agility","Agility is a SCOR performance attribute.",
+ "Reliability","Reliability is a SCOR performance attribute.",
+ "Asset Management Efficiency","Asset Management Efficiency is a SCOR performance attribute."],
+[2,"Warranty handling and defect status belong to which SCOR process?",
+ "RETURN","RETURN covers scheduling, inspection, authorization, defect status and warranty.",
+ "DELIVER","DELIVER covers quotations, customer database, collections, pick and pack.",
+ "MAKE","MAKE covers testing, confirming quality, holding and packaging.",
+ "SOURCE","SOURCE covers inspecting, confirming and quantifying incoming supply."],
+[2,"“Inspect, confirm, quantify, check and check again, have a backup” describes which SCOR process?",
+ "SOURCE","These are the SOURCE activities from the review.",
+ "PLAN","PLAN is about deciding what to do with suppliers, demand, equipment and inventory.",
+ "MAKE","MAKE is about testing product, confirming quality and packaging.",
+ "RETURN","RETURN is about authorization, defects and warranty."],
+[2,"Quotations, customer database, collections, and pick and pack belong to which SCOR process?",
+ "DELIVER","Those are the DELIVER activities listed in the review.",
+ "SOURCE","SOURCE deals with incoming supply, not customer orders and collections.",
+ "PLAN","PLAN is about deciding what to do, not fulfilling orders.",
+ "RETURN","RETURN handles products coming back, defects and warranty."],
+[2,"What is the FIRST phase of SCOR implementation?",
+ "Understand the scope","Phases: Understand scope → Investigate causes → Identify solutions → Design solutions → Plan and launch change projects.",
+ "Investigate causes","That’s the second phase.",
+ "Design solutions","That’s the fourth phase.",
+ "Plan and launch change projects","That’s the last phase."],
+[2,"What is a SCORcard used for?",
+ "Comparing supply-chain performance measures to guide strategic improvement","The SCORcard uses performance measures to compare results and guide improvement.",
+ "Rating employees from novice to expert","That describes SCOR people competency levels.",
+ "Listing the eight parts of a project charter","Project charters are a separate tool.",
+ "Scoring suppliers’ bids during an RFQ","RFQs collect prices; that isn’t the SCORcard."],
+[2,"CRD buying its supplies from Grainger is an example of which SCOR process?",
+ "SOURCE","Getting materials from a supplier is sourcing.",
+ "PLAN","Planning would be deciding reorder quantities, before buying.",
+ "DELIVER","Delivering is getting materials out to campus users.",
+ "RETURN","Return would be sending defective items back."],
+
+[3,"What is opportunity cost?",
+ "The value of the best alternative you give up","That’s the class definition.",
+ "The time used or lost while doing an activity","That’s time cost.",
+ "Explicit money costs plus implicit costs","That’s economic cost.",
+ "The amount paid in cash for a resource","That’s only an explicit cost, one part of economic cost."],
+[3,"Economic cost is best described as:",
+ "Explicit money costs plus implicit/opportunity costs","Economic cost combines what you pay with what you give up.",
+ "Only the cash you spend","Cash spent is the explicit part; economic cost also includes implicit costs.",
+ "Only the alternatives you give up","That’s opportunity cost alone.",
+ "Hours lost to an activity","That’s time cost."],
+[3,"You spend two hours counting inventory by hand instead of analyzing reorder data. The analysis you skipped is your:",
+ "Opportunity cost","The best alternative you gave up is the opportunity cost.",
+ "Time cost","Time cost is the two hours themselves, not the alternative you gave up.",
+ "Explicit cost","Explicit costs are money paid out; nothing was paid for the skipped analysis.",
+ "Sunk cost","Sunk cost isn’t one of the three class cost types."],
+
+[4,"Which pair is correct?",
+ "Effective = doing the right thing; Efficient = using resources well","That’s the class distinction.",
+ "Effective = using resources well; Efficient = doing the right thing","This swaps the two definitions.",
+ "Effective = fast; Efficient = cheap","Neither definition is about speed or price alone.",
+ "Both mean finishing on time","Effective is about the right outcome; efficient is about resources."],
+[4,"An accurate Workday report that takes many repeated manual steps is:",
+ "Effective but not efficient","It’s the right output (effective) but wastes effort (not efficient).",
+ "Efficient but not effective","It’s accurate, so it IS effective; the waste makes it inefficient.",
+ "Both effective and efficient","The repeated manual steps make it inefficient.",
+ "Neither effective nor efficient","An accurate report is effective."],
+[4,"Complete the class formula: E + E = …",
+ "Effective & efficient","E + E = Effective & efficient.",
+ "Economic & efficient","The first E is Effective, not Economic.",
+ "Effort & energy","Effort (with Attitude) is from Play the Game, not E + E.",
+ "Employee & employer","That’s the mindset topic, not E + E."],
+
+[5,"What is step ZERO of an effective meeting?",
+ "Have an agenda","Step 0 = Have Agenda.",
+ "Meet & review","That’s step 1.",
+ "Effective brainstorming","That’s step 2.",
+ "Send out a confirming e-mail","That’s step 5, the last step."],
+[5,"What is the LAST step of an effective meeting?",
+ "Send out an e-mail confirming","Step 5 closes the loop in writing.",
+ "Confirm assignments going forward","That’s step 4, just before the e-mail.",
+ "The MEAT of the meeting","That’s step 3.",
+ "Review and adjust","That’s the +1 step of the 11+1 implementation plan."],
+[5,"In the six meeting steps, what is step 3?",
+ "The MEAT of the meeting","Step 3 = MEAT of the meeting.",
+ "Confirm assignments","That’s step 4.",
+ "Effective brainstorming","That’s step 2.",
+ "Meet & review","That’s step 1."],
+[5,"How many meeting steps did the professor say are on the test?",
+ "Six (0 through 5)","Steps 0–5 make six; he said “6 including zero.”",
+ "Five","Five forgets step 0, Have Agenda.",
+ "Seven","There are six: 0, 1, 2, 3, 4, 5.",
+ "Eleven plus one","That’s the implementation plan."],
+[5,"A good meeting agenda should:",
+ "Say what participants must prepare, not only list topics","The reviewer stresses preparation, not just a topic list.",
+ "List topics only, to keep it short","Topics alone leave people unprepared.",
+ "Be shared after the meeting","An agenda is step 0; it comes before the meeting.",
+ "Replace the confirming e-mail","The e-mail is a separate final step."],
+[5,"What meeting practice is linked to Jeff Bezos/Amazon?",
+ "Silent reading of written memos before discussion","The reading says this improves preparation and critical thinking.",
+ "Standing meetings with no agenda","Amazon’s practice is the written memo, and agendas are step 0.",
+ "Brainstorming before reading anything","The memo is read first, then discussed.",
+ "Sending slides only after the meeting","The memo is read during/before discussion, not afterward."],
+[5,"Which order is correct for meeting steps 2 → 3 → 4?",
+ "Brainstorm → MEAT → Confirm assignments","2 Brainstorming, 3 MEAT, 4 Confirm assignments.",
+ "MEAT → Brainstorm → Confirm assignments","Brainstorming (2) comes before the MEAT (3).",
+ "Brainstorm → Confirm assignments → MEAT","Assignments (4) come after the MEAT (3).",
+ "Agenda → Meet & review → Brainstorm","Those are steps 0, 1, 2."],
+
+[6,"Per the professor, what do you benchmark FIRST?",
+ "Yourself","“YOURself! You gotta know YOU BEST and YOU FIRST.”",
+ "Your team","Your team is second.",
+ "Your closest, similar competitor","The competitor is third.",
+ "The industry leader","The industry leader is fourth."],
+[6,"What is the THIRD level of the professor’s benchmarking order?",
+ "Your closest and similar competitor","Order: yourself, your team, closest similar competitor, industry leader.",
+ "Your team","Your team is second.",
+ "The industry leader","The industry leader is fourth, the last level.",
+ "Yourself","Yourself is first."],
+[6,"What is the correct benchmarking process?",
+ "Plan → Research & collect data → Analyze → Action plan & monitor","That’s the four-step process from the review.",
+ "Collect data → Plan → Action plan → Analyze","You plan what to benchmark before collecting data.",
+ "Analyze → Plan → Collect data → Monitor","Analysis needs data first.",
+ "Define → Measure → Analyze → Improve → Control","That’s DMAIC from Six Sigma."],
+[6,"Internal benchmarking compares performance:",
+ "Within the organization","Internal = within the organization.",
+ "Against direct competitors","That’s competitive benchmarking.",
+ "Against outside organizations in general","That’s external benchmarking.",
+ "Against government regulations","That’s compliance, not internal benchmarking."],
+[6,"Which is an example of QUANTITATIVE benchmarking?",
+ "Comparing inventory turnover numbers","Quantitative uses numbers like turnover, on-time delivery and perfect orders.",
+ "Studying a competitor’s best practices","Studying practices is qualitative.",
+ "Interviewing staff about morale","That gives qualitative insight, not a numeric benchmark.",
+ "Copying a leader’s warehouse layout","That’s adopting a practice, not measuring numbers."],
+[6,"What are the three benchmarking factors?",
+ "Comparability, Compliance, Change","The three C’s from the review.",
+ "Cost, Customer, Competitor","Not the listed factors.",
+ "Comparability, Cost, Control","Cost and Control aren’t the listed factors.",
+ "Scope, Time, Cost","Those are the triple constraints."],
+[6,"Which is NOT one of the five benchmarking study types?",
+ "Promotional","The five are Financial, Functional, Performance, Product, Strategic.",
+ "Financial","Financial is one of the five types.",
+ "Strategic","Strategic is one of the five types.",
+ "Functional","Functional is one of the five types."],
+
+[7,"What is a storyboard?",
+ "A tool to plan and show ideas using pictures and short text","That’s the review’s simple meaning.",
+ "A chart of tasks over time","That’s a Gantt chart.",
+ "A list of root causes of a problem","That’s a fishbone diagram.",
+ "A step-by-step instruction document","That’s an SOP."],
+[7,"According to the slides, what is the FIRST step in making a storyboard?",
+ "Define the purpose","Define the Purpose → Write a script/outline first → Use simple, clear visuals.",
+ "Use simple, clear visuals","Visuals come last.",
+ "Write a script or outline","The outline comes second, after you define the purpose.",
+ "Pilot and verify","That’s step 8 of the 11+1 plan."],
+[7,"Who is credited with early storyboard development?",
+ "Walt Disney Studios and animator Webb Smith","The video credits Disney and Webb Smith.",
+ "Kaplan and Norton","They developed the Balanced Scorecard.",
+ "Kaoru Ishikawa","Ishikawa is linked to the fishbone diagram.",
+ "Henry Gantt","Gantt is linked to the Gantt chart."],
+[7,"Which is NOT one of the three storyboard benefits?",
+ "It removes the need to test the solution","The benefits are saving time, easier production and sharing vision. Testing is still needed.",
+ "Saves time","Saving time is a listed benefit.",
+ "Makes production easier","Easier production is a listed benefit.",
+ "Clearest way to share your vision","Sharing vision is a listed benefit."],
+
+[8,"What is a project charter?",
+ "An internal document explaining why a project exists and what it will deliver","That’s the review’s simple meaning.",
+ "A legal contract with an outside supplier","Supplier contracts belong to procurement or an MLA.",
+ "A chart of tasks over time","That’s a Gantt chart.",
+ "A list of the company’s financial results","That’s financial performance, not a charter."],
+[8,"Which is NOT one of the eight parts of the sample project charter?",
+ "SWOT analysis","SWOT belongs to the Business Analysis, not the charter.",
+ "Deliverables","Deliverables is part 2.",
+ "Project milestones","Milestones is part 4.",
+ "Project authorization","Authorization is part 8."],
+[8,"What is the LAST part of the sample project charter?",
+ "Project authorization","Part 8 is authorization: sponsor/manager approval.",
+ "Project goals","Goals is part 1.",
+ "Related documents","Related documents is part 6.",
+ "Scope definition","Scope definition is part 3."],
+[8,"In a project charter, “Out of Scope” means:",
+ "What the project will NOT include","In scope = included; out of scope = excluded.",
+ "Tasks that are behind schedule","Schedule status isn’t scope.",
+ "Work done by outside contractors","Who does the work is org structure, not scope.",
+ "Items over budget","Budget is cost, a separate constraint."],
+[8,"In a project charter, what are dependencies?",
+ "Inputs the project needs","Dependencies = needed inputs.",
+ "Expected conditions","Those are assumptions.",
+ "Checkpoints along the way","Those are milestones.",
+ "Sponsor or manager approval","That’s authorization."],
+[8,"In a project charter, what are assumptions?",
+ "Conditions you expect to be true","Assumptions = expected conditions.",
+ "Inputs the project needs","Those are dependencies.",
+ "What the project will deliver","Those are deliverables.",
+ "Who approves the project","That’s authorization."],
+
+[9,"What does activity-based costing (ABC) do?",
+ "Assigns overhead/indirect costs based on the activities that cause them","That’s the ABC definition.",
+ "Assigns all costs equally to every product","ABC exists to avoid equal allocation.",
+ "Only tracks direct materials","ABC focuses on overhead/indirect costs.",
+ "Sets retail prices using a 50% markup","That’s the markup topic."],
+[9,"What is the FIRST step of ABC?",
+ "Identify the activities performed in the organization","Step 1 is identifying the activities.",
+ "Calculate unit product costs","That’s step 5, the last.",
+ "Calculate activity rates for each cost pool","That’s step 3.",
+ "Allocate activity rates to products","That’s step 4."],
+[9,"How is an ABC activity rate calculated?",
+ "Total activity cost pool ÷ Total cost driver quantity","Rate = cost pool ÷ driver quantity.",
+ "Total cost driver quantity ÷ Total cost pool","That’s inverted.",
+ "Total cost pool × Driver quantity","You divide, not multiply.",
+ "Selling price − Cost","That’s the markup amount."],
+[9,"The purchasing cost pool is $12,000 and there are 400 purchase requisitions. What is the activity rate?",
+ "$30 per requisition","$12,000 ÷ 400 = $30.",
+ "$300 per requisition","Check the division: 12,000 ÷ 400 = 30.",
+ "$0.03 per requisition","That divides 400 by 12,000; it’s inverted.",
+ "$4,800,000","That multiplies instead of dividing."],
+[9,"Which cost driver matches inspecting products?",
+ "Inspection hours","The slide pairs inspecting products with inspection hours.",
+ "Number of machine setups","That driver goes with production.",
+ "Number of customer contacts","That driver goes with customer service.",
+ "Purchase requisitions","That driver goes with purchasing materials."],
+[9,"“Number of purchase orders” is which kind of cost driver?",
+ "Transaction driver","Transaction drivers count how many times an activity happens.",
+ "Duration driver","Duration drivers measure time, like hours.",
+ "Organization-sustaining driver","Organization-sustaining is a cost level, not a driver type.",
+ "Opportunity driver","Not a class term."],
+[9,"Which is NOT one of the five ABC cost levels?",
+ "Supplier level","The five are unit, batch, product, customer and organization-sustaining.",
+ "Batch level","Batch is one of the five levels.",
+ "Customer level","Customer is one of the five levels.",
+ "Organization-sustaining","Organization-sustaining is one of the five levels."],
+[9,"Which cost driver matches customer service?",
+ "Number of customer contacts","The slide pairs customer service with customer contacts.",
+ "Direct labor hours","That driver goes with assembling products.",
+ "Number of orders","That driver goes with customer orders.",
+ "Inspection hours","That driver goes with inspecting products."],
+[9,"A $10 box of screws also needs receiving, inspection, storage and reordering. What does ABC help reveal?",
+ "The hidden activity costs on top of the purchase price","ABC can reveal hidden costs and improve decisions.",
+ "That the screws really cost only $10","ABC shows the true cost is higher than the price tag.",
+ "The supplier’s minimum order quantity","MOQ is a supplier term; ABC is about internal activity costs.",
+ "The retail markup","Markup is about selling price, not overhead."],
+
+[10,"Which list gives the 5 M’s from the review?",
+ "Manpower, Measurement, Machinery, Methods, Material","These are the 5 M’s from the review sheet.",
+ "Manpower, Money, Machinery, Methods, Marketing","Money and Marketing aren’t in the review’s 5 M’s.",
+ "Measurement, Management, Motion, Methods, Material","Management and Motion aren’t in the 5 M’s; Motion is a Lean waste.",
+ "Plan, Source, Make, Deliver, Return","That’s SCOR."],
+[10,"On a fishbone diagram, where does the problem go?",
+ "At the fish head","The problem goes at the head; causes go along the bones.",
+ "On the tail","The tail is the start of the spine, not the problem.",
+ "Along the bones","The bones hold possible causes.",
+ "In a diamond shape","Diamonds are decisions on a process map."],
+[10,"CRD stockouts caused by incorrect counts fall under which fishbone category?",
+ "Measurement","Wrong counts are a measurement problem.",
+ "Material","Material would be late or poor supply.",
+ "Methods","Methods would be weak reorder rules.",
+ "Machinery","Machinery would be equipment problems."],
+[10,"A fishbone diagram is also called:",
+ "An Ishikawa or cause-and-effect diagram","The review names it Ishikawa/Fishbone, a cause-and-effect diagram.",
+ "A Pareto chart","A Pareto chart ranks categories by size.",
+ "A swimlane map","A swimlane map shows who does each process step.",
+ "A Gantt chart","A Gantt chart shows tasks over time."],
+[10,"Weak reorder rules causing stockouts fall under which fishbone category?",
+ "Methods","Rules and procedures are Methods.",
+ "Manpower","Manpower would be staffing or skills.",
+ "Material","Material is about the supplies themselves.",
+ "Measurement","Measurement would be wrong counts or data."],
+
+[11,"What is the correct order of the six supply chain stages?",
+ "Raw Materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer","That’s the class transcript order.",
+ "Supplier → Raw Materials → Manufacturer → Retailer → Wholesaler → Customer","Raw materials come first, and the wholesaler comes before the retailer.",
+ "Raw Materials → Manufacturer → Supplier → Retailer → Wholesaler → Customer","The supplier comes before the manufacturer.",
+ "Manufacturer → Supplier → Retailer → Customer → Wholesaler → Raw Materials","This reverses much of the chain."],
+[11,"In the six-stage chain, what comes right after the manufacturer?",
+ "Wholesaler/Distributor","Manufacturer → Wholesaler/Distributor → Retailer.",
+ "Retailer","The retailer comes after the wholesaler.",
+ "Supplier","The supplier comes before the manufacturer.",
+ "Customer","The customer is last."],
+[11,"Besides products, what else flows between supply chain organizations?",
+ "Information","The review notes information also flows between organizations.",
+ "Nothing else","Information also flows.",
+ "Only money, never information","Information flows are explicitly mentioned.",
+ "Only returned products","Returns exist, but the review highlights information."],
+
+[12,"What are the three constraints of the iron triangle?",
+ "Scope, Time, Cost","Exam reminder: know TIME, SCOPE, COST.",
+ "Quality, Risk, Benefit","Those are the additions from the ProjectManager reading.",
+ "Plan, Do, Check","Not a class constraint set.",
+ "People, Process, Technology","Not the triple constraints."],
+[12,"The balance of the three constraints most directly affects:",
+ "Quality","Changing scope, time or cost can affect quality.",
+ "Markup","Markup is a pricing topic.",
+ "Wrench time","Wrench time is a maintenance metric.",
+ "The bullwhip effect","Bullwhip is a supply chain demand issue."],
+[12,"The sponsor wants 100 items analyzed instead of 25, with no extra time or resources. What is the likely result?",
+ "Quality may suffer","Scope grew while time and cost stayed fixed.",
+ "Quality will improve","More work in the same time usually hurts quality.",
+ "Nothing changes","Changing one constraint affects the others.",
+ "The project cost goes down","More scope usually needs more resources, not fewer."],
+[12,"In the iron triangle, “scope” means:",
+ "Features, functionality and work","Scope = what the project includes.",
+ "The schedule","That’s time.",
+ "Resources and budget","That’s cost.",
+ "Meeting standards","That’s quality."],
+
+[13,"What is scope creep?",
+ "Uncontrolled expansion of goals, requirements or deliverables after work is agreed","That’s the formal class wording.",
+ "A planned reduction in project scope","Scope creep is growth, not reduction.",
+ "A delay caused by a bottleneck","That’s a bottleneck.",
+ "Ordering more than demand","That’s closer to the bullwhip effect."],
+[13,"Which is an example of scope creep?",
+ "The sponsor adds an automated ordering system to an inventory-recommendation project","New work was added after scope was agreed.",
+ "The team finishes a milestone early","Finishing early isn’t added scope.",
+ "The team writes a confirming e-mail","That’s a meeting step.",
+ "The budget is approved in the charter","That’s authorization."],
+[13,"Before accepting added work, what should the team do?",
+ "Check it supports the goal and get approval for time, scope or cost changes","That’s how to control scope creep.",
+ "Accept it to keep the sponsor happy","That’s exactly how scope creep happens.",
+ "Refuse every change automatically","Some changes are valid; they need approval.",
+ "Add it quietly without changing the schedule","Unadjusted schedule and budget is the definition of scope creep."],
+
+[14,"What does RFQ stand for?",
+ "Request for Quote","RFQ = Request for Quote: you ask for a price.",
+ "Request for Qualification","Not the class definition.",
+ "Required Formal Quantity","Not a real term here.",
+ "Request for Quality","Not the class definition."],
+[14,"How does an RFP differ from an RFQ?",
+ "An RFP asks vendors for a detailed proposed solution","RFP = proposal; RFQ = price quote.",
+ "An RFP only asks for a price","That’s an RFQ.",
+ "An RFP is a confidentiality agreement","That’s an NDA.",
+ "An RFP sets the minimum order size","That’s MOQ."],
+[14,"A supplier won’t sell fewer than 2,500 pieces. That is its:",
+ "MOQ","MOQ = Minimum Order Quantity.",
+ "KPI","A KPI is a performance measure.",
+ "ERP","ERP is business software.",
+ "RFQ","An RFQ is a request for a price."],
+[14,"What does an NCNDA add beyond a regular NDA?",
+ "It also prevents bypassing a business intermediary","Non-Circumvention means you can’t go around the intermediary.",
+ "It sets a minimum order quantity","That’s MOQ.",
+ "It requests a price quote","That’s an RFQ.",
+ "It defines key performance indicators","That’s KPI."],
+[14,"What does ERP stand for?",
+ "Enterprise Resource Planning","ERP is software connecting business functions.",
+ "Effective Reorder Point","Not the class definition.",
+ "External Resource Profile","Not the class definition.",
+ "Economic Return on Purchase","Not the class definition."],
+[14,"What is the main purpose of an NDA?",
+ "Protect confidential information","NDA = Non-Disclosure Agreement.",
+ "Request a detailed proposal","That’s an RFP.",
+ "License a manufacturer to make goods","That’s an MLA.",
+ "Measure key performance","That’s a KPI."],
+[14,"What does KPI stand for?",
+ "Key Performance Indicator","A KPI is an important performance measurement.",
+ "Key Purchasing Index","Not the class definition.",
+ "Known Process Input","Not the class definition.",
+ "Key Profit Increase","Not the class definition."],
+
+[15,"What does a Gantt chart show?",
+ "Tasks over time with start/end dates and milestones","That’s the review definition.",
+ "Root causes of a problem","That’s a fishbone.",
+ "Categories ranked largest to smallest","That’s a Pareto chart.",
+ "Who performs each process step","That’s a swimlane map."],
+[15,"What does a Pareto chart show?",
+ "Categories sorted largest to smallest, often with a cumulative line","That’s the review definition.",
+ "Tasks scheduled over time","That’s a Gantt chart.",
+ "Causes grouped under the 5 M’s","That’s a fishbone.",
+ "Decisions shown as diamonds","That’s a process map."],
+[15,"Which tool finds which items cause most warehouse requests?",
+ "Pareto chart","Pareto ranks items by their contribution.",
+ "Gantt chart","Gantt tracks deadlines.",
+ "Fishbone diagram","Fishbone explores causes of one problem.",
+ "Storyboard","Storyboards plan visuals."],
+[15,"What is the FIRST step of the Pareto procedure?",
+ "Choose the categories, measurement and time period","Then collect data, total by category and draw descending bars.",
+ "Draw descending bars","Drawing comes after you collect and total the data.",
+ "Add a cumulative percentage line","That’s an optional last step.",
+ "Total the data by category","You need categories and data first."],
+
+[16,"What is the +1 BONUS step of the 11+1 implementation plan?",
+ "Review and adjust","Exam reminder: +1 = REVIEW AND ADJUST.",
+ "Send a confirming e-mail","That’s the last meeting step.",
+ "Pilot and verify the solution","That’s step 8.",
+ "Plan and launch change projects","That’s the last SCOR implementation phase."],
+[16,"What is step 1 of the 11+1 plan?",
+ "Identify and approve the project resource plan","Step 1 is the resource plan.",
+ "Establish the project schedule","That’s step 2.",
+ "Review the project charter with the team","That’s step 3.",
+ "Conduct AS IS gap analysis","That’s step 5."],
+[16,"In the 11+1 plan, what comes right after “Build test solution, Working Model”?",
+ "Pilot and verify the solution","Step 7 Build → step 8 Pilot and verify.",
+ "Roll out to project scope","Rollout is step 9, after piloting.",
+ "Develop and approve storyboard","The storyboard is step 6, before building.",
+ "Define process control measures","That’s step 10."],
+[16,"In the 11+1 plan, what comes right after “Develop baseline selected as in scope”?",
+ "Conduct AS IS status and process gap analysis","Step 4 baseline → step 5 AS IS gap analysis.",
+ "Review project charter with the team","That’s step 3, before the baseline.",
+ "Build test solution","That’s step 7.",
+ "Scale implementation","That’s step 11."],
+[16,"Where does the solution design storyboard appear in the 11+1 plan?",
+ "Step 6, right after the AS IS gap analysis","Step 5 gap analysis → step 6 storyboard → step 7 build.",
+ "Step 1, before resources","Step 1 is the resource plan.",
+ "Step 9, during rollout","Rollout comes after the storyboard, build and pilot.",
+ "The +1 bonus step","The +1 is review and adjust."],
+[16,"What is step 11 of the 11+1 plan?",
+ "Scale implementation to targeted supply chains in the definition matrix","Step 11 scales it up, then +1 reviews and adjusts.",
+ "Define process control measures","That’s step 10.",
+ "Roll out solution and evaluate metric impact","That’s step 9.",
+ "Review and adjust","That’s the +1 bonus step."],
+[16,"Which step of the 11+1 plan includes a formal kickoff date?",
+ "Step 2: Establish project schedule","Step 2 sets the schedule including the formal kickoff.",
+ "Step 1: Approve resource plan","Step 1 covers resources, not the kickoff.",
+ "Step 3: Review charter with team","Step 3 reviews background and expectations.",
+ "Step 8: Pilot and verify","Step 8 is testing the solution."],
+
+[17,"What did the guest speaker emphasize?",
+ "Be likable, do what you say, be accountable, build leadership through small responsibilities","That’s the guest speaker summary.",
+ "Avoid small responsibilities and aim for top roles","He said leadership builds through smaller responsibilities.",
+ "Focus only on technical skills","He stressed likability and accountability.",
+ "Avoid networking until you graduate","Networking is encouraged as a student."],
+[17,"The CRD Keep-Stock project focuses on:",
+ "The top 25–50 frequently purchased Grainger items","CRD wants min/max, reorder timing, storage and layout for those items.",
+ "Every item in the campus catalog","The scope is the top 25–50 items.",
+ "Grounds manpower staffing","That’s a different campus project.",
+ "Devotional setup layouts","That’s a different campus project."],
+[17,"What did the professor say about resumes?",
+ "Create resume-worthy achievements and show measurable value","Document what you did with dates and numbers.",
+ "List job titles only","He wants measurable achievements.",
+ "Leave out class projects","Class projects with results are resume material.",
+ "Resumes don’t matter for networking","He tied measurable accomplishments to opportunities."],
+
+[18,"What is the bullwhip effect?",
+ "Small changes in customer demand become larger order swings moving upstream","That’s the review definition.",
+ "A stage where progress slows down","That’s a bottleneck.",
+ "Adding work to a project little by little","That’s scope creep.",
+ "80% of results from 20% of causes","That’s the Pareto principle."],
+[18,"The bullwhip effect is also called the:",
+ "Whiplash effect","The review lists Whiplash Effect as another name.",
+ "Observer effect","The Observer Effect is from wrench-time measurement.",
+ "Pareto effect","Pareto is the 80/20 principle.",
+ "Ripple constraint","Not a class term."],
+[18,"Which is a contributor to the bullwhip effect?",
+ "Delayed ordering and poor communication","Listed contributors: delayed ordering, poor communication, demand misjudgment, disorganization.",
+ "Accurate demand forecasts","Accurate forecasts reduce bullwhip.",
+ "Sharing real-time sales data","Better information sharing reduces bullwhip.",
+ "Stable, predictable demand","Bullwhip starts from changes in demand."],
+[18,"In which direction does the bullwhip effect amplify demand swings?",
+ "Upstream, toward suppliers","Order variation grows as it travels upstream.",
+ "Downstream, toward customers","The swings grow going back toward suppliers.",
+ "It stays the same at every stage","The point is that variation grows.",
+ "Only inside the retailer","It spreads across the whole chain."],
+[18,"Which is a possible RESULT of the bullwhip effect?",
+ "Excess inventory","Results include excess inventory, overtime, quality problems and longer lead time.",
+ "Shorter lead times","Bullwhip tends to lengthen lead times.",
+ "Perfectly matched supply and demand","Bullwhip causes mismatch.",
+ "Lower wrench time","Wrench time is unrelated."],
+
+[19,"What is gap analysis?",
+ "Comparing current performance to desired performance and planning how to close the gap","That’s the class definition.",
+ "Ranking problems by size","That’s Pareto.",
+ "Listing a project’s scope and milestones","That’s a project charter.",
+ "Comparing yourself to the industry leader only","That’s one benchmarking level."],
+[19,"Current stockouts are 5 per month. The target is 1 per month. What is the gap?",
+ "4 per month","5 − 1 = 4.",
+ "6 per month","That adds instead of subtracting.",
+ "5 per month","That’s the current state, not the gap.",
+ "80%","That’s a percentage reduction, not the gap the example uses."],
+[19,"Which is NOT one of ClearPoint’s four gap types?",
+ "Pricing","The four are Performance, Tracking, Definition, Strategy.",
+ "Performance","Performance is one of the four.",
+ "Tracking","Tracking is one of the four.",
+ "Strategy","Strategy is one of the four."],
+[19,"What is the FIRST step of gap analysis on the slides?",
+ "Define the focus","Define the Focus → Current & Desired State → Analyze causes and solution.",
+ "Analyze the causes of the gap","Analysis is the last slide step.",
+ "Implement the plan","That’s the Lucid reading’s last step.",
+ "Draw a fishbone","Fishbone may help analysis, but it isn’t step one."],
+[19,"What kind of gap analysis did the professor ask for?",
+ "A working Excel file that recalculates when inputs change","He wanted a live model with baseline, target and owner.",
+ "A hand-drawn chart","He asked for a working Excel version.",
+ "A PowerPoint with fixed numbers","He wanted it to recalculate.",
+ "A verbal summary only","He asked for a measurable, working file."]
+];
+
+QS.push(
+[20,"What does a swimlane process map show?",
+ "Which person, team or department performs each step","Swimlanes group steps by who is responsible.",
+ "Tasks over time","That’s a Gantt chart.",
+ "Root causes of a problem","That’s a fishbone.",
+ "Costs per activity","That’s ABC costing."],
+[20,"Before improving a process, which version should you map first?",
+ "The current AS IS process","Map what actually happens now before changing it.",
+ "The ideal future process","You need the current state first to see the gap.",
+ "What you think happens","The reviewer warns against drawing only what you think happens.",
+ "The competitor’s process","That’s benchmarking, not process mapping."],
+[20,"What is the FIRST of the six process-map steps?",
+ "Identify the problem","Identify problem → Brainstorm → Boundaries → Sequence → Draw symbols → Finalize.",
+ "Draw basic flowchart symbols","That’s step 5.",
+ "Brainstorm activities","That’s step 2.",
+ "Finalize the flowchart","That’s step 6."],
+[20,"What is a process map?",
+ "A flowchart showing the steps, actions and decisions in a process from start to end","That’s the review definition.",
+ "A step-by-step written instruction document","That’s an SOP.",
+ "A chart of project tasks over time","That’s a Gantt chart.",
+ "A list of strengths and weaknesses","That’s SWOT."],
+
+[21,"What is the FIRST category of the professor’s Business Analysis?",
+ "Strategic Background/Profile","Category 1, with only relevant context.",
+ "Problem/Issue","That’s category 2.",
+ "Solution","That’s category 3.",
+ "SWOT","That’s category 4."],
+[21,"What did the professor say about the Strategic Background?",
+ "Don’t tell them things they already know","Include only relevant context.",
+ "Include the full company history","Only relevant context belongs there.",
+ "Put the solution there","The solution is category 3.",
+ "Skip it entirely","It’s category 1; keep it short and relevant."],
+[21,"The Problem/Issue in a Business Analysis should be:",
+ "Narrow and specific","“DO NOT go too broad. Focus on a specific, narrow problem.”",
+ "As broad as possible","He warned against going too broad.",
+ "Always negative","It can be positive or negative.",
+ "Written after the SWOT","It’s category 2, before the SWOT."],
+[21,"Critical Success Factors and Critical Business Issues are:",
+ "External and internal, respectively","Success Factors = external; Business Issues = internal.",
+ "Internal and external, respectively","That’s swapped.",
+ "Both internal","Success Factors are external.",
+ "Both financial measures","They are not financial categories."],
+[21,"When should a chart be explained in the Business Analysis?",
+ "Before the chart","The professor wants the explanation BEFORE the chart.",
+ "After the chart","He specifically said before.",
+ "Never; charts speak for themselves","“DON’T expect them to connect the dots!”",
+ "Only in the appendix","Explain it in the flow, before the chart."],
+[21,"“Review and adjust” belongs to which framework?",
+ "The 11+1 implementation plan","It’s the +1 bonus step, not one of the 10 Business Analysis categories.",
+ "The 10 Business Analysis categories","The reviewer says it belongs to the separate 11+1 plan.",
+ "The six meeting steps","The meeting ends with a confirming e-mail.",
+ "SCOR’s five processes","SCOR ends with RETURN."],
+[21,"Which belongs in the Financial Performance category?",
+ "Gross margin, operating margin, economic profit","Use data to show impact.",
+ "Strengths and weaknesses","That’s SWOT.",
+ "Customers and suppliers","That’s the External Profile.",
+ "Employees and facilities","That’s the Internal Profile."],
+[21,"How many categories are in the professor’s Business Analysis?",
+ "10","Ten categories, from Strategic Background to External Profile.",
+ "11 + 1","That’s the implementation plan.",
+ "5","Five is SCOR’s processes.",
+ "8","Eight is the project charter."],
+[21,"Which is a technique for gathering Business Analysis information?",
+ "Interview stakeholders and read the company’s 10-K","Listed techniques include interviews, the website and 10-K, business plans and analysts.",
+ "Guess the numbers to save time","Everything should be supported by data.",
+ "Copy a template without editing","He warned against leaving template text.",
+ "Only use opinions from the team","Use stakeholders, filings and analysts."],
+[21,"What is the Business Analysis flow the exam reminder highlights?",
+ "Problem → Solution → Data","Everything after the solution supports the problem and solution with numbers.",
+ "Data → SWOT → Problem","The problem comes first.",
+ "Solution → Problem → Data","You define the problem before the solution.",
+ "Plan → Source → Make","That’s SCOR."],
+
+[22,"What is the correct order of the Traditional supply chain method?",
+ "DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE","That’s the Traditional order from the review.",
+ "PLAN → SOURCE → MAKE → DELIVER → RETURN","That’s SCOR.",
+ "SOURCE SELECTION → DESIGN DEVELOP → PLAN → MANAGE → PROCURE","Design comes first and Manage is last.",
+ "PLAN → DESIGN DEVELOP → PROCURE → SOURCE SELECTION → MANAGE","Traditional starts with Design/Develop."],
+[22,"What is the key difference between Traditional and SCOR?",
+ "Traditional MANAGE covers making through returns; SCOR names DELIVER and RETURN separately","That’s the difference the review stresses.",
+ "SCOR has no planning stage","SCOR starts with PLAN.",
+ "Traditional has no sourcing stage","Traditional has SOURCE SELECTION.",
+ "They are identical","They have different stages and emphasis."],
+[22,"Which framework starts with PLAN?",
+ "SCOR","SCOR: PLAN → SOURCE → MAKE → DELIVER → RETURN.",
+ "Traditional","Traditional starts with DESIGN DEVELOP.",
+ "DMAIC","DMAIC starts with Define.",
+ "11+1","11+1 starts with the resource plan."],
+[22,"In the Traditional method, contracts belong to which stage?",
+ "PROCURE","Procurement includes contracts.",
+ "DESIGN DEVELOP","Design covers specs, shipping, packaging and materials.",
+ "PLAN","Planning covers demand, inventory, labor, timing and budget.",
+ "MANAGE","Management covers making, shipping and returns."],
+[22,"In the Traditional method, backup suppliers and certifications are considered in:",
+ "SOURCE SELECTION","Sourcing considers backups, location, quality, inspection and certifications.",
+ "PROCURE","Procurement is about contracts.",
+ "MANAGE","Management is making, shipping and returns.",
+ "PLAN","Planning is demand, inventory and budget."],
+
+[23,"What is the Pareto principle?",
+ "A small share of causes often accounts for a large share of results","Often called the 80/20 rule.",
+ "Every cause contributes equally","Pareto says contributions are unequal.",
+ "Demand swings grow upstream","That’s the bullwhip effect.",
+ "Scope, time and cost must balance","That’s the triple constraint."],
+[23,"Is the 80/20 rule an exact guarantee?",
+ "No, it’s a useful pattern; verify with real data","The reviewer says it’s a pattern, not a guarantee of exact percentages.",
+ "Yes, always exactly 80% and 20%","The percentages vary in real data.",
+ "Yes, but only for inventory","It’s a general pattern, not exact anywhere.",
+ "No, it has been disproven","It’s still a useful pattern."],
+
+[24,"Which question reflects the employer mindset?",
+ "“How can we save the company money?”","That’s the professor’s employer-mindset question.",
+ "“When is my shift over?”","That’s task-focused, an employee mindset.",
+ "“Is this in my job description?”","That limits value instead of adding it.",
+ "“Who can do this for me?”","The employer mindset takes ownership."],
+[24,"What three reasons did the professor give to take advantage of college?",
+ "Skills, Experience, Networking","Those are the three major reasons.",
+ "Grades, Degrees, Salary","Not the listed reasons.",
+ "Time, Scope, Cost","Those are the triple constraints.",
+ "Effort, Attitude, Luck","Effort and attitude are the two things you control."],
+
+[25,"A product costs $10 and has a 50% markup on cost. What is the selling price?",
+ "$15","$10 + (50% × $10) = $15.",
+ "$20","That’s a 100% markup.",
+ "$5","That subtracts the markup.",
+ "$10.50","50% of $10 is $5, not $0.50."],
+[25,"What is the markup % formula?",
+ "(Selling price − Cost) ÷ Cost × 100","Markup is measured on cost.",
+ "(Selling price − Cost) ÷ Selling price × 100","That’s profit margin, which is measured on price.",
+ "Cost ÷ Selling price × 100","That’s the cost-to-price ratio.",
+ "Selling price × Cost","Not a markup formula."],
+[25,"An item costs $20 and sells for $30. What is the markup %?",
+ "50%","($30 − $20) ÷ $20 = 50%.",
+ "33%","That’s the margin: $10 ÷ $30. Markup divides by cost.",
+ "10%","$10 is the dollar markup, not the percent.",
+ "150%","Price is 150% of cost; the markup is 50%."],
+[25,"What general retail minimum markup did the professor mention?",
+ "50%","He mentioned a 50% minimum as a general example, while saying real markups vary.",
+ "10%","Not the figure he used.",
+ "25%","Not the figure he used.",
+ "100%","Not the figure he used."],
+[25,"How should you treat company-specific markups like Costco’s?",
+ "As classroom examples, not universal rules","Real markups vary greatly by company.",
+ "As the legal minimum for all retailers","There’s no universal legal markup.",
+ "As exact exam formulas","He framed them as examples.",
+ "As profit margins","Markup and margin are different."],
+
+[26,"What must a value proposition include?",
+ "Numbers: dollars saved, revenue, time saved or fewer errors","“Numbers, numbers, numbers.”",
+ "Only a description of the problem","The problem is category 2; value needs numbers.",
+ "A list of team members","That’s org structure.",
+ "General feelings about the solution","He wants measurable benefit."],
+[26,"Complete the professor’s quote: “Your value proposition tells you…”",
+ "“…the value of your analysis.”","That’s the exact wording.",
+ "“…the cost of your project.”","Not the quote.",
+ "“…who your customers are.”","Not the quote.",
+ "“…how long the project takes.”","Not the quote."],
+
+[27,"In SWOT, which two are INTERNAL?",
+ "Strengths and Weaknesses","S and W are internal; O and T are external.",
+ "Opportunities and Threats","Those are external.",
+ "Strengths and Opportunities","Opportunities are external.",
+ "Weaknesses and Threats","Threats are external."],
+[27,"For the Business Analysis SWOT, how many points per category?",
+ "Five","Five in EACH category, tied to the problem/solution.",
+ "Three","He required five.",
+ "One","He required five.",
+ "As many as you like","He required exactly five per category."],
+[27,"For a new CRD reorder rule, “supplier delays” is a:",
+ "Threat","An external risk is a threat.",
+ "Strength","Delays aren’t a positive internal factor.",
+ "Weakness","Weaknesses are internal; supplier delays are external.",
+ "Opportunity","Delays are negative, not an opportunity."],
+[27,"For a new CRD reorder rule, “extra data upkeep” is a:",
+ "Weakness","It’s an internal drawback.",
+ "Threat","Threats are external; upkeep is internal.",
+ "Strength","Extra work is a drawback.",
+ "Opportunity","Opportunities are external positives."],
+
+[28,"Relative to CRD, Grainger is:",
+ "Upstream","Suppliers are upstream.",
+ "Downstream","Downstream is toward the customer, like campus departments.",
+ "A bottleneck","A supplier isn’t automatically a bottleneck.",
+ "An end consumer","Grainger supplies CRD."],
+[28,"Which is DOWNSTREAM?",
+ "Retailers and customers","Downstream = distribution, retailers, customers.",
+ "Raw materials","Raw materials are upstream.",
+ "Manufacturers","Manufacturers are upstream.",
+ "Suppliers","Suppliers are upstream."],
+
+[29,"What is a bottleneck?",
+ "A stage where progress slows, causing delays and lower efficiency","That’s the class definition.",
+ "Extra work added to a project","That’s scope creep.",
+ "Order swings growing upstream","That’s bullwhip.",
+ "A waste from walking too much","That’s Motion waste."],
+[29,"Why might improving a non-bottleneck step not help?",
+ "The bottleneck still limits the whole process","Speeding up other steps doesn’t fix the slowest one.",
+ "Non-bottleneck steps never need work","They can need work, but it won’t raise overall output.",
+ "It always increases costs","Cost isn’t the reason.",
+ "It causes scope creep","Unrelated."],
+[29,"What bottleneck example did the slides use?",
+ "COVID-19 transportation restrictions","The slides used COVID-19 transportation restrictions.",
+ "The electric-box knockout dispute","That’s the MLA story.",
+ "Rising light-bulb demand","That’s the bullwhip example.",
+ "Missing agenda items","That’s about meetings."],
+
+[30,"What is an SOP?",
+ "A detailed, step-by-step document for routine tasks","SOP = Standard Operating Procedure.",
+ "A visual map of process flow","That’s a process map.",
+ "A legal agreement with a manufacturer","That’s an MLA.",
+ "A request for vendor proposals","That’s an RFP."],
+[30,"How does a process map differ from an SOP?",
+ "A process map shows the flow; an SOP explains how to do each step","That’s the distinction in the review.",
+ "An SOP shows the flow; a process map explains each step","That’s swapped.",
+ "They are the same thing","They serve different purposes.",
+ "A process map is only for finance","Process maps apply to any process."],
+[30,"What do SOPs help tasks be?",
+ "Consistent, efficient and safe","That’s the purpose listed in the review.",
+ "Faster but less consistent","SOPs improve consistency.",
+ "Optional for staff","SOPs standardize the routine.",
+ "Creative and different every time","SOPs make work repeatable."],
+
+[31,"What does MLA stand for in this class?",
+ "Manufacturing License Agreement","It permits a manufacturer to make goods to agreed specs.",
+ "Modern Language Association","That’s a citation style, not the class topic.",
+ "Minimum Lot Allowance","Not a class term.",
+ "Master Logistics Agreement","Not the class definition."],
+[31,"What was the lesson of the electric-box knockout story?",
+ "Missing specifications led to a costly dispute and returns","Include detailed specs, materials and defect responsibility.",
+ "Lower prices always save money","The story is about missing specs.",
+ "Never use overseas suppliers","The issue was the agreement, not location.",
+ "Wrench time was too low","Unrelated."],
+[31,"Complete: “It’s not a matter of if there’s going to be an issue…”",
+ "“…it’s a matter of when.”","The professor’s saying about MLAs.",
+ "“…it’s a matter of cost.”","Not the quote.",
+ "“…it’s a matter of who.”","Not the quote.",
+ "“…it’s a matter of luck.”","Not the quote."],
+[31,"Which should an MLA include?",
+ "Drawings, materials, colors, quality requirements and defect responsibility","He listed these so the supplier knows exactly how the part should work.",
+ "Only a photo of the product","A photo shows how it looks, not how it should work.",
+ "Only the price","Price alone caused disputes in the story.",
+ "Only the delivery date","Specs and responsibilities are the core."],
+
+[32,"Complete the quote: “If you can’t measure it, you can’t manage it…”",
+ "“…if you can’t manage it, you can’t improve it.”","Memorize the full wording.",
+ "“…if you can’t manage it, you can’t sell it.”","The ending is “improve it.”",
+ "“…if you can’t manage it, delegate it.”","Not the quote.",
+ "“…so measure everything daily.”","Not the quote."],
+[32,"Who did the professor attribute the measurement quote to?",
+ "Drucker","He attributed it to Drucker.",
+ "Karrass","Karrass is the negotiation quote.",
+ "J Cole","J Cole is “play the game.”",
+ "Robert Kiyosaki","Kiyosaki is the networking quote."],
+
+[33,"In the Business Analysis, Grainger as a supplier belongs in the:",
+ "External Profile","External = customers, suppliers, markets.",
+ "Internal Profile","Internal is about your own people and operations.",
+ "Strategic Background","That’s relevant context, not who is affected.",
+ "Critical Business Issues","Those are internal issues."],
+[33,"CRD staff affected by a new process belong in the:",
+ "Internal Profile","Internal = employees, facilities, operations affected inside.",
+ "External Profile","External is customers and suppliers.",
+ "Value Proposition","That’s the numeric benefit.",
+ "Critical Success Factors","Those are external factors."],
+
+[34,"On a process map, what does a DIAMOND mean?",
+ "Decision (Yes/No)","Diamonds branch on a yes/no question.",
+ "Start/End","That’s an oval.",
+ "Process/Action","That’s a rectangle.",
+ "Input/Output","That’s a parallelogram."],
+[34,"On a process map, what does a PARALLELOGRAM mean?",
+ "Input/Output or data","Parallelograms show data going in or out.",
+ "Decision","That’s a diamond.",
+ "Start/End","That’s an oval.",
+ "Flow direction","That’s an arrow."],
+[34,"Which shape marks the START or END of a process?",
+ "Oval/Ellipse","Ovals mark start and end.",
+ "Rectangle","Rectangles are process steps.",
+ "Diamond","Diamonds are decisions.",
+ "Parallelogram","Parallelograms are inputs/outputs."],
+[34,"Which shape shows a process step or action?",
+ "Rectangle","Rectangles are process/action steps.",
+ "Oval","Ovals are start/end.",
+ "Diamond","Diamonds are decisions.",
+ "Arrow","Arrows show flow direction."],
+[34,"“Below minimum?” with Yes/No branches should be drawn as a:",
+ "Diamond","It’s a decision.",
+ "Rectangle","Rectangles are actions, not questions.",
+ "Oval","Ovals are start/end.",
+ "Parallelogram","Parallelograms are data in/out."],
+
+[36,"Lean focuses on ___; Six Sigma focuses on ___.",
+ "Waste elimination; variation reduction","Lean = waste; Six Sigma = variation, VOC, statistical rigor.",
+ "Variation reduction; waste elimination","That’s swapped.",
+ "Marketing; sales","Neither is about marketing or sales.",
+ "Scope; cost","Those are project constraints."],
+[36,"What is the correct DMAIC order?",
+ "Define, Measure, Analyze, Improve, Control","That’s DMAIC.",
+ "Design, Make, Analyze, Implement, Close","Not DMAIC.",
+ "Define, Manage, Approve, Implement, Control","The M is Measure and the A is Analyze.",
+ "Plan, Source, Make, Deliver, Return","That’s SCOR."],
+[36,"Extra walking to find warehouse parts is which Lean waste?",
+ "Motion","Unnecessary movement of people is Motion.",
+ "Conveyance","Conveyance is moving materials/products, not people walking.",
+ "Inventory","Inventory waste is extra stock.",
+ "Overproduction","Overproduction is making more than needed."],
+[36,"Which is NOT one of the seven wastes on the class slide?",
+ "Unused talent","Often listed as an 8th waste elsewhere, but not on the class slide.",
+ "Waiting","Waiting is one of the seven.",
+ "Overprocessing","Overprocessing is one of the seven.",
+ "Conveyance","Conveyance is one of the seven."],
+[36,"In Six Sigma, VOC stands for:",
+ "Voice of Customer","Six Sigma uses VOC with statistical rigor.",
+ "Volume of Cost","Not the class term.",
+ "Value of Change","Not the class term.",
+ "Variation of Control","Not the class term."],
+[36,"In Lean, “muda” means:",
+ "Waste: anything that doesn’t add value","Muda = waste.",
+ "Continuous improvement","That’s often called kaizen.",
+ "Customer demand","Not muda.",
+ "A process map","Not muda."],
+[36,"What is a Value Added activity?",
+ "One that physically transforms the thing","That’s the class definition.",
+ "One that meets non-paying stakeholder requirements","That’s Value Enabling.",
+ "Anything that takes time","Time alone doesn’t add value.",
+ "Inspection and rework","Rework is a defect waste."],
+[36,"In Lean process mapping, which three versions of the process are compared?",
+ "What you THINK it is, what it ACTUALLY is, what it SHOULD be","That’s the slide’s three views.",
+ "Past, present, future","Not the slide wording.",
+ "Plan, Do, Check","Not the slide wording.",
+ "Internal, external, competitive","Those are benchmarking types."],
+[36,"Who said “Lean … is based on the premise that anywhere work is being done, waste is being generated”?",
+ "Barbara Wheat","From the Lean Six Sigma slides.",
+ "Karrass","Karrass is the negotiation quote.",
+ "Drucker","Drucker is the measurement quote.",
+ "Kaplan and Norton","They created the Balanced Scorecard."],
+[36,"Keeping extra stock on the shelves “just in case” is which waste?",
+ "Inventory","Extra stock is Inventory waste.",
+ "Motion","Motion is people moving unnecessarily.",
+ "Waiting","Waiting is idle time.",
+ "Correction/Defects","That’s rework and errors."],
+
+[37,"Complete Karrass: “You don’t get what you deserve…”",
+ "“…you get what you negotiate.”","That’s the exact slide quote.",
+ "“…you get what you earn.”","Not the quote.",
+ "“…you get what you measure.”","That mixes in the measurement quote.",
+ "“…you get what you ask for.”","Close in spirit, but not the wording."],
+[37,"What does it mean to “learn to FLINCH”?",
+ "Show surprise so the first offer isn’t treated as final","That’s the negotiation tactic.",
+ "Accept the first offer quickly","Flinching avoids accepting the first offer.",
+ "Walk out immediately","That’s walk-away power, a different idea.",
+ "Talk first to control the room","“The first person that talks, loses!”"],
+[37,"Which saying goes with using SILENCE in negotiation?",
+ "“The first person that talks, loses!”","Ask, offer, then pause.",
+ "“Practice Makes Permanent.”","That’s from presentations.",
+ "“Information is KING/QUEEN.”","That’s about preparing facts.",
+ "“You play the game, or you let the game play you.”","That’s J Cole."],
+[37,"Which is a class negotiation tip?",
+ "Ask for MORE than you want or will take","Leave room to settle.",
+ "Ask for exactly what you need","Ask for more than you want.",
+ "Get emotional to show you care","Stay UNEMOTIONAL.",
+ "Never walk away","Maintain WALK AWAY POWER."],
+[37,"How should every negotiation end?",
+ "On a good note","Always END on a GOOD NOTE.",
+ "With a threat to walk away","Walk-away power is held, not used as a closer.",
+ "With silence","Silence is a mid-negotiation tactic.",
+ "With the other side losing","Good relationships matter for future deals."],
+[37,"“You are either NEGOTIATING or…”",
+ "“…BEING NEGOTIATED.”","That’s the slide wording.",
+ "“…LOSING.”","Not the wording.",
+ "“…WALKING AWAY.”","Not the wording.",
+ "“…NETWORKING.”","Not the wording."],
+[37,"What does “Information is KING/QUEEN” mean in negotiation?",
+ "Prepare your facts before negotiating","Information gives you leverage.",
+ "Share every detail with the other side","It’s about preparing, not oversharing.",
+ "Let the other side talk first, always","That’s the silence tactic.",
+ "Avoid research and trust instincts","The opposite: prepare facts."],
+
+[38,"Complete Kiyosaki: “The richest people look for and build NETWORKS…”",
+ "“…while others look for WORK.”","That’s the slide quote.",
+ "“…while others look for MONEY.”","Not the wording.",
+ "“…while others build SKILLS.”","Not the wording.",
+ "“…while others wait.”","Not the wording."],
+[38,"PJ Rogers said it matters most:",
+ "Who knows you and what they will do for you","Not what you know, not even who you know.",
+ "What you know","He said it doesn’t matter WHAT you know.",
+ "Who you know","He said it doesn’t really matter WHO you know.",
+ "Where you went to school","Not part of his wording."],
+[38,"In networking, what should you offer FIRST?",
+ "Help","Offer help first, then follow up.",
+ "Your resume","Lead with help, not a request.",
+ "A request for a job","Lead with help.",
+ "A story that one-ups theirs","Don’t one-up people."],
+[38,"In the chain Thought → Word → Action → Habits → ___ → Environment → Destiny, what is missing?",
+ "Character","Habits → Character → Environment.",
+ "Attitude","Not in the chain.",
+ "Effort","Not in the chain.",
+ "Networking","Not in the chain."],
+[38,"Complete: “Destiny is not by Chance…”",
+ "“…it is a choice.”","From the networking slides.",
+ "“…it is a network.”","Not the quote.",
+ "“…it is hard work.”","Not the quote.",
+ "“…it is luck.”","The quote says it’s not chance."],
+[38,"“Those that know HOW will always have a job…”",
+ "“…those that know WHY will always be their own boss!”","From the networking slides.",
+ "“…those that know WHO will always be rich.”","Not the quote.",
+ "“…those that know WHAT will always lead.”","Not the quote.",
+ "“…those that know WHEN will always win.”","Not the quote."],
+[38,"When meeting someone, what should you remember?",
+ "Their name, where they’re from, your connection, something unique","That’s the slide’s list.",
+ "Only their job title","Remember more than the title.",
+ "Only their salary","Not on the list.",
+ "Nothing; just exchange cards","Remembering details builds the relationship."],
+
+[39,"What does W.I.I.F.M. stand for?",
+ "What Is In It For Them","Understand the WHY for your audience.",
+ "What Is In It For Me","The class version focuses on the audience: Them.",
+ "Work Is Important For Managers","Not the class term.",
+ "When Is It Finally Mine","Not the class term."],
+[39,"What is step 0 of “Rock your Presentation”?",
+ "Know your audience","Step 0 comes before everything.",
+ "Overcoming fear","That’s step 1.",
+ "Great opening","That’s step 3.",
+ "Rock your Q&A","That’s step 14."],
+[39,"Complete: “Practice Makes…”",
+ "“…Permanent.”","Perfect practice: Practice Makes Permanent.",
+ "“…Perfect.”","The class version is “Permanent.”",
+ "“…Progress.”","Not the class wording.",
+ "“…Profit.”","Not the class wording."],
+[39,"How should you handle Q&A?",
+ "Answer concisely and KNOW your NUMBERS","Step 14: Rock your Q&A.",
+ "Give long answers to show expertise","Answer concisely.",
+ "Avoid questions about numbers","Know your numbers.",
+ "Read your slides again","Don’t read slides."],
+[39,"What is the “Power Pause”?",
+ "Using silence for emphasis","Step 6: silence can be powerful.",
+ "Taking a break mid-presentation","It’s a deliberate pause, not a break.",
+ "Pausing slides to read them","Don’t read slides.",
+ "Stopping to check your phone","Not the idea."],
+[39,"Which is a class presentation saying?",
+ "“DON’T expect them to connect the dots!”","Explain your content clearly.",
+ "“Let the slides speak for themselves.”","You present; slides support.",
+ "“Read every slide word for word.”","Don’t read slides.",
+ "“Stay behind the podium.”","Avoid the wall/podium."],
+
+[40,"What are the two things you can control?",
+ "Effort and Attitude","From the Play the Game slides.",
+ "Time and Money","Not the class answer.",
+ "Luck and Timing","Not the class answer.",
+ "Scope and Cost","Those are project constraints."],
+[40,"Complete J Cole: “You play the game…”",
+ "“…or you let the game play you.”","From the Play the Game slides.",
+ "“…or the game ends.”","Not the quote.",
+ "“…or you lose.”","Not the quote.",
+ "“…or you watch.”","Not the quote."],
+[40,"Which is part of knowing your capacity?",
+ "Information, data, skills, knowledge, money and helpful people","That’s the capacity list.",
+ "Only your job title","Capacity is broader.",
+ "Only money","Money is one of several.",
+ "Your competitors’ weaknesses","Not on the list."],
+
+[41,"Who developed the Balanced Scorecard?",
+ "Kaplan and Norton","The BSC was developed by Kaplan and Norton.",
+ "Walt Disney and Webb Smith","They’re credited with storyboards.",
+ "Drucker","Drucker is the measurement quote.",
+ "Karrass","Karrass is negotiation."],
+[41,"Which is NOT one of the four Balanced Scorecard perspectives?",
+ "Competitor","The four are Financial, Customer, Internal Process and Learning & Growth.",
+ "Financial/Stewardship","That’s one of the four.",
+ "Internal Process","That’s one of the four.",
+ "Organizational Capacity/Learning & Growth","That’s one of the four."],
+[41,"What is the Balanced Scorecard?",
+ "A strategic management system linking work and measures to goals","That’s the review definition.",
+ "A supplier rating card","That’s closer to a SCORcard idea.",
+ "A list of class quotes","Unrelated.",
+ "A pricing method","Unrelated."],
+
+[42,"Which statement is correct?",
+ "All KPIs are metrics, but not all metrics are KPIs","That’s the exact class quote.",
+ "All metrics are KPIs","Only key ones are KPIs.",
+ "KPIs and metrics are unrelated","KPIs are a subset of metrics.",
+ "No KPI is a metric","Every KPI is a metric."],
+[42,"Oil-price risk is an example of a:",
+ "KRI","KRIs are early risk warnings.",
+ "KPI","KPIs are mostly non-financial performance measures.",
+ "KBI","KBIs are financial.",
+ "Compliance metric","Compliance checks rules, like SOX."],
+[42,"Labor cost as a percentage of spend is an example of a:",
+ "KBI","KBIs are financial indicators.",
+ "KRI","KRIs warn of risk.",
+ "KPI","The video framed KPIs as primarily non-financial.",
+ "Compliance metric","Compliance checks rules."],
+[42,"SOX controls are an example of a:",
+ "Compliance metric","Compliance metrics check that rules are followed.",
+ "KPI","KPIs track performance like quality or cycle time.",
+ "KBI","KBIs are financial.",
+ "KRI","KRIs warn about risks."],
+[42,"Invoices processed without errors is an example of a:",
+ "KPI","KPIs track quality, efficiency and cycle time.",
+ "KBI","KBIs are financial.",
+ "KRI","KRIs warn of risk.",
+ "Compliance metric","Compliance checks rules."],
+
+[43,"What are the two supply chain flows?",
+ "Physical flows and information flows","Goods move physically; communication coordinates them.",
+ "Cash flows and tax flows","Not the class pair.",
+ "Upstream and downstream flows","Those are directions, not the two flow types.",
+ "Push and pull flows","Not the class pair."],
+[43,"Which is one of the two core ideas of SCM (NC State reading)?",
+ "A product results from the combined efforts of organizations","The other idea: businesses must actively manage supply chain activities.",
+ "A product’s cost is just its raw materials","The full cost includes much more.",
+ "Supply chains manage themselves","Businesses must actively manage them.",
+ "Only the retailer matters","Many organizations combine to make a product."],
+
+[44,"A reorder point depends on:",
+ "Demand during lead time plus any safety stock","That’s the review’s rule.",
+ "The supplier’s logo","Unrelated.",
+ "A guess when data is missing","Don’t invent figures without data.",
+ "The retail markup","Markup is pricing."],
+[44,"What does CRD Keep-Stock need to balance?",
+ "Service level, storage space, purchase cost and staff time","Those are the listed tradeoffs.",
+ "Only purchase cost","Space, service and time matter too.",
+ "Only storage space","Several factors must balance.",
+ "Only staff preferences","Data and costs matter too."],
+
+[45,"Which three considerations did the ProjectManager reading add to the triple constraint?",
+ "Quality, Risk, Benefit","These go beyond scope, time and cost.",
+ "Plan, Source, Make","That’s SCOR.",
+ "Effort, Attitude, Character","Not the reading.",
+ "People, Process, Place","Not the reading."],
+[45,"In that reading, “Risk” means:",
+ "Things that might go wrong","Quality = standards; Risk = what might go wrong; Benefit = value achieved.",
+ "Value achieved","That’s Benefit.",
+ "Meeting standards","That’s Quality.",
+ "The schedule","That’s Time."],
+
+[46,"What is the correct order of SCOR people competency levels?",
+ "Novice → Beginner → Competent → Proficient → Expert","That’s the SCOR order.",
+ "Beginner → Novice → Competent → Expert → Proficient","Novice comes first, Expert last.",
+ "Novice → Competent → Beginner → Proficient → Expert","Beginner comes before Competent.",
+ "Top level → Configuration → Process element → Implementation","Those are SCOR levels, not competency."],
+[46,"Which competency level needs detailed instructions?",
+ "Novice","Novices need detailed instructions; experts apply experience to new situations.",
+ "Expert","Experts handle new situations.",
+ "Proficient","Proficient is near expert.",
+ "Competent","Competent is mid-level."],
+
+[47,"What is the 5–5–5 study technique?",
+ "Review 5 min an hour after class, 5 min that evening, 5 min next morning","Short repeated review builds memory.",
+ "Study 5 hours the night before","That’s cramming.",
+ "Read 5 pages, 5 times, for 5 days","Not the class technique.",
+ "Take 5 breaks every 5 minutes","Not the technique."],
+
+[48,"The grounds manpower project measured:",
+ "Tasks, area and labor hours to plan staffing","That’s how they planned student staffing.",
+ "Only the number of students","They measured work, area and hours.",
+ "Grainger purchase history","That’s the CRD project.",
+ "Devotional seat counts","That’s a different project."],
+[48,"What is the purpose of 5S organization?",
+ "Make workspaces easier to use","Listed among the campus project examples.",
+ "Set retail prices","Unrelated.",
+ "Measure wrench time","Unrelated.",
+ "Write a project charter","Unrelated."],
+
+[49,"Which quote is from the Benchmarking slides?",
+ "“YOURself! You gotta know YOU BEST and YOU FIRST.”","Benchmarking starts with you.",
+ "“Again: COST, COST, COST”","That’s Business Analysis.",
+ "“GIVE THEM A REASON TO REMEMBER YOU!”","That’s Presentations.",
+ "“Information is KING/QUEEN.”","That’s Negotiation."],
+[49,"“Again: COST, COST, COST” is from which slides?",
+ "Business Analysis","From the Business Analysis slides.",
+ "Negotiation","Not this quote.",
+ "Lean Six Sigma","Not this quote.",
+ "Networking","Not this quote."],
+[49,"“GIVE THEM A REASON TO REMEMBER YOU!” is from which slides?",
+ "Presentations","From Rock your Presentation.",
+ "Networking","Not this quote.",
+ "Benchmarking","Not this quote.",
+ "Play the Game","Not this quote."],
+[49,"“You never get what you don’t ask for!” is from which slides?",
+ "Negotiation","From the Negotiation slides.",
+ "Networking","Not this quote.",
+ "Presentations","Not this quote.",
+ "Business Analysis","Not this quote."]
+);
+
+</script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const LETTERS = 'ABCD';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('busm371:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('busm371:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const TOPIC = {};
+TOPICS.forEach(t => { TOPIC[t.n] = t; });
+const QUESTIONS = QS.map((r, i) => ({
+  id: i, n: r[0], q: r[1],
+  opts: [0, 1, 2, 3].map(k => ({ text: r[2 + k * 2], why: r[3 + k * 2], ok: k === 0 }))
+}));
+const cardCount = {}, qCount = {};
+CARDS.forEach(c => { cardCount[c[0]] = (cardCount[c[0]] || 0) + 1; });
+QUESTIONS.forEach(q => { qCount[q.n] = (qCount[q.n] || 0) + 1; });
+const examTopics = TOPICS.filter(t => t.r);
+
+function inScope(n, scope) {
+  if (scope === 'all') return true;
+  if (scope === 'core') return TOPIC[n].g === 'core';
+  if (scope === 'extra') return TOPIC[n].g === 'extra';
+  if (scope === 'exam') return !!TOPIC[n].r;
+  if (scope[0] === 't') return n === +scope.slice(1);
+  return false;
+}
+const opt = (v, label) => `<option value="${v}">${esc(label)}</option>`;
+const countIn = (list, scope) => list.filter(n => inScope(n, scope)).length;
+
+$('#c-topics').textContent = TOPICS.length;
+$('#c-cards').textContent = CARDS.length;
+$('#c-qs').textContent = QUESTIONS.length;
+
+/* ---------- Views ---------- */
+const VIEWS = ['review', 'flashcards', 'quiz'];
+let view = 'review';
+function go(v, scroll = true) {
+  if (!VIEWS.includes(v)) v = 'review';
+  view = v;
+  VIEWS.forEach(x => {
+    $('#view-' + x).hidden = x !== v;
+    $(`.tab[data-tab="${x}"]`).setAttribute('aria-current', x === v ? 'page' : 'false');
+  });
+  try { if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v); } catch (e) {}
+  if (scroll) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h) && h !== view) go(h); });
+
+/* ---------- Review ---------- */
+const SHAPES = `<div class="shapes">
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><ellipse cx="32" cy="19" rx="28" ry="15"/></svg><figcaption>Oval<b>Start / End</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><rect x="5" y="5" width="54" height="28" rx="2"/></svg><figcaption>Rectangle<b>Process / Action</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path d="M32 3 L60 19 L32 35 L4 19 Z"/></svg><figcaption>Diamond<b>Decision</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path d="M16 5 H60 L48 33 H4 Z"/></svg><figcaption>Parallelogram<b>Input / Output</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path class="line" d="M6 19 H54"/><path class="line" d="M46 11 L56 19 L46 27"/></svg><figcaption>Arrow<b>Flow</b></figcaption></figure>
+</div>`;
+
+function topicHTML(t) {
+  const nc = cardCount[t.n] || 0, nq = qCount[t.n] || 0;
+  const list = t.p ? `<ul class="points${t.ordered ? ' steps' : ''}">${t.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  return `<article class="topic" id="topic-${t.n}" data-n="${t.n}">
+    <header class="topic-head"><span class="tag">№ ${pad(t.n)}</span><h2>${esc(t.t)}</h2>${t.r ? '<span class="flag">On the test</span>' : ''}</header>
+    <p class="meaning">${esc(t.m)}</p>
+    ${t.f ? `<div class="formula">${esc(t.f).replace(/\n/g, '<br>')}</div>` : ''}
+    ${t.shapes ? SHAPES : ''}
+    ${list}
+    ${t.q ? `<blockquote class="quote">“${esc(t.q)}”</blockquote>` : ''}
+    <div class="notes">
+      <div class="note"><span class="note-label">Example</span><p>${esc(t.ex)}</p></div>
+      ${t.r ? `<div class="note reminder"><span class="note-label">Exam reminder</span><p>${esc(t.r)}</p></div>` : ''}
+    </div>
+    <div class="topic-actions">
+      ${nc ? `<button class="btn sm" data-cards="${t.n}">Flashcards (${nc})</button>` : ''}
+      ${nq ? `<button class="btn sm" data-quiz-topic="${t.n}">Microtest this topic (${Math.min(5, nq)} of ${nq})</button>` : ''}
+    </div>
+  </article>`;
+}
+
+function renderReview() {
+  $('#rv-stats').innerHTML = [
+    [TOPICS.length, 'topics'], [examTopics.length, 'flagged for the test'], [CARDS.length, 'flashcards'], [QUESTIONS.length, 'quiz questions']
+  ].map(([v, l]) => `<li><b>${v}</b> ${l}</li>`).join('');
+  $('#rv-topics').innerHTML = TOPICS.map(topicHTML).join('');
+  const core = TOPICS.filter(t => t.g === 'core'), extra = TOPICS.filter(t => t.g === 'extra');
+  const link = t => `<li><button class="rail-link" data-jump="${t.n}"><span class="rail-n">${pad(t.n)}</span><span>${esc(t.t)}</span>${t.r ? '<i class="dot" title="On the test"></i>' : ''}</button></li>`;
+  $('#rv-index').innerHTML =
+    `<p class="rail-group">Original review · 1–34</p><ol class="rail-list">${core.map(link).join('')}</ol>` +
+    `<p class="rail-group">Additional topics · 36–49</p><ol class="rail-list">${extra.map(link).join('')}</ol>` +
+    `<p class="rail-group">Cheat sheets</p><ol class="rail-list">
+      <li><button class="rail-link" data-jump="memory"><span class="rail-n">✦</span><span>Fast memory sheet</span></button></li>
+      <li><button class="rail-link" data-jump="quotes"><span class="rail-n">“</span><span>Quote wall</span></button></li></ol>`;
+  $('#rv-jump').innerHTML = opt('', 'Jump to a topic…') +
+    `<optgroup label="Original review · 1–34">${core.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
+    `<optgroup label="Additional topics · 36–49">${extra.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
+    `<optgroup label="Cheat sheets">${opt('memory', 'Fast memory sheet')}${opt('quotes', 'Quote wall')}</optgroup>`;
+  $('#rv-memory-list').innerHTML = MEMORY.map(([k, v]) => `<div class="memory-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#rv-quote-list').innerHTML = QUOTES.map(([cat, q, who]) => `<figure class="qcell"><span class="eyebrow">${esc(cat)}</span><p>“${esc(q)}”</p><cite>${esc(who)}</cite></figure>`).join('');
+}
+
+function topicText(t) {
+  return [t.t, t.m, t.f, t.q, t.ex, t.r, ...(t.p || [])].filter(Boolean).join(' ').toLowerCase();
+}
+function applyFilter() {
+  const q = $('#rv-search').value.trim().toLowerCase();
+  const examOnly = $('#rv-exam').getAttribute('aria-pressed') === 'true';
+  let shown = 0;
+  TOPICS.forEach(t => {
+    const vis = (!q || topicText(t).includes(q)) && (!examOnly || !!t.r);
+    $('#topic-' + t.n).hidden = !vis;
+    const l = $(`.rail-link[data-jump="${t.n}"]`);
+    if (l) l.parentElement.hidden = !vis;
+    if (vis) shown++;
+  });
+  const filtering = !!q || examOnly;
+  $('#rv-memory').hidden = filtering;
+  $('#rv-quotes').hidden = filtering;
+  $('#rv-empty').hidden = shown > 0;
+  const st = $('#rv-status');
+  st.hidden = !filtering || shown === 0;
+  st.textContent = `${shown} of ${TOPICS.length} topics shown`;
+}
+function clearFilter() {
+  $('#rv-search').value = '';
+  $('#rv-exam').setAttribute('aria-pressed', 'false');
+  applyFilter();
+}
+function jumpTo(id) {
+  const el = id === 'memory' ? $('#rv-memory') : id === 'quotes' ? $('#rv-quotes') : $('#topic-' + id);
+  if (!el) return;
+  if (el.hidden) clearFilter();
+  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+}
+
+function railSpy() {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = en.target.id === 'rv-memory' ? 'memory' : en.target.id === 'rv-quotes' ? 'quotes' : en.target.dataset.n;
+      $$('.rail-link.active').forEach(a => a.classList.remove('active'));
+      const a = $(`.rail-link[data-jump="${id}"]`);
+      if (a) a.classList.add('active');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  $$('.topic, .sheet').forEach(el => io.observe(el));
+}
+
+/* ---------- Flashcards ---------- */
+const fc = {
+  scope: store.get('fcScope', 'all'), shuffled: false, order: [], pos: 0, flipped: false, done: false,
+  known: new Set(store.get('known', []).filter(i => i < CARDS.length))
+};
+const cardIds = () => CARDS.map((_, i) => i);
+function fcIds(scope = fc.scope) {
+  if (scope === 'learning') return cardIds().filter(i => !fc.known.has(i));
+  return cardIds().filter(i => inScope(CARDS[i][0], scope));
+}
+function fcFillScope() {
+  const topics = CARDS.map(c => c[0]);
+  $('#fc-scope').innerHTML =
+    opt('all', `All cards (${CARDS.length})`) +
+    opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`) +
+    opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`) +
+    opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`) +
+    opt('learning', `Still learning (${CARDS.length - fc.known.size})`) +
+    `<optgroup label="One topic">${TOPICS.filter(t => cardCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${cardCount[t.n]})`)).join('')}</optgroup>`;
+  $('#fc-scope').value = fc.scope;
+  if ($('#fc-scope').value !== fc.scope) { fc.scope = 'all'; $('#fc-scope').value = 'all'; }
+}
+function fcBuild() {
+  let ids = fcIds();
+  if (fc.shuffled) ids = shuffle(ids);
+  fc.order = ids; fc.pos = 0; fc.flipped = false; fc.done = false;
+  fcRender();
+}
+function fcRender() {
+  const n = fc.order.length, stage = $('#fc-stage');
+  const showCard = n > 0 && !fc.done;
+  $('#fc-count').textContent = showCard ? `${fc.pos + 1} / ${n}` : `${n} cards`;
+  ['#fc-prev', '#fc-next', '#fc-learning', '#fc-known'].forEach(s => { $(s).disabled = !showCard; });
+  if (showCard) $('#fc-prev').disabled = fc.pos === 0;
+  if (!n) {
+    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">Deck is empty</p><h2>${fc.scope === 'learning' ? 'Nothing left to learn here' : 'No cards in this deck'}</h2>
+      <p>${fc.scope === 'learning' ? 'Every card is marked “Got it”. Switch to a full deck to keep them fresh, or take a microtest.' : 'Pick another deck above.'}</p>
+      <div class="row"><button class="btn primary" data-deck="all">Study all cards</button><button class="btn" data-start="micro">Take a microtest</button></div></div>`;
+  } else if (fc.done) {
+    const ids = fcIds(), k = ids.filter(i => fc.known.has(i)).length, l = ids.length - k;
+    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">End of deck</p><h2>You went through all ${n} cards</h2>
+      <p>${k} marked “Got it”, ${l} still learning.</p>
+      <div class="row">${l ? `<button class="btn primary" data-deck="learning">Study the ${l} still learning</button>` : ''}
+      <button class="btn" data-fc-restart>Start this deck over</button><button class="btn" data-start="micro">Take a microtest</button></div></div>`;
+  } else {
+    const i = fc.order[fc.pos], c = CARDS[i], t = TOPIC[c[0]], known = fc.known.has(i);
+    const label = `<span>№ ${pad(t.n)} · ${esc(t.t)}</span>${known ? '<span class="known">✓ Got it</span>' : ''}`;
+    stage.innerHTML = `<button class="fc-card${fc.flipped ? ' flipped' : ''}" id="fc-card" aria-label="Flashcard. Press to flip.">
+      <span class="face front" aria-hidden="${fc.flipped}"><span class="face-label">${label}</span><span class="face-text">${esc(c[1])}</span><span class="face-hint">Tap or press Space to see the answer</span></span>
+      <span class="face back" aria-hidden="${!fc.flipped}"><span class="face-label"><span>Answer</span>${known ? '<span class="known">✓ Got it</span>' : ''}</span><span class="face-text">${esc(c[2])}</span><span class="face-hint">Mark it below, or press 1 / 2</span></span>
+    </button>`;
+  }
+  const ids = fcIds(fc.scope === 'learning' ? 'all' : fc.scope);
+  const k = ids.filter(i => fc.known.has(i)).length;
+  $('#fc-meter').style.width = ids.length ? (k / ids.length * 100) + '%' : '0';
+  $('#fc-progress-text').textContent = `${k} of ${ids.length} cards in ${fc.scope === 'learning' ? 'the full set' : 'this deck'} marked “Got it”`;
+}
+function fcFlip() {
+  const card = $('#fc-card');
+  if (!card) return;
+  fc.flipped = !fc.flipped;
+  card.classList.toggle('flipped', fc.flipped);
+  $('.face.front', card).setAttribute('aria-hidden', fc.flipped);
+  $('.face.back', card).setAttribute('aria-hidden', !fc.flipped);
+}
+function fcMove(d) {
+  if (fc.done || !fc.order.length) return;
+  const p = fc.pos + d;
+  if (p < 0) return;
+  if (p >= fc.order.length) { fc.done = true; } else { fc.pos = p; }
+  fc.flipped = false;
+  fcRender();
+}
+function fcMark(known) {
+  if (fc.done || !fc.order.length) return;
+  const i = fc.order[fc.pos];
+  if (known) fc.known.add(i); else fc.known.delete(i);
+  store.set('known', [...fc.known]);
+  if (fc.scope === 'learning' && known) {
+    fc.order.splice(fc.pos, 1);
+    if (fc.pos >= fc.order.length) fc.done = fc.order.length > 0;
+    fc.flipped = false;
+    fcFillScope();
+    fcRender();
+  } else {
+    fcFillScope();
+    fcMove(1);
+  }
+}
+function fcSetScope(scope) {
+  fc.scope = scope;
+  store.set('fcScope', scope);
+  fcFillScope();
+  fcBuild();
+}
+
+/* ---------- Quiz ---------- */
+const qz = {
+  mode: store.get('qzMode', 'micro'), len: store.get('qzLen', 30), scope: 'all',
+  screen: 'setup', run: null, items: [], idx: 0, right: 0
+};
+let missedBank = new Set(store.get('missed', []).filter(i => i < QUESTIONS.length));
+let microSeen = new Set(store.get('microSeen', []).filter(i => i < QUESTIONS.length));
+const MODE_LABEL = { micro: 'Microtest', test: 'Test', retry: 'Retry missed' };
+
+function qzPool(scope = qz.scope) {
+  if (scope === 'missed') return QUESTIONS.filter(q => missedBank.has(q.id));
+  return QUESTIONS.filter(q => inScope(q.n, scope));
+}
+function qzCount(pool) {
+  if (qz.mode === 'micro') return Math.min(5, pool.length);
+  return qz.len === 'all' ? pool.length : Math.min(qz.len, pool.length);
+}
+const isRight = it => it.pick != null && it.q.opts[it.order[it.pick]].ok;
+
+function qzSetup() {
+  qz.screen = 'setup';
+  const pool = qzPool();
+  const lens = [30, 50, 60].filter(l => l < pool.length);
+  if (qz.len !== 'all' && !lens.includes(qz.len)) qz.len = 'all';
+  const count = qzCount(pool);
+  const unseen = pool.filter(q => !microSeen.has(q.id)).length;
+  const topics = QUESTIONS.map(q => q.n);
+  const hist = store.get('history', []);
+  $('#qz').innerHTML = `
+    <div class="sec-head">
+      <p class="eyebrow">Quiz</p>
+      <h1>Check what you know</h1>
+      <p class="lede">Pick a mode. After every answer you see whether you were right. Miss one and you get why your choice is wrong, plus the correct answer and why it’s right.</p>
+    </div>
+    <div class="modes">
+      <button class="mode" data-mode="micro" aria-pressed="${qz.mode === 'micro'}">
+        <span class="mode-top"><span class="mode-name">Microtest</span><span class="mode-num">5</span></span>
+        <span class="mode-desc">Five quick questions. Each round pulls questions you haven’t seen yet, so repeated rounds cover the whole bank.</span>
+        <span class="mode-meta">${unseen} of ${pool.length} in this pool not seen yet</span>
+      </button>
+      <button class="mode" data-mode="test" aria-pressed="${qz.mode === 'test'}">
+        <span class="mode-top"><span class="mode-name">Test</span><span class="mode-num">${lens.length ? lens[0] + '+' : pool.length}</span></span>
+        <span class="mode-desc">A full run of 30, 50, 60 or every question in the pool. Ends with your score, the topics to revisit, and every miss explained.</span>
+        <span class="mode-meta">${pool.length} questions available</span>
+      </button>
+    </div>
+    <div class="setup-row">
+      <label class="field"><span>Topics</span><select id="qz-scope">
+        ${opt('all', `All topics (${QUESTIONS.length})`)}
+        ${opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`)}
+        ${opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`)}
+        ${opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`)}
+        ${opt('missed', `Questions I’ve missed (${missedBank.size})`)}
+        <optgroup label="One topic">${TOPICS.filter(t => qCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${qCount[t.n]})`)).join('')}</optgroup>
+      </select></label>
+      ${qz.mode === 'test' ? `<div class="field"><span>Length</span><div class="lengths">
+        ${lens.map(l => `<button class="chip" data-len="${l}" aria-pressed="${qz.len === l}">${l}</button>`).join('')}
+        <button class="chip" data-len="all" aria-pressed="${qz.len === 'all'}">All ${pool.length}</button>
+      </div></div>` : ''}
+    </div>
+    <div><button class="btn primary lg" id="qz-start" ${count ? '' : 'disabled'}>${count ? `Start ${MODE_LABEL[qz.mode].toLowerCase()} · ${count} question${count === 1 ? '' : 's'} →` : 'No questions in this pool yet'}</button></div>
+    ${hist.length ? `<div class="history"><h2>Recent attempts</h2><ol>${hist.slice(0, 6).map(h => `<li><span>${esc(MODE_LABEL[h.mode] || h.mode)} · ${h.right}/${h.total}</span><span class="pct" style="color:var(${h.right / h.total >= .75 ? '--ok' : h.right / h.total >= .5 ? '--ink' : '--bad'})">${Math.round(h.right / h.total * 100)}%</span><span class="when">${new Date(h.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ${new Date(h.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</span></li>`).join('')}</ol></div>` : ''}`;
+  $('#qz-scope').value = qz.scope;
+}
+
+function qzStart(ids) {
+  let list;
+  if (ids) {
+    list = shuffle(ids.map(id => QUESTIONS[id]));
+    qz.run = 'retry';
+  } else {
+    const pool = qzPool();
+    qz.run = qz.mode;
+    if (qz.mode === 'micro') {
+      const fresh = shuffle(pool.filter(q => !microSeen.has(q.id)));
+      if (fresh.length < 5) {
+        const freshIds = new Set(fresh.map(q => q.id));
+        pool.forEach(q => microSeen.delete(q.id));
+        list = fresh.concat(shuffle(pool.filter(q => !freshIds.has(q.id)))).slice(0, 5);
+      } else list = fresh.slice(0, 5);
+      list.forEach(q => microSeen.add(q.id));
+      store.set('microSeen', [...microSeen]);
+    } else {
+      list = shuffle(pool).slice(0, qzCount(pool));
+    }
+  }
+  if (!list.length) return;
+  qz.items = list.map(q => ({ q, order: shuffle([0, 1, 2, 3]), pick: null }));
+  qz.idx = 0; qz.right = 0;
+  go('quiz');
+  qzQuestion();
+}
+
+function pipsHTML() {
+  return qz.items.map((it, i) => `<i class="pip ${it.pick == null ? (i === qz.idx ? 'cur' : '') : isRight(it) ? 'ok' : 'bad'}"></i>`).join('');
+}
+function qzQuestion() {
+  qz.screen = 'question';
+  const it = qz.items[qz.idx], q = it.q, t = TOPIC[q.n], n = qz.items.length;
+  $('#qz').innerHTML = `
+    <div class="qz-head">
+      <span class="pill">${MODE_LABEL[qz.run]}</span>
+      <span class="qz-pos">Question ${qz.idx + 1} of ${n}</span>
+      <span class="qz-score" id="qz-score">${qz.right} correct</span>
+      <button class="btn sm ghost" id="qz-quit">Quit</button>
+    </div>
+    <div class="pips" id="qz-pips" aria-hidden="true">${pipsHTML()}</div>
+    <article class="qcard">
+      <p class="q-topic"><span class="tag">№ ${pad(t.n)}</span>${esc(t.t)}</p>
+      <h2 class="q-text">${esc(q.q)}</h2>
+      <div class="opts" role="group" aria-label="Answer choices">
+        ${it.order.map((oi, k) => `<button class="opt" data-k="${k}"><span class="key">${LETTERS[k]}</span><span class="opt-text">${esc(q.opts[oi].text)}</span></button>`).join('')}
+      </div>
+      <div id="qz-fb"></div>
+    </article>
+    <p class="hint">Press 1–4 or A–D to answer · Enter for next</p>`;
+}
+
+function qzPick(k) {
+  const it = qz.items[qz.idx];
+  if (!it || it.pick != null) return;
+  it.pick = k;
+  const q = it.q, chosen = q.opts[it.order[k]];
+  const ck = it.order.findIndex(oi => q.opts[oi].ok), correct = q.opts[it.order[ck]];
+  if (chosen.ok) { qz.right++; missedBank.delete(q.id); } else missedBank.add(q.id);
+  store.set('missed', [...missedBank]);
+  $$('.opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ck) { b.classList.add('is-ok'); $('.key', b).textContent = '✓'; }
+    else if (i === k) { b.classList.add('is-bad'); $('.key', b).textContent = '✕'; }
+    else b.classList.add('is-dim');
+  });
+  const last = qz.idx === qz.items.length - 1;
+  const next = `<div class="fb-actions"><button class="btn primary" id="qz-next">${last ? 'See results' : 'Next question'} →</button></div>`;
+  $('#qz-fb').innerHTML = chosen.ok
+    ? `<div class="feedback ok" role="status"><p class="fb-title">✓ Correct</p><p class="fb-why">${esc(correct.why)}</p>${next}</div>`
+    : `<div class="feedback bad" role="status"><p class="fb-title">✕ Not quite</p>
+        <div class="fb-block bad"><span class="fb-label">Why ${LETTERS[k]} is wrong</span><p class="fb-ans">${esc(chosen.text)}</p><p class="fb-why">${esc(chosen.why)}</p></div>
+        <div class="fb-block ok"><span class="fb-label">Correct answer: ${LETTERS[ck]}</span><p class="fb-ans">${esc(correct.text)}</p><p class="fb-why">${esc(correct.why)}</p></div>
+        ${next}</div>`;
+  $('#qz-score').textContent = `${qz.right} correct`;
+  $('#qz-pips').innerHTML = pipsHTML();
+  const nb = $('#qz-next');
+  nb.focus({ preventScroll: true });
+  $('#qz-fb').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+function qzNext() {
+  const it = qz.items[qz.idx];
+  if (!it || it.pick == null) return;
+  if (qz.idx < qz.items.length - 1) {
+    qz.idx++;
+    qzQuestion();
+    window.scrollTo(0, 0);
+  } else qzResults();
+}
+
+function verdict(p) {
+  if (p >= 90) return 'Exam-ready on this set';
+  if (p >= 75) return 'Solid. Clean up the misses below';
+  if (p >= 50) return 'Getting there. Revisit the topics below';
+  return 'Go back to the review sheet for these topics, then try again';
+}
+function qzResults() {
+  qz.screen = 'results';
+  const n = qz.items.length, r = qz.right, pct = Math.round(r / n * 100);
+  const hist = store.get('history', []);
+  hist.unshift({ mode: qz.run, total: n, right: r, at: Date.now() });
+  store.set('history', hist.slice(0, 20));
+  const missed = qz.items.filter(it => !isRight(it));
+  const byTopic = {};
+  missed.forEach(it => { byTopic[it.q.n] = (byTopic[it.q.n] || 0) + 1; });
+  const again = qz.run === 'retry' ? '' : `<button class="btn" id="qz-again">New ${MODE_LABEL[qz.run].toLowerCase()}</button>`;
+  $('#qz').innerHTML = `
+    <div class="result-head">
+      <div class="big-score">${r}<span>/${n}</span></div>
+      <div style="flex:1 1 260px;min-width:0">
+        <p class="eyebrow">${MODE_LABEL[qz.run]} complete</p>
+        <h1 class="verdict">${verdict(pct)}</h1>
+        <p class="result-pct">${pct}% correct</p>
+      </div>
+    </div>
+    <div class="row">
+      ${missed.length ? `<button class="btn primary" id="qz-retry">Retry the ${missed.length} I missed</button>` : ''}
+      ${again}
+      <button class="btn" id="qz-menu">Change mode</button>
+    </div>
+    ${missed.length ? `<h2 class="sub">Topics to revisit</h2>
+      <div class="topic-chips">${Object.entries(byTopic).sort((a, b) => b[1] - a[1]).map(([tn, c]) => `<button class="chip" data-jump="${tn}">№ ${pad(tn)} ${esc(TOPIC[tn].t)} <b>${c}</b></button>`).join('')}</div>
+      <h2 class="sub">What you missed</h2>
+      <div class="misses">${missed.map(it => {
+        const q = it.q, ch = q.opts[it.order[it.pick]], ok = q.opts.find(o => o.ok);
+        return `<article class="miss"><p class="q-topic"><span class="tag">№ ${pad(q.n)}</span>${esc(TOPIC[q.n].t)}</p><h3>${esc(q.q)}</h3>
+          <div class="fb-block bad"><span class="fb-label">You answered</span><p class="fb-ans">${esc(ch.text)}</p><p class="fb-why">${esc(ch.why)}</p></div>
+          <div class="fb-block ok"><span class="fb-label">Correct answer</span><p class="fb-ans">${esc(ok.text)}</p><p class="fb-why">${esc(ok.why)}</p></div></article>`;
+      }).join('')}</div>`
+    : `<p class="lede">Every answer was right. Try a different topic pool or a longer test.</p>`}`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Events ---------- */
+let quitTimer = null, resetTimer = null;
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, [data-jump]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.tab) { go(d.tab); return; }
+  if (d.jump) {
+    if (view !== 'review') { go('review', false); requestAnimationFrame(() => jumpTo(d.jump)); }
+    else jumpTo(d.jump);
+    return;
+  }
+  if (d.cards) { fc.shuffled = false; syncShuffle(); fcSetScope('t' + d.cards); go('flashcards'); return; }
+  if (d.quizTopic) { qz.mode = 'micro'; qz.scope = 't' + d.quizTopic; qzStart(); return; }
+  if (d.start) { qz.mode = d.start; qz.scope = 'all'; store.set('qzMode', qz.mode); qzStart(); return; }
+  if (d.deck) { fcSetScope(d.deck); return; }
+  if ('fcRestart' in d) { fcBuild(); return; }
+  if (d.mode) { qz.mode = d.mode; store.set('qzMode', qz.mode); qzSetup(); return; }
+  if (d.len) { qz.len = d.len === 'all' ? 'all' : +d.len; store.set('qzLen', qz.len); qzSetup(); return; }
+  if (d.k != null && el.classList.contains('opt')) { qzPick(+d.k); return; }
+  switch (el.id) {
+    case 'rv-exam': el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); applyFilter(); break;
+    case 'fc-card': fcFlip(); break;
+    case 'fc-prev': fcMove(-1); break;
+    case 'fc-next': fcMove(1); break;
+    case 'fc-known': fcMark(true); break;
+    case 'fc-learning': fcMark(false); break;
+    case 'fc-shuffle': fc.shuffled = !fc.shuffled; syncShuffle(); fcBuild(); break;
+    case 'fc-reset':
+      if (el.classList.contains('armed')) {
+        clearTimeout(resetTimer); fc.known.clear(); store.set('known', []);
+        el.classList.remove('armed'); el.textContent = 'Reset marks';
+        fcFillScope(); fcBuild();
+      } else {
+        el.classList.add('armed'); el.textContent = 'Click again to clear all marks';
+        resetTimer = setTimeout(() => { el.classList.remove('armed'); el.textContent = 'Reset marks'; }, 3500);
+      }
+      break;
+    case 'qz-start': qzStart(); break;
+    case 'qz-next': qzNext(); break;
+    case 'qz-retry': qzStart(qz.items.filter(it => !isRight(it)).map(it => it.q.id)); break;
+    case 'qz-again': qzStart(); break;
+    case 'qz-menu': qzSetup(); window.scrollTo(0, 0); break;
+    case 'qz-quit':
+      if (el.classList.contains('armed')) { clearTimeout(quitTimer); qzSetup(); window.scrollTo(0, 0); }
+      else {
+        el.classList.add('armed'); el.textContent = 'Click again to quit';
+        quitTimer = setTimeout(() => { if (el.isConnected) { el.classList.remove('armed'); el.textContent = 'Quit'; } }, 3000);
+      }
+      break;
+  }
+});
+function syncShuffle() {
+  $('#fc-shuffle').setAttribute('aria-pressed', fc.shuffled);
+  $('#fc-shuffle').textContent = fc.shuffled ? 'Shuffle: on' : 'Shuffle: off';
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'fc-scope') fcSetScope(e.target.value);
+  if (e.target.id === 'qz-scope') { qz.scope = e.target.value; qzSetup(); }
+  if (e.target.id === 'rv-jump' && e.target.value) { jumpTo(e.target.value); e.target.value = ''; }
+});
+$('#rv-search').addEventListener('input', applyFilter);
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  const onButton = tag === 'BUTTON';
+  if (view === 'flashcards') {
+    if (e.key === ' ' || e.key === 'Enter') { if (onButton) return; e.preventDefault(); fcFlip(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); fcMove(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); fcMove(-1); }
+    else if (e.key === '1') fcMark(false);
+    else if (e.key === '2') fcMark(true);
+  } else if (view === 'quiz' && qz.screen === 'question') {
+    const it = qz.items[qz.idx];
+    if (it.pick == null) {
+      let k = '1234'.indexOf(e.key);
+      if (k < 0) k = 'abcd'.indexOf(e.key.toLowerCase());
+      if (k >= 0 && e.key.length === 1) { e.preventDefault(); qzPick(k); }
+    } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+      if (onButton && e.target.id === 'qz-next') return;
+      e.preventDefault(); qzNext();
+    }
+  }
+});
+
+/* ---------- Boot ---------- */
+renderReview();
+railSpy();
+fcFillScope();
+fcBuild();
+qzSetup();
+const startView = location.hash.slice(1);
+go(VIEWS.includes(startView) ? startView : 'review', false);
+})();
+</script>
+
+</body>
+</html>

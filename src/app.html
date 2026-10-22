@@ -1,0 +1,893 @@
+<title>BUSM 371 Study Kit</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=IBM+Plex+Mono:wght@400;500;600&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: sticky toolbar band; Review = index rail + stacked topic sheets; Flashcards and Quiz = one centered working column.
+   Identity: warehouse stock tags (safety-yellow № labels) on cool steel-grey paper. */
+:root{
+  --bg:#ECEFF3; --surface:#FFFFFF; --surface-2:#F4F6F9; --ink:#121C27; --ink-2:#47566A; --ink-3:#768498; --line:#D2D9E2;
+  --mark:#F4B400; --mark-ink:#1B1500; --mark-soft:#FFF3CC;
+  --btn:#121C27; --btn-ink:#FFFFFF; --focus:#1D5FD1;
+  --ok:#1C7C4E; --ok-soft:#E2F2E9; --bad:#B8322A; --bad-soft:#FBE6E4; --on-sem:#FFFFFF;
+  --shadow:0 1px 0 rgba(18,28,39,.04),0 10px 28px -16px rgba(18,28,39,.28);
+  --f-display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0C1218; --surface:#141D27; --surface-2:#1A2531; --ink:#E6ECF2; --ink-2:#A2B0BF; --ink-3:#728193; --line:#283748;
+  --mark:#F6C343; --mark-ink:#1B1500; --mark-soft:#33290C;
+  --btn:#E6ECF2; --btn-ink:#0C1218; --focus:#7FB0FF;
+  --ok:#4CC38A; --ok-soft:#10301F; --bad:#F2766C; --bad-soft:#3A1614; --on-sem:#0C1218;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0C1218; --surface:#141D27; --surface-2:#1A2531; --ink:#E6ECF2; --ink-2:#A2B0BF; --ink-3:#728193; --line:#283748;
+  --mark:#F6C343; --mark-ink:#1B1500; --mark-soft:#33290C;
+  --btn:#E6ECF2; --btn-ink:#0C1218; --focus:#7FB0FF;
+  --ok:#4CC38A; --ok-soft:#10301F; --bad:#F2766C; --bad-soft:#3A1614; --on-sem:#0C1218;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 12px 30px -16px rgba(0,0,0,.7);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono{font-family:var(--f-mono)}
+.eyebrow{margin:0 0 8px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{margin:0;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:clamp(28px,4.2vw,44px);line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+.lede{margin:12px 0 0;max-width:62ch;color:var(--ink-2);font-size:16px}
+kbd{font-family:var(--f-mono);font-size:11px;padding:1px 5px;border-radius:4px;border:1px solid currentColor;opacity:.6}
+
+/* Top bar */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .wrap{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:17px;letter-spacing:-.01em}
+.code{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;background:var(--mark);color:var(--mark-ink);padding:4px 8px;border-radius:4px}
+.tabs{margin-left:auto;display:flex;gap:4px;padding:4px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line)}
+.tab{appearance:none;border:0;background:transparent;color:var(--ink-2);font-weight:600;font-size:14px;line-height:1;padding:9px 14px;border-radius:7px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tab:hover{color:var(--ink)}
+.tab[aria-current="page"]{background:var(--btn);color:var(--btn-ink)}
+.tab .count{font-family:var(--f-mono);font-size:11px;font-weight:500;opacity:.65}
+@media (max-width:640px){.tabs{margin-left:0;width:100%}.tab{flex:1;justify-content:center;padding:10px 6px}}
+main.wrap{padding-block:28px 72px}
+
+/* Buttons, chips, fields */
+.btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;font-size:14px;line-height:1.2;padding:10px 14px;cursor:pointer;transition:border-color .15s,background .15s,transform .08s}
+.btn:hover:not(:disabled){border-color:var(--ink-3)}
+.btn:active:not(:disabled){transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.primary{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.btn.primary:hover:not(:disabled){border-color:var(--btn);opacity:.9}
+.btn.sm{padding:7px 11px;font-size:13px}
+.btn.lg{padding:14px 20px;font-size:16px}
+.btn.ghost{background:transparent}
+.btn.armed{border-color:var(--bad);color:var(--bad)}
+.chip{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 12px;font-family:var(--f-mono);font-weight:500;font-size:12.5px;line-height:1.2;cursor:pointer;text-align:left}
+.chip:hover{border-color:var(--ink-3)}
+.chip[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.chip b{font-weight:600;background:var(--bad-soft);color:var(--bad);border-radius:999px;padding:1px 7px}
+.field{display:grid;gap:6px;min-width:0}
+.field>span{font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+select,.search{height:40px;border-radius:8px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font-size:14px;max-width:100%}
+select{padding-right:8px;cursor:pointer}
+.search{width:100%}
+.search::placeholder{color:var(--ink-3)}
+.tag{display:inline-block;font-family:var(--f-mono);font-weight:600;font-size:12px;letter-spacing:.04em;background:var(--mark);color:var(--mark-ink);padding:3px 8px;border-radius:4px;white-space:nowrap}
+.flag{font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--ink);color:var(--ink);white-space:nowrap}
+
+/* ---------- Review ---------- */
+.hero{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.hero>div:first-child{flex:1 1 520px;min-width:0}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;margin:16px 0 0;padding:0;list-style:none;font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.stats b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.review-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
+.rail{position:sticky;top:calc(env(safe-area-inset-top,0px) + 80px);max-height:calc(100vh - 100px);overflow:auto;padding-right:6px;scrollbar-width:thin}
+.rail-group{margin:18px 0 6px;font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.rail-group:first-child{margin-top:0}
+.rail-list{list-style:none;margin:0;padding:0;display:grid;gap:1px}
+.rail-link{appearance:none;width:100%;display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:8px;align-items:baseline;text-align:left;border:0;background:transparent;padding:6px 8px;border-radius:6px;font-size:13.5px;line-height:1.3;color:var(--ink-2);cursor:pointer}
+.rail-link:hover{background:var(--surface);color:var(--ink)}
+.rail-link.active{background:var(--surface);color:var(--ink);font-weight:600;box-shadow:inset 0 0 0 1px var(--line)}
+.rail-n{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--mark);align-self:center}
+.rv-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.rv-tools .search{flex:1 1 240px;width:auto}
+.jump{display:none;flex:1 1 100%}
+.jump select{width:100%}
+.rv-status{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-3);margin:0 0 12px}
+.topics{display:grid;gap:16px}
+.topic{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:24px 26px;scroll-margin-top:96px;min-width:0}
+.topic-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:12px}
+.topic-head h2{margin:0;font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:22px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;flex:1 1 auto;min-width:0}
+.meaning{margin:0 0 16px;font-size:17px;line-height:1.5;max-width:68ch}
+.formula{margin:0 0 16px;padding:12px 14px;border-radius:8px;background:var(--surface-2);border:1px dashed var(--ink-3);font-family:var(--f-mono);font-size:13.5px;line-height:1.6;overflow-x:auto}
+.points{margin:0 0 16px;padding-left:20px;display:grid;gap:7px;max-width:74ch}
+.points li::marker{color:var(--ink-3)}
+.points.steps{list-style:none;padding-left:0;gap:0;border-top:1px solid var(--line)}
+.points.steps li{padding:7px 2px;border-bottom:1px solid var(--line)}
+.quote{margin:0 0 16px;padding:14px 18px;border-radius:8px;background:var(--surface-2);font-family:var(--f-display);font-weight:650;font-size:17px;line-height:1.4;max-width:70ch}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.note{border-radius:8px;padding:12px 14px;background:var(--surface-2);min-width:0}
+.note p{margin:0}
+.note.reminder{background:var(--mark-soft);box-shadow:inset 0 0 0 1px var(--mark)}
+.note-label{display:block;margin-bottom:4px;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.note.reminder .note-label{color:var(--ink)}
+.topic-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.shapes{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:0 0 16px}
+.shapes figure{margin:0;padding:12px 8px;border-radius:8px;background:var(--surface-2);text-align:center;font-size:13px;line-height:1.3;color:var(--ink-2)}
+.shapes svg{width:64px;height:38px;display:block;margin:0 auto 6px}
+.shapes svg *{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.shapes svg .line{fill:none}
+.shapes b{display:block;color:var(--ink)}
+.sheet{margin-top:40px;scroll-margin-top:96px}
+.sheet h2{margin:0 0 14px;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:28px;letter-spacing:-.015em}
+.memory{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.memory-row{display:grid;grid-template-columns:170px minmax(0,1fr);gap:16px;padding:11px 18px;border-bottom:1px solid var(--line)}
+.memory-row:last-child{border-bottom:0}
+.memory-row dt{font-family:var(--f-mono);font-size:12.5px;font-weight:600;color:var(--ink-2);padding-top:2px}
+.memory-row dd{margin:0;font-weight:500}
+.quotes{columns:3 260px;column-gap:14px}
+.qcell{break-inside:avoid;margin:0 0 14px;padding:16px 18px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.qcell p{margin:6px 0 10px;font-family:var(--f-display);font-weight:650;font-size:17px;line-height:1.35}
+.qcell cite{font-style:normal;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.empty{padding:32px;text-align:center;color:var(--ink-2);background:var(--surface);border:1px dashed var(--line);border-radius:12px}
+@media (max-width:900px){
+  .review-grid{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .jump{display:block}
+  .topic,.sheet{scroll-margin-top:140px}
+}
+@media (max-width:560px){
+  .topic{padding:18px 16px}
+  .memory-row{grid-template-columns:minmax(0,1fr);gap:2px}
+}
+
+/* ---------- Flashcards ---------- */
+.col{max-width:780px;margin:0 auto;display:grid;gap:18px}
+.sec-head{padding-bottom:4px}
+.fc-toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.fc-toolbar .field{flex:1 1 260px}
+.fc-toolbar select{width:100%}
+.fc-count{margin-left:auto;font-family:var(--f-mono);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;padding-bottom:10px}
+.fc-stage{perspective:1800px}
+.fc-card{appearance:none;display:grid;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.75,.2,1);border-radius:16px}
+.fc-card.flipped{transform:rotateY(180deg)}
+.face{grid-area:1/1;display:flex;flex-direction:column;gap:14px;min-height:340px;padding:46px 32px 24px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);backface-visibility:hidden;-webkit-backface-visibility:hidden;position:relative}
+.face::before{content:"";position:absolute;top:16px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--bg);box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 1px var(--line)}
+.face.back{transform:rotateY(180deg);border-top:6px solid var(--mark)}
+.face-label{display:flex;justify-content:space-between;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.04em;color:var(--ink-3)}
+.face-label .known{color:var(--ok);font-weight:600}
+.face-text{margin:auto 0;font-family:var(--f-display);font-stretch:108%;font-weight:750;font-size:clamp(22px,3.6vw,32px);line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.face.back .face-text{font-family:var(--f-body);font-stretch:100%;font-weight:500;font-size:clamp(18px,2.6vw,22px);line-height:1.45;letter-spacing:0;text-wrap:pretty}
+.face-hint{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.fc-controls{display:grid;grid-template-columns:auto 1fr 1fr auto;gap:10px}
+.fc-controls .btn{padding:13px 16px}
+.fc-progress{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;align-items:center}
+.meter{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
+.fc-progress p{margin:0;font-size:13.5px;color:var(--ink-2)}
+.linkbtn{appearance:none;border:0;background:none;padding:4px 0;font-size:13px;color:var(--ink-3);text-decoration:underline;cursor:pointer}
+.linkbtn.armed{color:var(--bad)}
+.hint{margin:0;font-family:var(--f-mono);font-size:12px;color:var(--ink-3);text-align:center}
+.fc-done{display:grid;gap:14px;justify-items:start;min-height:340px;align-content:center;padding:32px;border-radius:16px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+.fc-done h2{margin:0;font-family:var(--f-display);font-stretch:112%;font-weight:850;font-size:28px}
+.fc-done p{margin:0;color:var(--ink-2)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media (max-width:560px){
+  .face{min-height:300px;padding:42px 20px 20px}
+  .fc-controls{grid-template-columns:1fr 1fr}
+  .fc-controls #fc-prev{order:3}.fc-controls #fc-next{order:4}
+}
+@media (prefers-reduced-motion:reduce){.fc-card,.meter span,.btn{transition:none}}
+
+/* ---------- Quiz ---------- */
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.mode{appearance:none;display:grid;gap:10px;align-content:start;text-align:left;padding:20px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer}
+.mode:hover{border-color:var(--ink-3)}
+.mode[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink),var(--shadow)}
+.mode-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mode-name{font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:22px}
+.mode-num{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:40px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.mode-desc{color:var(--ink-2);font-size:14.5px}
+.mode-meta{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.setup-row{display:flex;flex-wrap:wrap;gap:16px 20px;align-items:flex-end}
+.setup-row .field:first-child{flex:1 1 280px}
+.setup-row select{width:100%}
+.lengths{display:flex;flex-wrap:wrap;gap:6px}
+.lengths .chip{padding:10px 14px}
+.history{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.history h2{margin:0 0 10px;font-family:var(--f-mono);font-size:12px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.history ol{list-style:none;margin:0;padding:0;display:grid}
+.history li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;padding:8px 0;border-top:1px solid var(--line);font-size:14px;font-variant-numeric:tabular-nums}
+.history li:first-child{border-top:0}
+.history .pct{font-family:var(--f-mono);font-weight:600;min-width:4ch;text-align:right}
+.history .when{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.qz-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.pill{font-family:var(--f-mono);font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--btn);color:var(--btn-ink)}
+.qz-pos,.qz-score{font-family:var(--f-mono);font-size:13px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.qz-score{color:var(--ok);font-weight:600}
+.qz-head .btn{margin-left:auto}
+.pips{display:flex;gap:3px}
+.pip{flex:1 1 0;min-width:0;height:6px;border-radius:3px;background:var(--line)}
+.pip.cur{background:var(--ink-3)}
+.pip.ok{background:var(--ok)}
+.pip.bad{background:var(--bad)}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:var(--shadow);min-width:0}
+.q-topic{margin:0;display:flex;align-items:center;flex-wrap:wrap;gap:10px;font-size:13.5px;color:var(--ink-2)}
+.q-text{margin:14px 0 20px;font-family:var(--f-display);font-stretch:104%;font-weight:750;font-size:clamp(20px,2.8vw,26px);line-height:1.25;letter-spacing:-.005em;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{appearance:none;display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:start;text-align:left;padding:13px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);font-weight:500;font-size:15.5px;line-height:1.45;cursor:pointer;transition:border-color .12s,background .12s}
+.opt:hover:not(:disabled){border-color:var(--ink-2);background:var(--surface-2)}
+.opt:disabled{cursor:default}
+.key{width:28px;height:28px;display:grid;place-items:center;border-radius:6px;background:var(--surface-2);border:1px solid var(--line);font-family:var(--f-mono);font-size:13px;font-weight:600}
+.opt-text{padding-top:3px}
+.opt.is-ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.is-ok .key{background:var(--ok);border-color:var(--ok);color:var(--on-sem)}
+.opt.is-bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.is-bad .key{background:var(--bad);border-color:var(--bad);color:var(--on-sem)}
+.opt.is-dim{opacity:.5}
+.feedback{margin-top:18px;padding:16px;border-radius:12px;display:grid;gap:10px;background:var(--surface-2)}
+.feedback.ok{background:var(--ok-soft);box-shadow:inset 0 0 0 1px var(--ok)}
+.fb-title{margin:0;font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:19px}
+.feedback.ok .fb-title{color:var(--ok)}
+.feedback.bad .fb-title{color:var(--bad)}
+.fb-why{margin:0;max-width:66ch}
+.fb-block{padding:12px 14px;border-radius:10px;background:var(--surface)}
+.fb-block.bad{box-shadow:inset 0 0 0 1px var(--bad)}
+.fb-block.ok{box-shadow:inset 0 0 0 1px var(--ok)}
+.fb-label{display:block;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.fb-block.bad .fb-label{color:var(--bad)}
+.fb-block.ok .fb-label{color:var(--ok)}
+.fb-ans{margin:4px 0 4px;font-weight:700}
+.fb-actions{display:flex;justify-content:flex-end;padding-top:4px}
+.result-head{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:24px 26px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.big-score{font-family:var(--f-display);font-stretch:125%;font-weight:900;font-size:clamp(56px,10vw,92px);line-height:.9;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big-score span{font-size:.42em;color:var(--ink-3);letter-spacing:0}
+.verdict{font-size:clamp(22px,3vw,30px)}
+.result-pct{margin:8px 0 0;font-family:var(--f-mono);font-size:13px;color:var(--ink-2)}
+.sub{margin:10px 0 0;font-family:var(--f-display);font-stretch:112%;font-weight:800;font-size:20px}
+.topic-chips{display:flex;flex-wrap:wrap;gap:8px}
+.misses{display:grid;gap:12px}
+.miss{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;min-width:0}
+.miss h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.3}
+@media (max-width:560px){.qcard{padding:18px 16px}.result-head{padding:20px 16px}}
+</style>
+
+<header class="topbar"><div class="wrap">
+  <div class="brand"><span class="code">BUSM 371</span><span>Study Kit</span></div>
+  <nav class="tabs" aria-label="Sections">
+    <button class="tab" data-tab="review">Review <span class="count" id="c-topics"></span></button>
+    <button class="tab" data-tab="flashcards">Flashcards <span class="count" id="c-cards"></span></button>
+    <button class="tab" data-tab="quiz">Quiz <span class="count" id="c-qs"></span></button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <section id="view-review" aria-label="Review">
+    <div class="hero">
+      <div>
+        <p class="eyebrow">BUSM 371-02 · Final review</p>
+        <h1>The whole review sheet, in your professor’s order</h1>
+        <p class="lede">Topics 1–34 follow the original review list (No. 35 was left blank). Topics 36–49 come from the other slides, readings and class discussions. Yellow dots and <span class="flag">On the test</span> mark what was called out in class.</p>
+        <ul class="stats" id="rv-stats"></ul>
+      </div>
+      <div class="hero-actions">
+        <button class="btn primary" data-start="micro">Start a microtest</button>
+        <button class="btn" data-tab="flashcards">Study flashcards</button>
+      </div>
+    </div>
+    <div class="review-grid">
+      <aside class="rail" aria-label="Topic index"><nav id="rv-index"></nav></aside>
+      <div>
+        <div class="rv-tools">
+          <input class="search" id="rv-search" type="search" placeholder="Search topics, terms, quotes…" aria-label="Search topics">
+          <button class="chip" id="rv-exam" aria-pressed="false">On the test only</button>
+          <label class="jump"><select id="rv-jump" aria-label="Jump to topic"></select></label>
+        </div>
+        <p class="rv-status" id="rv-status" hidden></p>
+        <div class="topics" id="rv-topics"></div>
+        <div class="empty" id="rv-empty" hidden>No topics match that search. Try a shorter word, like “SCOR” or “cost”.</div>
+        <section class="sheet" id="rv-memory">
+          <p class="eyebrow">Last look before the exam</p>
+          <h2>Fast memory sheet</h2>
+          <dl class="memory" id="rv-memory-list"></dl>
+        </section>
+        <section class="sheet" id="rv-quotes">
+          <p class="eyebrow">Memorize the exact wording</p>
+          <h2>Quote wall</h2>
+          <div class="quotes" id="rv-quote-list"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-flashcards" aria-label="Flashcards" hidden>
+    <div class="col">
+      <div class="sec-head">
+        <p class="eyebrow">Flashcards</p>
+        <h1>Flip it, then sort it</h1>
+        <p class="lede">Say the answer out loud before you flip. Mark each card so you can come back to just the ones you’re still learning.</p>
+      </div>
+      <div class="fc-toolbar">
+        <label class="field"><span>Deck</span><select id="fc-scope"></select></label>
+        <button class="btn" id="fc-shuffle" aria-pressed="false">Shuffle: off</button>
+        <span class="fc-count" id="fc-count"></span>
+      </div>
+      <div class="fc-stage" id="fc-stage"></div>
+      <div class="fc-controls" id="fc-controls">
+        <button class="btn" id="fc-prev" aria-label="Previous card">← Prev</button>
+        <button class="btn" id="fc-learning">Still learning <kbd>1</kbd></button>
+        <button class="btn primary" id="fc-known">Got it <kbd>2</kbd></button>
+        <button class="btn" id="fc-next" aria-label="Next card">Next →</button>
+      </div>
+      <div class="fc-progress">
+        <div class="meter"><span id="fc-meter"></span></div>
+        <p id="fc-progress-text"></p>
+        <button class="linkbtn" id="fc-reset">Reset marks</button>
+      </div>
+      <p class="hint">Space flips · ← → move · 1 still learning · 2 got it</p>
+    </div>
+  </section>
+
+  <section id="view-quiz" aria-label="Quiz" hidden>
+    <div class="col" id="qz"></div>
+  </section>
+</main>
+
+<script>
+/*DATA*/
+</script>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const LETTERS = 'ABCD';
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('busm371:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('busm371:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const TOPIC = {};
+TOPICS.forEach(t => { TOPIC[t.n] = t; });
+const QUESTIONS = QS.map((r, i) => ({
+  id: i, n: r[0], q: r[1],
+  opts: [0, 1, 2, 3].map(k => ({ text: r[2 + k * 2], why: r[3 + k * 2], ok: k === 0 }))
+}));
+const cardCount = {}, qCount = {};
+CARDS.forEach(c => { cardCount[c[0]] = (cardCount[c[0]] || 0) + 1; });
+QUESTIONS.forEach(q => { qCount[q.n] = (qCount[q.n] || 0) + 1; });
+const examTopics = TOPICS.filter(t => t.r);
+
+function inScope(n, scope) {
+  if (scope === 'all') return true;
+  if (scope === 'core') return TOPIC[n].g === 'core';
+  if (scope === 'extra') return TOPIC[n].g === 'extra';
+  if (scope === 'exam') return !!TOPIC[n].r;
+  if (scope[0] === 't') return n === +scope.slice(1);
+  return false;
+}
+const opt = (v, label) => `<option value="${v}">${esc(label)}</option>`;
+const countIn = (list, scope) => list.filter(n => inScope(n, scope)).length;
+
+$('#c-topics').textContent = TOPICS.length;
+$('#c-cards').textContent = CARDS.length;
+$('#c-qs').textContent = QUESTIONS.length;
+
+/* ---------- Views ---------- */
+const VIEWS = ['review', 'flashcards', 'quiz'];
+let view = 'review';
+function go(v, scroll = true) {
+  if (!VIEWS.includes(v)) v = 'review';
+  view = v;
+  VIEWS.forEach(x => {
+    $('#view-' + x).hidden = x !== v;
+    $(`.tab[data-tab="${x}"]`).setAttribute('aria-current', x === v ? 'page' : 'false');
+  });
+  try { if (location.hash.slice(1) !== v) history.replaceState(null, '', '#' + v); } catch (e) {}
+  if (scroll) window.scrollTo(0, 0);
+}
+window.addEventListener('hashchange', () => { const h = location.hash.slice(1); if (VIEWS.includes(h) && h !== view) go(h); });
+
+/* ---------- Review ---------- */
+const SHAPES = `<div class="shapes">
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><ellipse cx="32" cy="19" rx="28" ry="15"/></svg><figcaption>Oval<b>Start / End</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><rect x="5" y="5" width="54" height="28" rx="2"/></svg><figcaption>Rectangle<b>Process / Action</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path d="M32 3 L60 19 L32 35 L4 19 Z"/></svg><figcaption>Diamond<b>Decision</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path d="M16 5 H60 L48 33 H4 Z"/></svg><figcaption>Parallelogram<b>Input / Output</b></figcaption></figure>
+  <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path class="line" d="M6 19 H54"/><path class="line" d="M46 11 L56 19 L46 27"/></svg><figcaption>Arrow<b>Flow</b></figcaption></figure>
+</div>`;
+
+function topicHTML(t) {
+  const nc = cardCount[t.n] || 0, nq = qCount[t.n] || 0;
+  const list = t.p ? `<ul class="points${t.ordered ? ' steps' : ''}">${t.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+  return `<article class="topic" id="topic-${t.n}" data-n="${t.n}">
+    <header class="topic-head"><span class="tag">№ ${pad(t.n)}</span><h2>${esc(t.t)}</h2>${t.r ? '<span class="flag">On the test</span>' : ''}</header>
+    <p class="meaning">${esc(t.m)}</p>
+    ${t.f ? `<div class="formula">${esc(t.f).replace(/\n/g, '<br>')}</div>` : ''}
+    ${t.shapes ? SHAPES : ''}
+    ${list}
+    ${t.q ? `<blockquote class="quote">“${esc(t.q)}”</blockquote>` : ''}
+    <div class="notes">
+      <div class="note"><span class="note-label">Example</span><p>${esc(t.ex)}</p></div>
+      ${t.r ? `<div class="note reminder"><span class="note-label">Exam reminder</span><p>${esc(t.r)}</p></div>` : ''}
+    </div>
+    <div class="topic-actions">
+      ${nc ? `<button class="btn sm" data-cards="${t.n}">Flashcards (${nc})</button>` : ''}
+      ${nq ? `<button class="btn sm" data-quiz-topic="${t.n}">Microtest this topic (${Math.min(5, nq)} of ${nq})</button>` : ''}
+    </div>
+  </article>`;
+}
+
+function renderReview() {
+  $('#rv-stats').innerHTML = [
+    [TOPICS.length, 'topics'], [examTopics.length, 'flagged for the test'], [CARDS.length, 'flashcards'], [QUESTIONS.length, 'quiz questions']
+  ].map(([v, l]) => `<li><b>${v}</b> ${l}</li>`).join('');
+  $('#rv-topics').innerHTML = TOPICS.map(topicHTML).join('');
+  const core = TOPICS.filter(t => t.g === 'core'), extra = TOPICS.filter(t => t.g === 'extra');
+  const link = t => `<li><button class="rail-link" data-jump="${t.n}"><span class="rail-n">${pad(t.n)}</span><span>${esc(t.t)}</span>${t.r ? '<i class="dot" title="On the test"></i>' : ''}</button></li>`;
+  $('#rv-index').innerHTML =
+    `<p class="rail-group">Original review · 1–34</p><ol class="rail-list">${core.map(link).join('')}</ol>` +
+    `<p class="rail-group">Additional topics · 36–49</p><ol class="rail-list">${extra.map(link).join('')}</ol>` +
+    `<p class="rail-group">Cheat sheets</p><ol class="rail-list">
+      <li><button class="rail-link" data-jump="memory"><span class="rail-n">✦</span><span>Fast memory sheet</span></button></li>
+      <li><button class="rail-link" data-jump="quotes"><span class="rail-n">“</span><span>Quote wall</span></button></li></ol>`;
+  $('#rv-jump').innerHTML = opt('', 'Jump to a topic…') +
+    `<optgroup label="Original review · 1–34">${core.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
+    `<optgroup label="Additional topics · 36–49">${extra.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
+    `<optgroup label="Cheat sheets">${opt('memory', 'Fast memory sheet')}${opt('quotes', 'Quote wall')}</optgroup>`;
+  $('#rv-memory-list').innerHTML = MEMORY.map(([k, v]) => `<div class="memory-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
+  $('#rv-quote-list').innerHTML = QUOTES.map(([cat, q, who]) => `<figure class="qcell"><span class="eyebrow">${esc(cat)}</span><p>“${esc(q)}”</p><cite>${esc(who)}</cite></figure>`).join('');
+}
+
+function topicText(t) {
+  return [t.t, t.m, t.f, t.q, t.ex, t.r, ...(t.p || [])].filter(Boolean).join(' ').toLowerCase();
+}
+function applyFilter() {
+  const q = $('#rv-search').value.trim().toLowerCase();
+  const examOnly = $('#rv-exam').getAttribute('aria-pressed') === 'true';
+  let shown = 0;
+  TOPICS.forEach(t => {
+    const vis = (!q || topicText(t).includes(q)) && (!examOnly || !!t.r);
+    $('#topic-' + t.n).hidden = !vis;
+    const l = $(`.rail-link[data-jump="${t.n}"]`);
+    if (l) l.parentElement.hidden = !vis;
+    if (vis) shown++;
+  });
+  const filtering = !!q || examOnly;
+  $('#rv-memory').hidden = filtering;
+  $('#rv-quotes').hidden = filtering;
+  $('#rv-empty').hidden = shown > 0;
+  const st = $('#rv-status');
+  st.hidden = !filtering || shown === 0;
+  st.textContent = `${shown} of ${TOPICS.length} topics shown`;
+}
+function clearFilter() {
+  $('#rv-search').value = '';
+  $('#rv-exam').setAttribute('aria-pressed', 'false');
+  applyFilter();
+}
+function jumpTo(id) {
+  const el = id === 'memory' ? $('#rv-memory') : id === 'quotes' ? $('#rv-quotes') : $('#topic-' + id);
+  if (!el) return;
+  if (el.hidden) clearFilter();
+  el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+}
+
+function railSpy() {
+  if (!('IntersectionObserver' in window)) return;
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      const id = en.target.id === 'rv-memory' ? 'memory' : en.target.id === 'rv-quotes' ? 'quotes' : en.target.dataset.n;
+      $$('.rail-link.active').forEach(a => a.classList.remove('active'));
+      const a = $(`.rail-link[data-jump="${id}"]`);
+      if (a) a.classList.add('active');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  $$('.topic, .sheet').forEach(el => io.observe(el));
+}
+
+/* ---------- Flashcards ---------- */
+const fc = {
+  scope: store.get('fcScope', 'all'), shuffled: false, order: [], pos: 0, flipped: false, done: false,
+  known: new Set(store.get('known', []).filter(i => i < CARDS.length))
+};
+const cardIds = () => CARDS.map((_, i) => i);
+function fcIds(scope = fc.scope) {
+  if (scope === 'learning') return cardIds().filter(i => !fc.known.has(i));
+  return cardIds().filter(i => inScope(CARDS[i][0], scope));
+}
+function fcFillScope() {
+  const topics = CARDS.map(c => c[0]);
+  $('#fc-scope').innerHTML =
+    opt('all', `All cards (${CARDS.length})`) +
+    opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`) +
+    opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`) +
+    opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`) +
+    opt('learning', `Still learning (${CARDS.length - fc.known.size})`) +
+    `<optgroup label="One topic">${TOPICS.filter(t => cardCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${cardCount[t.n]})`)).join('')}</optgroup>`;
+  $('#fc-scope').value = fc.scope;
+  if ($('#fc-scope').value !== fc.scope) { fc.scope = 'all'; $('#fc-scope').value = 'all'; }
+}
+function fcBuild() {
+  let ids = fcIds();
+  if (fc.shuffled) ids = shuffle(ids);
+  fc.order = ids; fc.pos = 0; fc.flipped = false; fc.done = false;
+  fcRender();
+}
+function fcRender() {
+  const n = fc.order.length, stage = $('#fc-stage');
+  const showCard = n > 0 && !fc.done;
+  $('#fc-count').textContent = showCard ? `${fc.pos + 1} / ${n}` : `${n} cards`;
+  ['#fc-prev', '#fc-next', '#fc-learning', '#fc-known'].forEach(s => { $(s).disabled = !showCard; });
+  if (showCard) $('#fc-prev').disabled = fc.pos === 0;
+  if (!n) {
+    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">Deck is empty</p><h2>${fc.scope === 'learning' ? 'Nothing left to learn here' : 'No cards in this deck'}</h2>
+      <p>${fc.scope === 'learning' ? 'Every card is marked “Got it”. Switch to a full deck to keep them fresh, or take a microtest.' : 'Pick another deck above.'}</p>
+      <div class="row"><button class="btn primary" data-deck="all">Study all cards</button><button class="btn" data-start="micro">Take a microtest</button></div></div>`;
+  } else if (fc.done) {
+    const ids = fcIds(), k = ids.filter(i => fc.known.has(i)).length, l = ids.length - k;
+    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">End of deck</p><h2>You went through all ${n} cards</h2>
+      <p>${k} marked “Got it”, ${l} still learning.</p>
+      <div class="row">${l ? `<button class="btn primary" data-deck="learning">Study the ${l} still learning</button>` : ''}
+      <button class="btn" data-fc-restart>Start this deck over</button><button class="btn" data-start="micro">Take a microtest</button></div></div>`;
+  } else {
+    const i = fc.order[fc.pos], c = CARDS[i], t = TOPIC[c[0]], known = fc.known.has(i);
+    const label = `<span>№ ${pad(t.n)} · ${esc(t.t)}</span>${known ? '<span class="known">✓ Got it</span>' : ''}`;
+    stage.innerHTML = `<button class="fc-card${fc.flipped ? ' flipped' : ''}" id="fc-card" aria-label="Flashcard. Press to flip.">
+      <span class="face front" aria-hidden="${fc.flipped}"><span class="face-label">${label}</span><span class="face-text">${esc(c[1])}</span><span class="face-hint">Tap or press Space to see the answer</span></span>
+      <span class="face back" aria-hidden="${!fc.flipped}"><span class="face-label"><span>Answer</span>${known ? '<span class="known">✓ Got it</span>' : ''}</span><span class="face-text">${esc(c[2])}</span><span class="face-hint">Mark it below, or press 1 / 2</span></span>
+    </button>`;
+  }
+  const ids = fcIds(fc.scope === 'learning' ? 'all' : fc.scope);
+  const k = ids.filter(i => fc.known.has(i)).length;
+  $('#fc-meter').style.width = ids.length ? (k / ids.length * 100) + '%' : '0';
+  $('#fc-progress-text').textContent = `${k} of ${ids.length} cards in ${fc.scope === 'learning' ? 'the full set' : 'this deck'} marked “Got it”`;
+}
+function fcFlip() {
+  const card = $('#fc-card');
+  if (!card) return;
+  fc.flipped = !fc.flipped;
+  card.classList.toggle('flipped', fc.flipped);
+  $('.face.front', card).setAttribute('aria-hidden', fc.flipped);
+  $('.face.back', card).setAttribute('aria-hidden', !fc.flipped);
+}
+function fcMove(d) {
+  if (fc.done || !fc.order.length) return;
+  const p = fc.pos + d;
+  if (p < 0) return;
+  if (p >= fc.order.length) { fc.done = true; } else { fc.pos = p; }
+  fc.flipped = false;
+  fcRender();
+}
+function fcMark(known) {
+  if (fc.done || !fc.order.length) return;
+  const i = fc.order[fc.pos];
+  if (known) fc.known.add(i); else fc.known.delete(i);
+  store.set('known', [...fc.known]);
+  if (fc.scope === 'learning' && known) {
+    fc.order.splice(fc.pos, 1);
+    if (fc.pos >= fc.order.length) fc.done = fc.order.length > 0;
+    fc.flipped = false;
+    fcFillScope();
+    fcRender();
+  } else {
+    fcFillScope();
+    fcMove(1);
+  }
+}
+function fcSetScope(scope) {
+  fc.scope = scope;
+  store.set('fcScope', scope);
+  fcFillScope();
+  fcBuild();
+}
+
+/* ---------- Quiz ---------- */
+const qz = {
+  mode: store.get('qzMode', 'micro'), len: store.get('qzLen', 30), scope: 'all',
+  screen: 'setup', run: null, items: [], idx: 0, right: 0
+};
+let missedBank = new Set(store.get('missed', []).filter(i => i < QUESTIONS.length));
+let microSeen = new Set(store.get('microSeen', []).filter(i => i < QUESTIONS.length));
+const MODE_LABEL = { micro: 'Microtest', test: 'Test', retry: 'Retry missed' };
+
+function qzPool(scope = qz.scope) {
+  if (scope === 'missed') return QUESTIONS.filter(q => missedBank.has(q.id));
+  return QUESTIONS.filter(q => inScope(q.n, scope));
+}
+function qzCount(pool) {
+  if (qz.mode === 'micro') return Math.min(5, pool.length);
+  return qz.len === 'all' ? pool.length : Math.min(qz.len, pool.length);
+}
+const isRight = it => it.pick != null && it.q.opts[it.order[it.pick]].ok;
+
+function qzSetup() {
+  qz.screen = 'setup';
+  const pool = qzPool();
+  const lens = [30, 50, 60].filter(l => l < pool.length);
+  if (qz.len !== 'all' && !lens.includes(qz.len)) qz.len = 'all';
+  const count = qzCount(pool);
+  const unseen = pool.filter(q => !microSeen.has(q.id)).length;
+  const topics = QUESTIONS.map(q => q.n);
+  const hist = store.get('history', []);
+  $('#qz').innerHTML = `
+    <div class="sec-head">
+      <p class="eyebrow">Quiz</p>
+      <h1>Check what you know</h1>
+      <p class="lede">Pick a mode. After every answer you see whether you were right. Miss one and you get why your choice is wrong, plus the correct answer and why it’s right.</p>
+    </div>
+    <div class="modes">
+      <button class="mode" data-mode="micro" aria-pressed="${qz.mode === 'micro'}">
+        <span class="mode-top"><span class="mode-name">Microtest</span><span class="mode-num">5</span></span>
+        <span class="mode-desc">Five quick questions. Each round pulls questions you haven’t seen yet, so repeated rounds cover the whole bank.</span>
+        <span class="mode-meta">${unseen} of ${pool.length} in this pool not seen yet</span>
+      </button>
+      <button class="mode" data-mode="test" aria-pressed="${qz.mode === 'test'}">
+        <span class="mode-top"><span class="mode-name">Test</span><span class="mode-num">${lens.length ? lens[0] + '+' : pool.length}</span></span>
+        <span class="mode-desc">A full run of 30, 50, 60 or every question in the pool. Ends with your score, the topics to revisit, and every miss explained.</span>
+        <span class="mode-meta">${pool.length} questions available</span>
+      </button>
+    </div>
+    <div class="setup-row">
+      <label class="field"><span>Topics</span><select id="qz-scope">
+        ${opt('all', `All topics (${QUESTIONS.length})`)}
+        ${opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`)}
+        ${opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`)}
+        ${opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`)}
+        ${opt('missed', `Questions I’ve missed (${missedBank.size})`)}
+        <optgroup label="One topic">${TOPICS.filter(t => qCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${qCount[t.n]})`)).join('')}</optgroup>
+      </select></label>
+      ${qz.mode === 'test' ? `<div class="field"><span>Length</span><div class="lengths">
+        ${lens.map(l => `<button class="chip" data-len="${l}" aria-pressed="${qz.len === l}">${l}</button>`).join('')}
+        <button class="chip" data-len="all" aria-pressed="${qz.len === 'all'}">All ${pool.length}</button>
+      </div></div>` : ''}
+    </div>
+    <div><button class="btn primary lg" id="qz-start" ${count ? '' : 'disabled'}>${count ? `Start ${MODE_LABEL[qz.mode].toLowerCase()} · ${count} question${count === 1 ? '' : 's'} →` : 'No questions in this pool yet'}</button></div>
+    ${hist.length ? `<div class="history"><h2>Recent attempts</h2><ol>${hist.slice(0, 6).map(h => `<li><span>${esc(MODE_LABEL[h.mode] || h.mode)} · ${h.right}/${h.total}</span><span class="pct" style="color:var(${h.right / h.total >= .75 ? '--ok' : h.right / h.total >= .5 ? '--ink' : '--bad'})">${Math.round(h.right / h.total * 100)}%</span><span class="when">${new Date(h.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })} ${new Date(h.at).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' })}</span></li>`).join('')}</ol></div>` : ''}`;
+  $('#qz-scope').value = qz.scope;
+}
+
+function qzStart(ids) {
+  let list;
+  if (ids) {
+    list = shuffle(ids.map(id => QUESTIONS[id]));
+    qz.run = 'retry';
+  } else {
+    const pool = qzPool();
+    qz.run = qz.mode;
+    if (qz.mode === 'micro') {
+      const fresh = shuffle(pool.filter(q => !microSeen.has(q.id)));
+      if (fresh.length < 5) {
+        const freshIds = new Set(fresh.map(q => q.id));
+        pool.forEach(q => microSeen.delete(q.id));
+        list = fresh.concat(shuffle(pool.filter(q => !freshIds.has(q.id)))).slice(0, 5);
+      } else list = fresh.slice(0, 5);
+      list.forEach(q => microSeen.add(q.id));
+      store.set('microSeen', [...microSeen]);
+    } else {
+      list = shuffle(pool).slice(0, qzCount(pool));
+    }
+  }
+  if (!list.length) return;
+  qz.items = list.map(q => ({ q, order: shuffle([0, 1, 2, 3]), pick: null }));
+  qz.idx = 0; qz.right = 0;
+  go('quiz');
+  qzQuestion();
+}
+
+function pipsHTML() {
+  return qz.items.map((it, i) => `<i class="pip ${it.pick == null ? (i === qz.idx ? 'cur' : '') : isRight(it) ? 'ok' : 'bad'}"></i>`).join('');
+}
+function qzQuestion() {
+  qz.screen = 'question';
+  const it = qz.items[qz.idx], q = it.q, t = TOPIC[q.n], n = qz.items.length;
+  $('#qz').innerHTML = `
+    <div class="qz-head">
+      <span class="pill">${MODE_LABEL[qz.run]}</span>
+      <span class="qz-pos">Question ${qz.idx + 1} of ${n}</span>
+      <span class="qz-score" id="qz-score">${qz.right} correct</span>
+      <button class="btn sm ghost" id="qz-quit">Quit</button>
+    </div>
+    <div class="pips" id="qz-pips" aria-hidden="true">${pipsHTML()}</div>
+    <article class="qcard">
+      <p class="q-topic"><span class="tag">№ ${pad(t.n)}</span>${esc(t.t)}</p>
+      <h2 class="q-text">${esc(q.q)}</h2>
+      <div class="opts" role="group" aria-label="Answer choices">
+        ${it.order.map((oi, k) => `<button class="opt" data-k="${k}"><span class="key">${LETTERS[k]}</span><span class="opt-text">${esc(q.opts[oi].text)}</span></button>`).join('')}
+      </div>
+      <div id="qz-fb"></div>
+    </article>
+    <p class="hint">Press 1–4 or A–D to answer · Enter for next</p>`;
+}
+
+function qzPick(k) {
+  const it = qz.items[qz.idx];
+  if (!it || it.pick != null) return;
+  it.pick = k;
+  const q = it.q, chosen = q.opts[it.order[k]];
+  const ck = it.order.findIndex(oi => q.opts[oi].ok), correct = q.opts[it.order[ck]];
+  if (chosen.ok) { qz.right++; missedBank.delete(q.id); } else missedBank.add(q.id);
+  store.set('missed', [...missedBank]);
+  $$('.opt').forEach((b, i) => {
+    b.disabled = true;
+    if (i === ck) { b.classList.add('is-ok'); $('.key', b).textContent = '✓'; }
+    else if (i === k) { b.classList.add('is-bad'); $('.key', b).textContent = '✕'; }
+    else b.classList.add('is-dim');
+  });
+  const last = qz.idx === qz.items.length - 1;
+  const next = `<div class="fb-actions"><button class="btn primary" id="qz-next">${last ? 'See results' : 'Next question'} →</button></div>`;
+  $('#qz-fb').innerHTML = chosen.ok
+    ? `<div class="feedback ok" role="status"><p class="fb-title">✓ Correct</p><p class="fb-why">${esc(correct.why)}</p>${next}</div>`
+    : `<div class="feedback bad" role="status"><p class="fb-title">✕ Not quite</p>
+        <div class="fb-block bad"><span class="fb-label">Why ${LETTERS[k]} is wrong</span><p class="fb-ans">${esc(chosen.text)}</p><p class="fb-why">${esc(chosen.why)}</p></div>
+        <div class="fb-block ok"><span class="fb-label">Correct answer: ${LETTERS[ck]}</span><p class="fb-ans">${esc(correct.text)}</p><p class="fb-why">${esc(correct.why)}</p></div>
+        ${next}</div>`;
+  $('#qz-score').textContent = `${qz.right} correct`;
+  $('#qz-pips').innerHTML = pipsHTML();
+  const nb = $('#qz-next');
+  nb.focus({ preventScroll: true });
+  $('#qz-fb').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+}
+
+function qzNext() {
+  const it = qz.items[qz.idx];
+  if (!it || it.pick == null) return;
+  if (qz.idx < qz.items.length - 1) {
+    qz.idx++;
+    qzQuestion();
+    window.scrollTo(0, 0);
+  } else qzResults();
+}
+
+function verdict(p) {
+  if (p >= 90) return 'Exam-ready on this set';
+  if (p >= 75) return 'Solid. Clean up the misses below';
+  if (p >= 50) return 'Getting there. Revisit the topics below';
+  return 'Go back to the review sheet for these topics, then try again';
+}
+function qzResults() {
+  qz.screen = 'results';
+  const n = qz.items.length, r = qz.right, pct = Math.round(r / n * 100);
+  const hist = store.get('history', []);
+  hist.unshift({ mode: qz.run, total: n, right: r, at: Date.now() });
+  store.set('history', hist.slice(0, 20));
+  const missed = qz.items.filter(it => !isRight(it));
+  const byTopic = {};
+  missed.forEach(it => { byTopic[it.q.n] = (byTopic[it.q.n] || 0) + 1; });
+  const again = qz.run === 'retry' ? '' : `<button class="btn" id="qz-again">New ${MODE_LABEL[qz.run].toLowerCase()}</button>`;
+  $('#qz').innerHTML = `
+    <div class="result-head">
+      <div class="big-score">${r}<span>/${n}</span></div>
+      <div style="flex:1 1 260px;min-width:0">
+        <p class="eyebrow">${MODE_LABEL[qz.run]} complete</p>
+        <h1 class="verdict">${verdict(pct)}</h1>
+        <p class="result-pct">${pct}% correct</p>
+      </div>
+    </div>
+    <div class="row">
+      ${missed.length ? `<button class="btn primary" id="qz-retry">Retry the ${missed.length} I missed</button>` : ''}
+      ${again}
+      <button class="btn" id="qz-menu">Change mode</button>
+    </div>
+    ${missed.length ? `<h2 class="sub">Topics to revisit</h2>
+      <div class="topic-chips">${Object.entries(byTopic).sort((a, b) => b[1] - a[1]).map(([tn, c]) => `<button class="chip" data-jump="${tn}">№ ${pad(tn)} ${esc(TOPIC[tn].t)} <b>${c}</b></button>`).join('')}</div>
+      <h2 class="sub">What you missed</h2>
+      <div class="misses">${missed.map(it => {
+        const q = it.q, ch = q.opts[it.order[it.pick]], ok = q.opts.find(o => o.ok);
+        return `<article class="miss"><p class="q-topic"><span class="tag">№ ${pad(q.n)}</span>${esc(TOPIC[q.n].t)}</p><h3>${esc(q.q)}</h3>
+          <div class="fb-block bad"><span class="fb-label">You answered</span><p class="fb-ans">${esc(ch.text)}</p><p class="fb-why">${esc(ch.why)}</p></div>
+          <div class="fb-block ok"><span class="fb-label">Correct answer</span><p class="fb-ans">${esc(ok.text)}</p><p class="fb-why">${esc(ok.why)}</p></div></article>`;
+      }).join('')}</div>`
+    : `<p class="lede">Every answer was right. Try a different topic pool or a longer test.</p>`}`;
+  window.scrollTo(0, 0);
+}
+
+/* ---------- Events ---------- */
+let quitTimer = null, resetTimer = null;
+document.addEventListener('click', e => {
+  const el = e.target.closest('button, [data-jump]');
+  if (!el) return;
+  const d = el.dataset;
+  if (d.tab) { go(d.tab); return; }
+  if (d.jump) {
+    if (view !== 'review') { go('review', false); requestAnimationFrame(() => jumpTo(d.jump)); }
+    else jumpTo(d.jump);
+    return;
+  }
+  if (d.cards) { fc.shuffled = false; syncShuffle(); fcSetScope('t' + d.cards); go('flashcards'); return; }
+  if (d.quizTopic) { qz.mode = 'micro'; qz.scope = 't' + d.quizTopic; qzStart(); return; }
+  if (d.start) { qz.mode = d.start; qz.scope = 'all'; store.set('qzMode', qz.mode); qzStart(); return; }
+  if (d.deck) { fcSetScope(d.deck); return; }
+  if ('fcRestart' in d) { fcBuild(); return; }
+  if (d.mode) { qz.mode = d.mode; store.set('qzMode', qz.mode); qzSetup(); return; }
+  if (d.len) { qz.len = d.len === 'all' ? 'all' : +d.len; store.set('qzLen', qz.len); qzSetup(); return; }
+  if (d.k != null && el.classList.contains('opt')) { qzPick(+d.k); return; }
+  switch (el.id) {
+    case 'rv-exam': el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); applyFilter(); break;
+    case 'fc-card': fcFlip(); break;
+    case 'fc-prev': fcMove(-1); break;
+    case 'fc-next': fcMove(1); break;
+    case 'fc-known': fcMark(true); break;
+    case 'fc-learning': fcMark(false); break;
+    case 'fc-shuffle': fc.shuffled = !fc.shuffled; syncShuffle(); fcBuild(); break;
+    case 'fc-reset':
+      if (el.classList.contains('armed')) {
+        clearTimeout(resetTimer); fc.known.clear(); store.set('known', []);
+        el.classList.remove('armed'); el.textContent = 'Reset marks';
+        fcFillScope(); fcBuild();
+      } else {
+        el.classList.add('armed'); el.textContent = 'Click again to clear all marks';
+        resetTimer = setTimeout(() => { el.classList.remove('armed'); el.textContent = 'Reset marks'; }, 3500);
+      }
+      break;
+    case 'qz-start': qzStart(); break;
+    case 'qz-next': qzNext(); break;
+    case 'qz-retry': qzStart(qz.items.filter(it => !isRight(it)).map(it => it.q.id)); break;
+    case 'qz-again': qzStart(); break;
+    case 'qz-menu': qzSetup(); window.scrollTo(0, 0); break;
+    case 'qz-quit':
+      if (el.classList.contains('armed')) { clearTimeout(quitTimer); qzSetup(); window.scrollTo(0, 0); }
+      else {
+        el.classList.add('armed'); el.textContent = 'Click again to quit';
+        quitTimer = setTimeout(() => { if (el.isConnected) { el.classList.remove('armed'); el.textContent = 'Quit'; } }, 3000);
+      }
+      break;
+  }
+});
+function syncShuffle() {
+  $('#fc-shuffle').setAttribute('aria-pressed', fc.shuffled);
+  $('#fc-shuffle').textContent = fc.shuffled ? 'Shuffle: on' : 'Shuffle: off';
+}
+document.addEventListener('change', e => {
+  if (e.target.id === 'fc-scope') fcSetScope(e.target.value);
+  if (e.target.id === 'qz-scope') { qz.scope = e.target.value; qzSetup(); }
+  if (e.target.id === 'rv-jump' && e.target.value) { jumpTo(e.target.value); e.target.value = ''; }
+});
+$('#rv-search').addEventListener('input', applyFilter);
+
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const tag = e.target.tagName;
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  const onButton = tag === 'BUTTON';
+  if (view === 'flashcards') {
+    if (e.key === ' ' || e.key === 'Enter') { if (onButton) return; e.preventDefault(); fcFlip(); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); fcMove(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); fcMove(-1); }
+    else if (e.key === '1') fcMark(false);
+    else if (e.key === '2') fcMark(true);
+  } else if (view === 'quiz' && qz.screen === 'question') {
+    const it = qz.items[qz.idx];
+    if (it.pick == null) {
+      let k = '1234'.indexOf(e.key);
+      if (k < 0) k = 'abcd'.indexOf(e.key.toLowerCase());
+      if (k >= 0 && e.key.length === 1) { e.preventDefault(); qzPick(k); }
+    } else if (e.key === 'Enter' || e.key === 'ArrowRight') {
+      if (onButton && e.target.id === 'qz-next') return;
+      e.preventDefault(); qzNext();
+    }
+  }
+});
+
+/* ---------- Boot ---------- */
+renderReview();
+railSpy();
+fcFillScope();
+fcBuild();
+qzSetup();
+const startView = location.hash.slice(1);
+go(VIEWS.includes(startView) ? startView : 'review', false);
+})();
+</script>
