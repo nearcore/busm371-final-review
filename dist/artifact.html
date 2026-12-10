@@ -258,12 +258,161 @@ select{padding-right:8px;cursor:pointer}
 .miss{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;min-width:0}
 .miss h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.3}
 @media (max-width:560px){.qcard{padding:18px 16px}.result-head{padding:20px 16px}}
+
+/* ---------- Final-review upgrade ---------- */
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:640px){.tab{padding:10px 4px;font-size:13px;gap:5px}}
+@media (max-width:430px){.tab .count{display:none}}
+.subj{margin-top:28px;scroll-margin-top:96px}
+.subj:first-child{margin-top:0}
+.subj-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.subj-head h2{margin:0;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:24px;letter-spacing:-.01em}
+.subj-head span{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.ta{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 7px;border-radius:4px;border:1px solid var(--ink-3);color:var(--ink-2);white-space:nowrap}
+.note.mistake{background:var(--bad-soft)}
+.note.mistake .note-label{color:var(--bad)}
+.note.exam{background:var(--ok-soft)}
+.note.exam .note-label{color:var(--ok)}
+.note.gap{background:transparent;border:1.5px dashed var(--bad)}
+.note.gap .note-label{color:var(--bad)}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cs>div{padding:12px 14px;min-width:0}
+.cs>div+div{border-left:1px solid var(--line);background:var(--surface-2)}
+@media (max-width:560px){.cs>div+div{border-left:0;border-top:1px solid var(--line)}}
+.cs p{margin:0}
+.p2{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.p2 th{text-align:left;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:6px 8px;border-bottom:1px solid var(--ink-3)}
+.p2 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.p2 td:first-child{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);width:2.5em}
+.p2 td:nth-child(3){color:var(--ink-2)}
+@media (max-width:560px){.p2 td:nth-child(3),.p2 th:nth-child(3){display:none}}
+/* Checklist */
+.cl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cl-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cl-row{display:grid;grid-template-columns:auto 34px minmax(0,1fr);gap:10px 12px;align-items:start;padding:12px 16px;border-top:1px solid var(--line)}
+.cl-row:first-child{border-top:0}
+.cl-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);cursor:pointer}
+.cl-n{font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
+.cl-body{display:grid;gap:6px;min-width:0}
+.cl-label{font-weight:600;cursor:pointer}
+.cl-row.done .cl-label{color:var(--ink-3);text-decoration:line-through}
+.cl-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cl-links .chip{padding:4px 9px;font-size:12px}
+.cl-meta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.cl-gap{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--bad);border:1px dashed var(--bad);border-radius:999px;padding:2px 8px}
+.gaps{background:var(--surface);border:1.5px dashed var(--bad);border-radius:12px;padding:16px 18px}
+.gaps h2{margin:0 0 8px;font-family:var(--f-display);font-weight:800;font-size:19px}
+.gaps ul{margin:0;padding-left:20px;display:grid;gap:6px}
+/* Practice */
+.pr-nav{display:flex;flex-wrap:wrap;gap:8px}
+.pr-sec{display:grid;gap:14px;scroll-margin-top:96px}
+.pr-sec>h2{margin:18px 0 0;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:26px;letter-spacing:-.015em}
+.pr-sec>p{margin:0;color:var(--ink-2)}
+.prob,.app,.drill,.logi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;min-width:0}
+.prob h3,.app h3{margin:0 0 4px;font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1.25}
+.src{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.prob .ask{margin:10px 0 12px;font-size:16px;font-weight:500}
+.sol{display:grid;gap:8px;margin-top:12px}
+.sol dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:0}
+.sol dt{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.sol dd{margin:0}
+.sol ol{margin:0;padding-left:18px;font-family:var(--f-mono);font-size:13.5px;display:grid;gap:3px}
+.sol .final{font-weight:700;background:var(--ok-soft);border-radius:6px;padding:6px 10px}
+@media (max-width:560px){.sol dl{grid-template-columns:minmax(0,1fr);gap:2px}.sol dd{margin-bottom:8px}.prob,.app,.drill,.logi{padding:16px}}
+.ap-item{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.ap-item:first-of-type{border-top:0}
+.ap-q{margin:0;font-weight:500}
+.ap-opts{display:flex;flex-wrap:wrap;gap:6px}
+.ap-opts .chip{padding:8px 12px}
+.ap-opts .chip.is-ok{background:var(--ok);border-color:var(--ok);color:var(--on-sem)}
+.ap-opts .chip.is-bad{background:var(--bad);border-color:var(--bad);color:var(--on-sem)}
+.ap-why{margin:0;font-size:14px;color:var(--ink-2)}
+.ap-score{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2)}
+.model{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--surface-2)}
+.model p{margin:0 0 6px}.model p:last-child{margin:0}
+.drill-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.drill-top .field{flex:1 1 200px}
+.drill-top select{width:100%}
+.drill-card{margin-top:16px;padding:26px 22px;border-radius:12px;background:var(--surface-2);display:grid;gap:14px;text-align:center}
+.drill-prompt{font-family:var(--f-display);font-stretch:110%;font-weight:850;font-size:clamp(28px,6vw,44px);line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.drill-prompt.long{font-size:clamp(20px,3.6vw,28px);font-stretch:104%}
+.drill-dir{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+.drill-form{display:flex;gap:8px;max-width:520px;width:100%;margin:0 auto}
+.drill-form .search{flex:1}
+.drill-res{display:grid;gap:6px;justify-items:center}
+.drill-res .big{font-weight:700;font-size:18px}
+.drill-res.ok .big{color:var(--ok)}
+.drill-res.bad .big{color:var(--bad)}
+.drill-res p{margin:0;max-width:60ch;color:var(--ink-2)}
+.drill-foot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2)}
+.acro-table{columns:2 260px;column-gap:24px;margin:14px 0 0;font-size:14px}
+.acro-table div{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line)}
+.acro-table b{font-family:var(--f-mono);display:inline-block;min-width:4.2em}
+.logi dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;margin:0}
+.logi dt{font-weight:700}
+.logi dd{margin:0}
+@media (max-width:560px){.logi dl{grid-template-columns:minmax(0,1fr);gap:2px}.logi dd{margin-bottom:10px}}
+
+/* ---------- Lighter review + challenges ---------- */
+.topics{gap:8px}
+details.topic{padding:0;border-radius:10px}
+.topic-sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 16px;cursor:pointer;list-style:none;border-radius:10px}
+.topic-sum::-webkit-details-marker{display:none}
+.topic-sum:hover{background:var(--surface-2)}
+.sum-title{display:block;font-family:var(--f-display);font-stretch:106%;font-weight:800;font-size:17px;line-height:1.25}
+.sum-m{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:2px}
+.sum-badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.sum-badges::after{content:"";width:9px;height:9px;margin-left:6px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.topic[open] .sum-badges::after{transform:rotate(225deg) translateY(-2px)}
+.topic[open] .topic-sum{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.topic[open] .sum-m{color:var(--ink);font-size:15.5px}
+.topic-body{padding:18px 20px 20px}
+@media (max-width:560px){.topic-sum{grid-template-columns:auto minmax(0,1fr);padding:12px;align-items:start}.sum-badges{grid-column:2;justify-content:flex-start}.topic-body{padding:14px 14px 16px}}
+.hook-line{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:var(--mark-soft);font-weight:600;max-width:74ch}
+.hero h1{font-size:clamp(26px,3.6vw,38px)}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;flex:1 1 100%}
+.today-step{appearance:none;display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.today-step:hover{border-color:var(--ink-3)}
+.today-step b{display:block;font-size:15px}
+.today-step small{display:block;color:var(--ink-2);font-size:13px}
+.today-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mark);color:var(--mark-ink);font-family:var(--f-mono);font-weight:600;font-size:13px}
+@media (max-width:560px){.today{grid-template-columns:1fr 1fr;gap:8px}.today-step{padding:10px;gap:8px;align-items:flex-start}.today-n{width:24px;height:24px;font-size:12px}.today-step small{font-size:12px}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{appearance:none;display:grid;gap:6px;align-content:start;text-align:left;padding:18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;min-height:128px}
+.tile:hover{border-color:var(--ink)}
+.tile-name{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:20px}
+.tile-desc{color:var(--ink-2);font-size:14px}
+.panel-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#pr-panel{display:grid;gap:14px}
+#pr-panel[hidden]{display:none}
+.game{display:grid;gap:14px}
+.seq-pick{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.seq-pick .chip{white-space:nowrap;flex:none}
+.seq-done{list-style:none;counter-reset:s;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.seq-done li{counter-increment:s;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:8px;background:var(--ok-soft);font-weight:600}
+.seq-done li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--ok);color:var(--on-sem)}
+.seq-done li.seq-next{background:transparent;border:1.5px dashed var(--line);color:var(--ink-3);font-weight:500}
+.seq-done li.seq-next::before{background:var(--line);color:var(--ink-2)}
+.seq-pool{display:grid;gap:8px}
+.seq-opt{grid-template-columns:minmax(0,1fr)}
+.cloze{line-height:1.5}
+.blank{display:inline-block;min-width:3.5ch;padding:0 6px;margin:0 2px;text-align:center;border-bottom:3px solid var(--mark);color:var(--ink-3)}
+.blank.ok{color:var(--ok);border-color:var(--ok)}
+.blank.bad{color:var(--bad);border-color:var(--bad)}
+.tf-q{margin:12px 0 0;color:var(--ink-2)}
+.tf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.hook-text{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.35}
 </style>
 
 <header class="topbar"><div class="wrap">
   <div class="brand"><span class="code">BUSM 371</span><span>Study Kit</span></div>
   <nav class="tabs" aria-label="Sections">
     <button class="tab" data-tab="review">Review <span class="count" id="c-topics"></span></button>
+    <button class="tab" data-tab="checklist">Checklist <span class="count" id="c-check"></span></button>
+    <button class="tab" data-tab="practice">Practice <span class="count" id="c-prac"></span></button>
     <button class="tab" data-tab="flashcards">Flashcards <span class="count" id="c-cards"></span></button>
     <button class="tab" data-tab="quiz">Quiz <span class="count" id="c-qs"></span></button>
   </nav>
@@ -274,14 +423,11 @@ select{padding-right:8px;cursor:pointer}
     <div class="hero">
       <div>
         <p class="eyebrow">BUSM 371-02 · Final review</p>
-        <h1>The whole review sheet, in your professor’s order</h1>
-        <p class="lede">Topics 1–34 follow the original review list (No. 35 was left blank). Topics 36–49 come from the other slides, readings and class discussions. Yellow dots and <span class="flag">On the test</span> mark what was called out in class.</p>
+        <h1>One topic at a time</h1>
+        <p class="lede">Tap a topic to open it. <span class="ta">TA 4</span> = item 4 on the TA checklist · <i class="dot" style="display:inline-block"></i> = called out for the test.</p>
         <ul class="stats" id="rv-stats"></ul>
       </div>
-      <div class="hero-actions">
-        <button class="btn primary" data-start="micro">Start a microtest</button>
-        <button class="btn" data-tab="flashcards">Study flashcards</button>
-      </div>
+      <div class="today" id="today"></div>
     </div>
     <div class="review-grid">
       <aside class="rail" aria-label="Topic index"><nav id="rv-index"></nav></aside>
@@ -289,6 +435,7 @@ select{padding-right:8px;cursor:pointer}
         <div class="rv-tools">
           <input class="search" id="rv-search" type="search" placeholder="Search topics, terms, quotes…" aria-label="Search topics">
           <button class="chip" id="rv-exam" aria-pressed="false">On the test only</button>
+          <button class="chip" id="rv-expand" aria-pressed="false">Open all</button>
           <label class="jump"><select id="rv-jump" aria-label="Jump to topic"></select></label>
         </div>
         <p class="rv-status" id="rv-status" hidden></p>
@@ -306,6 +453,24 @@ select{padding-right:8px;cursor:pointer}
         </section>
       </div>
     </div>
+  </section>
+
+  <section id="view-checklist" aria-label="TA checklist" hidden>
+    <div class="col">
+      <div class="sec-head">
+        <p class="eyebrow">TA · Last Final Review</p>
+        <h1>The 44-item checklist</h1>
+        <p class="lede">Same numbering as the handout. Each item links to its study topics and shows how many flashcards and quiz questions cover it. Tick items off as you master them; your ticks stay on this device.</p>
+      </div>
+      <div class="fc-progress"><div class="meter"><span id="cl-meter"></span></div><p id="cl-progress"></p><button class="linkbtn" id="cl-reset">Clear ticks</button></div>
+      <div class="cl-tools"><button class="chip" id="cl-open" aria-pressed="false">Unticked only</button><button class="chip" id="cl-gaps" aria-pressed="false">Needs class notes</button></div>
+      <ol class="cl-list" id="cl-list"></ol>
+      <div class="gaps" id="cl-gap-box"></div>
+    </div>
+  </section>
+
+  <section id="view-practice" aria-label="Practice" hidden>
+    <div class="col" id="pr"></div>
   </section>
 
   <section id="view-flashcards" aria-label="Flashcards" hidden>
@@ -332,7 +497,7 @@ select{padding-right:8px;cursor:pointer}
         <p id="fc-progress-text"></p>
         <button class="linkbtn" id="fc-reset">Reset marks</button>
       </div>
-      <p class="hint">Space flips · ← → move · 1 still learning · 2 got it</p>
+      <p class="hint">Space flips · ← → move · 1 still learning · 2 got it · “Got it” brings a card back after 1, 3, 7, 14, then 30 days</p>
     </div>
   </section>
 
@@ -342,7 +507,8 @@ select{padding-right:8px;cursor:pointer}
 </main>
 
 <script>
-// Topics: n = number in the original review order, g = core (1–34) or extra (36–49)
+// Topics: n = site number (1–34 original review order, 36–49 extra slides, 50–62 added from the final review).
+// g = core | extra | final. Subjects, checklist mapping, mistakes, class-vs-standard and source-gap notes live in final.js.
 const TOPICS = [
 {n:1,g:"core",t:"Wrench time",m:"The percent of available maintenance work time spent doing hands-on maintenance.",
  f:"Wrench Time (%) = (Time spent on hands-on tasks ÷ Total available work time) × 100",
@@ -354,7 +520,7 @@ const TOPICS = [
  ex:"A technician spends 3.5 hours repairing during a 10-hour day, so wrench time = 35%.",
  r:"25–35% average; 35% → 55% = a 57% jump in productivity."},
 {n:2,g:"core",t:"SCOR model",m:"Supply Chain Operations Reference model: a framework to describe, measure and improve supply chains.",
- f:"PLAN → SOURCE → MAKE → DELIVER → RETURN",
+ f:"PLAN → SOURCE → MAKE → DELIVER → RETURN → ENABLE (class sequence, final review)",
  p:["PLAN: suppliers, demand, equipment, systems, inventory. SOURCE: inspect, confirm, quantify, check and check again, have a backup. MAKE: test product, confirm quality, hold, package, request/receive materials. DELIVER: quotations, customer database, collections, pick and pack. RETURN: scheduling, inspection, authorization, defect status, warranty.",
  "Four components: Performance, Processes, Practices, People.",
  "Four levels: Top level; Configuration; Process element; Implementation.",
@@ -371,8 +537,8 @@ const TOPICS = [
  q:"E + E = Effective & efficient",
  ex:"An accurate Workday report is effective. Producing it accurately without repeated manual steps is efficient."},
 {n:5,g:"core",t:"Effective meetings (6 steps incl. zero)",m:"A meeting should have a purpose, prepared people and clear follow-up.",
- f:"0 Have Agenda → 1 Meet & Review → 2 Effective Brainstorming → 3 MEAT of the meeting → 4 Confirm assignments going forward → 5 Send out an e-mail confirming",
- p:["The agenda should say what participants must prepare, not only list topics.","Brainstorm openly before narrowing ideas.","Jeff Bezos/Amazon reading: silent reading of written memos before discussion improves preparation and critical thinking."],
+ f:"0 Have Agenda → 1 Meet & Review → 2 Effective Brainstorming → 3 MEAT of the meeting (decide) → 4 Delegate the work / confirm assignments → 5 Send out an e-mail confirming",
+ p:["PJ’s final-review wording: 0 have an agenda · 1 meet and review it · 2 brainstorm effectively · 3 get to the meat and decide what to do · 4 delegate the work · 5 send a confirmation with decisions and assignments.","The agenda should say what participants must prepare, not only list topics.","Brainstorm openly before narrowing ideas.","Jeff Bezos/Amazon reading: silent reading of written memos before discussion improves preparation and critical thinking."],
  ex:"Before meeting the CRD sponsor: send the agenda, have teammates prepare questions, brainstorm, decide next steps, assign tasks, send a recap.",
  r:"Professor explicitly said the six steps (including zero) are on the test."},
 {n:6,g:"core",t:"Benchmarking",m:"Compare current performance and practices to useful standards to find improvements.",
@@ -411,10 +577,11 @@ const TOPICS = [
  f:"Manpower · Measurement · Machinery · Methods · Material",
  p:["Slides also show category variations: Methods, Technology, People, Environment, Product, Machine.","Put the problem at the fish head, possible causes along the bones, then investigate which are real causes."],
  ex:"CRD stockouts could come from incorrect counts (measurement), late supply (material), or weak reorder rules (methods)."},
-{n:11,g:"core",t:"6 steps of supply chain",m:"Follow the physical movement of a product from raw materials to its final customer.",
- f:"Raw Materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer",
- p:["The review sheet writes “consumer” at the end; customer and consumer are often the same final person here.","Information also flows between the organizations."],
- ex:"A light bulb starts as raw materials, is made and distributed, sold by a supplier, then used by campus."},
+{n:11,g:"core",t:"8 steps of supply chain",m:"Follow a product from raw materials all the way to the person who uses it.",
+ f:"1 Raw materials → 2 Supplier → 3 Manufacturer → 4 Wholesaler → 5 Distributor → 6 Retailer → 7 Customer → 8 Consumer",
+ p:["This is PJ’s eight-step order from the final review. The October sheet had six stages (Wholesaler/Distributor combined, ending at Customer); use the eight steps for the final.","A distributor can serve many retailers.","Some businesses skip steps, e.g. a manufacturer selling straight to customers online.","The customer BUYS; the consumer USES. One person can be both.","Information (orders, forecasts, invoices) flows alongside the products."],
+ ex:"Cotton (raw material) → cotton supplier → shirt manufacturer → wholesaler → regional distributor → clothing store → a parent buys the shirt (customer) → their child wears it (consumer).",
+ r:"Say the eight steps from memory, in order."},
 {n:12,g:"core",t:"3 constraints / iron triangle",m:"The three project constraints are Scope, Time and Cost; their balance affects quality.",
  p:["Scope = features, functionality and work. Time = schedule. Cost = resources/budget.","When one changes, the others may need to change to maintain quality.","Professor preferred “three constraints” or “triple constraints” for tests."],
  ex:"If the sponsor wants 100 items analyzed instead of 25 without extra time or resources, quality may suffer.",
@@ -427,14 +594,15 @@ const TOPICS = [
  p:["KPI = Key Performance Indicator (important measurement).","RFQ = Request for Quote (ask for a price).","RFP = Request for Proposal (ask vendors for a detailed proposed solution).","NDA = Non-Disclosure Agreement (protect confidential information).","NCDA on the review sheet; the transcript uses NCNDA = Non-Circumvention Non-Disclosure Agreement (also prevents bypassing a business intermediary).","MOQ = Minimum Order Quantity (smallest supplier order).","ERP = Enterprise Resource Planning (software connecting business functions)."],
  ex:"A supplier’s MOQ is 2,500 pieces; CRD has to plan purchases around that."},
 {n:15,g:"core",t:"Diagrams: Gantt, Fishbone, Pareto",m:"Three visual tools for managing projects and problems.",
- p:["Gantt chart = tasks over time, with start/end dates and milestones.","Fishbone = possible root causes of a problem.","Pareto chart = categories sorted largest to smallest contribution, often with cumulative percentages.","Pareto procedure: choose categories/measurement/time → collect data → total by category → draw descending bars → optionally add percentages and a cumulative line."],
+ p:["Gantt chart = horizontal bars showing tasks over time: start/end dates, who does what, deadlines, milestones and dependencies.","Dependency (PJ’s example): if the pilot depends on a test, the test bar must finish before the pilot bar starts.","Fishbone = possible root causes of a problem.","Pareto chart = categories sorted largest to smallest contribution, often with cumulative percentages.","Pareto procedure: choose categories/measurement/time → collect data → total by category → draw descending bars → optionally add percentages and a cumulative line."],
  ex:"Gantt for project deadlines, Fishbone for stockouts, Pareto to find which items cause most warehouse requests."},
 {n:16,g:"core",t:"11+1 steps of implementation",m:"A step-by-step action plan from project approval to testing, rollout and continuous improvement.",
- p:["1. Identify and approve project resource plan.","2. Establish project schedule, including formal kickoff date.","3. Review project charter, background and expectation with the project team.","4. Develop baseline selected as in scope.","5. Conduct AS IS status and process gap analysis.","6. Develop and approve solution design storyboard.","7. Build test solution, Working Model.","8. Pilot and verify solution.","9. Roll out solution to project scope and evaluate metric impact.","10. Define process control measures.","11. Scale implementation to targeted supply chains in the definition matrix.","+1 BONUS STEP: REVIEW AND ADJUST."],
+ p2:[["Identify the team, skills and resources needed","Identify and approve project resource plan"],["Establish the project schedule","Establish project schedule, including formal kickoff date"],["Define the project charter","Review project charter, background and expectation with the project team"],["Develop a baseline","Develop baseline selected as in scope"],["Assess the current process and identify gaps","Conduct AS IS status and process gap analysis"],["Develop an improvement solution","Develop and approve solution design storyboard"],["Build and test a working version","Build test solution, Working Model"],["Pilot the solution and verify improvements","Pilot and verify solution"],["Roll out the solution within the agreed scope","Roll out solution to project scope and evaluate metric impact"],["Refine process control measures","Define process control measures"],["Scale implementation","Scale implementation to targeted supply chains in the definition matrix"],["Review and adjust (the +1)","+1 BONUS STEP: REVIEW AND ADJUST"]],
+ p2h:["PJ’s final review (class wording)","October reviewer wording"],
  ex:"Test reorder rules on a small set of Grainger items before recommending a warehouse-wide rollout.",
- r:"Memorize the order, especially +1 = REVIEW AND ADJUST.",ordered:true},
-{n:17,g:"core",t:"Guest speaker notes",m:"Practical lessons shared by visiting professionals and the campus project sponsor.",
- p:["Guest speaker: be likable, do what you say you will do, be accountable, build leadership through smaller responsibilities.","Campus Facilities/CRD briefing: real student projects included grounds manpower, devotional setup, 5S organization and CRD Keep-Stock.","CRD: identify top 25–50 frequently purchased Grainger items; min/max quantities; reorder timing; storage needs; warehouse layout; coordinate with staff and supplier.","Professor: create resume-worthy achievements, document what you did and show measurable value."],
+ r:"Memorize the order, especially +1 = REVIEW AND ADJUST."},
+{n:17,g:"core",t:"Guest speakers: Elder Brower & Kaylin Uluave",m:"The TA checklist names two guest speakers, Elder Brower and Kaylin Uluave. PJ confirmed both, but none of the review materials record what they said.",
+ p:["From the October reviewer (speaker not named; do not treat as Brower’s or Uluave’s talk): be likable, do what you say you will do, be accountable, build leadership through smaller responsibilities.","Campus Facilities/CRD briefing: real student projects included grounds manpower, devotional setup, 5S organization and CRD Keep-Stock.","CRD: identify top 25–50 frequently purchased Grainger items; min/max quantities; reorder timing; storage needs; warehouse layout; coordinate with staff and supplier.","Professor: create resume-worthy achievements, document what you did and show measurable value."],
  ex:"Explain how the team used actual purchasing data to recommend stock levels rather than guessing."},
 {n:18,g:"core",t:"Bullwhip effect",m:"Small changes in customer demand become larger swings in orders as they move upstream.",
  p:["Also called the Whiplash Effect.","Can begin with falling demand or unexpected rapid growth.","Contributors: delayed ordering, poor communication, demand misjudgment, disorganization.","Possible results: excess inventory, overtime, quality problems, unnecessary capacity changes, longer lead time."],
@@ -445,12 +613,12 @@ const TOPICS = [
 {n:20,g:"core",t:"Process map / flow chart",m:"A visual diagram, like a flowchart, that shows the steps, actions and decisions in a process from beginning to end.",
  p:["Show start/end, process steps, decisions, inputs/outputs and arrows.","A swimlane map shows which person, team or department performs each step.","Six steps (quiz): Identify problem → Brainstorm activities → Figure out boundaries → Determine and sequence steps → Draw basic flowchart symbols → Finalize the process flowchart.","Map the current AS IS process before changing it; don’t draw only what you think happens."],
  ex:"Check stock → low? → yes: reorder → receive → update inventory; no: continue monitoring."},
-{n:21,g:"core",t:"10 steps of business analysis",m:"The professor’s Business Analysis has 10 categories. “Review and adjust” belongs to the separate 11+1 plan.",
+{n:21,g:"core",t:"10 parts of the business analysis",m:"The professor’s Business Analysis has 10 parts. The list below is from the October reviewer; PJ’s final review says to study the official list, which was not recited in class or printed on the TA handout. “Review and adjust” belongs to the separate 11+1 plan.",
  p:["1. Strategic Background/Profile: only relevant context; DO NOT tell them things they already know.","2. Problem/Issue (positive or negative): narrow and specific.","3. Solution: clear answer supported by numbers.","4. SWOT: focused on the issue/solution.","5. Value Proposition: numerical value of the proposed solution.","6. Critical Success Factors: external success factors.","7. Critical Business Issues: internal business issues.","8. Financial Performance: gross margin, operating margin, economic profit.","9. Internal Profile: people, facilities and operations affected inside.","10. External Profile: customers, suppliers and outside stakeholders.","Techniques: interview stakeholders; read the company website and 10-K; review business plans, competitive analysis and financial analysts.","Explain charts BEFORE the chart; everything after the solution supports the problem/solution."],
  ex:"Analyze one precise issue, like frequent stockouts of one Grainger item, and quantify the benefit.",
  r:"Problem → Solution → Data; the Value Proposition MUST have numbers.",ordered:true},
-{n:22,g:"core",t:"Traditional vs SCOR",m:"Know the five stages of both frameworks and why the emphasis differs.",
- f:"Traditional: DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE\nSCOR: PLAN → SOURCE → MAKE → DELIVER → RETURN",
+{n:22,g:"core",t:"Traditional vs SCOR",m:"Know the stages of both frameworks (Traditional has five; the class SCOR sequence has six, ending in ENABLE) and why the emphasis differs.",
+ f:"Traditional: DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE\nSCOR: PLAN → SOURCE → MAKE → DELIVER → RETURN → ENABLE",
  p:["Traditional MANAGE covers manufacturing through delivery/returns; SCOR names DELIVER and RETURN as separate major processes.","Know both: companies use different approaches.","Design: specs, shipping, packaging, materials. Sourcing: backup suppliers, location, quality, inspection, certifications. Planning: demand, inventory, labor, timing, budget. Procurement: contracts. Management: making, shipping, returns."],
  ex:"CRD uses sourcing and planning; its suppliers’ delivery and return performance also matter."},
 {n:23,g:"core",t:"Pareto principle (80/20)",m:"A small share of causes often accounts for a large share of results.",
@@ -498,7 +666,7 @@ const TOPICS = [
  ex:"Diamond “Below minimum?” branches to Yes: reorder; No: continue.",shapes:true},
 {n:36,g:"extra",t:"Lean Six Sigma",m:"Lean focuses on eliminating waste; Six Sigma focuses on reducing variation and improving quality.",
  f:"DMAIC: Define → Measure → Analyze → Improve → Control",
- p:["Lean = waste elimination, demand pull, simple and VISUAL. Six Sigma = variation reduction, VOC (Voice of Customer), statistical rigor.","Waste (“muda”) = anything that doesn’t add value.","Seven wastes: Overproduction, Inventory, Correction/Defects, Motion, Overprocessing, Conveyance, Waiting.","Process mapping: what you THINK it is vs what it ACTUALLY is vs what it SHOULD be.","Value Added = physically transforms the thing; Value Enabling = meets non-paying stakeholder requirements; Non-Value Added = everything else."],
+ p:["Lean = waste elimination, demand pull, simple and VISUAL. Six Sigma = variation reduction, VOC (Voice of Customer), statistical rigor.","Waste (“muda”) = anything that doesn’t add value.","Eight wastes (final review): Defects · Overproduction · Waiting · Unused talent/skills (the 8th, added) · Transportation/conveyance · Inventory · Motion · Extra processing. Memory aid: DOWNTIME. The October slide listed seven; the TA checklist adds skills/talent as the eighth.","DMAIC with process maps (PJ): Define = map the overall workflow · Measure = capture details · Analyze = locate issues · Improve = document the new process · Control = keep the gain.","Process mapping: what you THINK it is vs what it ACTUALLY is vs what it SHOULD be.","Value Added = physically transforms the thing; Value Enabling = meets non-paying stakeholder requirements; Non-Value Added = everything else."],
  q:"Lean … is based on the premise that anywhere work is being done, waste is being generated. (Barbara Wheat)",
  ex:"Extra walking to find warehouse parts is Motion waste; extra stock is Inventory waste."},
 {n:37,g:"extra",t:"Negotiation",m:"Asking for terms and finding an agreement rather than automatically accepting the first offer.",
@@ -510,7 +678,7 @@ const TOPICS = [
  p:["PJ Rogers: “It doesn’t matter WHAT you know and it does not even really matter WHO you know, it matters who knows you and what they will do for you.”","Remember their name, where they’re from, your connection, and something unique.","Offer help FIRST; keep track of contacts and follow up.","Find common ground; ask them to tell you more; don’t one-up them.","Networking as a student: JOB & Opportunities!","“Those that know HOW will always have a job; those that know WHY will always be their own boss!”"],
  q:"The richest people look for and build NETWORKS, while others look for WORK. (Robert Kiyosaki)",
  ex:"Meet someone in a department you want to work in, ask thoughtful questions and follow up."},
-{n:39,g:"extra",t:"Rock your presentation",m:"Help your audience watch, listen, understand and be convinced.",
+{n:39,g:"extra",t:"Rock your presentation (effective presentation steps)",m:"Help your audience watch, listen, understand and be convinced. The 0–14 list below is the “Rock your Presentation” slide list from the October reviewer.",
  p:["0. Know your audience.","1. Overcoming fear: DO IT; write, review and practice.","2. Understand the WHY and W.I.I.F.M. = What Is In It For Them.","3. Great opening: catch attention early; avoid “ums” and “uhs.”","4. Credibility statement: why should they believe you?","5. Make your audience comfortable.","6. Power Pause: silence can be powerful.","7. Effective movement, gestures and eye contact.","8. Avoid the wall/podium; YOU present, use your slides.","9. Depending, share a brief agenda; don’t read slides.","10. Effective content; DON’T expect them to connect the dots!","11. Deliver a GREAT hook and memorable ending. GIVE THEM A REASON TO REMEMBER YOU!","12. Perfect practice: “Practice Makes Permanent.”","13. BE creative!","14. Rock your Q&A: answer concisely and KNOW your NUMBERS."],
  ex:"Open the CRD presentation with how many stockouts occurred, then show how your solution reduces them.",ordered:true},
 {n:40,g:"extra",t:"Play the game / mindset",m:"Know your goal, role, information and choices instead of passively accepting what happens.",
@@ -549,10 +717,10 @@ const TOPICS = [
 ];
 
 const MEMORY = [
-["SCOR","PLAN, SOURCE, MAKE, DELIVER, RETURN"],
+["SCOR","PLAN, SOURCE, MAKE, DELIVER, RETURN, ENABLE"],
 ["Traditional","DESIGN DEVELOP, SOURCE SELECTION, PLAN, PROCURE, MANAGE"],
 ["Triple constraints","TIME, SCOPE, COST"],
-["Meetings","0 Agenda · 1 Meet & Review · 2 Brainstorm · 3 MEAT · 4 Assign · 5 Confirm e-mail"],
+["Meetings","0 Agenda · 1 Meet & Review · 2 Brainstorm · 3 MEAT · 4 Assign/Delegate · 5 Confirm e-mail"],
 ["Project charter","Goals, Deliverables, Scope, Milestones, Assumptions/Constraints/Dependencies, Related Documents, Org Structure, Authorization"],
 ["Fishbone 5 M’s","Manpower, Measurement, Machinery, Methods, Material"],
 ["Process shapes","Oval start/end · Rectangle process · Diamond decision · Parallelogram input/output · Arrow flow"],
@@ -599,7 +767,7 @@ const CARDS = [
 [1,"Observer Effect","People may act differently when they know they are being watched."],
 [1,"Five article points on wrench time","1 Measuring it is hard · 2 It can make workers nervous · 3 Measuring it doesn’t impact productivity · 4 It implies all non-wrench time is wasted · 5 You don’t have to do it"],
 [2,"What does SCOR stand for?","Supply Chain Operations Reference model"],
-[2,"SCOR’s five processes (in order)","PLAN → SOURCE → MAKE → DELIVER → RETURN"],
+[2,"SCOR process sequence (class, final review)","PLAN → SOURCE → MAKE → DELIVER → RETURN → ENABLE"],
 [2,"SCOR’s four components","Performance, Processes, Practices, People (NOT Place)"],
 [2,"SCOR’s four levels","Top level · Configuration · Process element · Implementation"],
 [2,"SCOR’s five performance attributes","Reliability, Responsiveness, Agility, Cost, Asset Management Efficiency"],
@@ -636,7 +804,7 @@ const CARDS = [
 [9,"Cost driver for purchasing materials","Number of purchase requisitions"],
 [10,"Fishbone’s 5 M’s","Manpower, Measurement, Machinery, Methods, Material"],
 [10,"Where does the problem go on a fishbone?","At the fish head; possible causes go along the bones."],
-[11,"Six stages of the supply chain","Raw Materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer"],
+[11,"PJ’s eight supply chain steps","Raw materials → Supplier → Manufacturer → Wholesaler → Distributor → Retailer → Customer → Consumer"],
 [12,"The three constraints (iron triangle)","Scope, Time, Cost; their balance affects quality."],
 [12,"Scope / Time / Cost meanings","Scope = features, functionality, work · Time = schedule · Cost = resources/budget"],
 [13,"What is scope creep?","Uncontrolled expansion of project goals, requirements or deliverables after work has been agreed upon."],
@@ -652,7 +820,7 @@ const CARDS = [
 [16,"11+1 steps 1–4","1 Approve resource plan · 2 Schedule incl. kickoff date · 3 Review charter with team · 4 Develop baseline in scope"],
 [16,"11+1 steps 5–8","5 AS IS status & gap analysis · 6 Approve solution design storyboard · 7 Build test solution (Working Model) · 8 Pilot and verify"],
 [16,"11+1 steps 9–11","9 Roll out & evaluate metric impact · 10 Define process control measures · 11 Scale to targeted supply chains in the definition matrix"],
-[17,"Guest speaker’s advice","Be likable, do what you say you will do, be accountable, build leadership through smaller responsibilities."],
+[17,"October notes: guest speaker’s advice (speaker not named)","Be likable, do what you say you will do, be accountable, build leadership through smaller responsibilities."],
 [17,"CRD Keep-Stock project scope","Top 25–50 frequently purchased Grainger items; min/max; reorder timing; storage; warehouse layout"],
 [18,"Bullwhip effect","Small changes in customer demand become larger order swings as they move upstream. Also called the Whiplash Effect."],
 [18,"Bullwhip contributors","Delayed ordering, poor communication, demand misjudgment, disorganization"],
@@ -690,7 +858,7 @@ const CARDS = [
 [34,"Parallelogram","Input / Output or data"],
 [36,"Lean vs Six Sigma","Lean = waste elimination. Six Sigma = variation reduction, VOC, statistical rigor."],
 [36,"DMAIC","Define, Measure, Analyze, Improve, Control"],
-[36,"Seven wastes (slide)","Overproduction, Inventory, Correction/Defects, Motion, Overprocessing, Conveyance, Waiting"],
+[36,"Eight Lean wastes","Defects · Overproduction · Waiting · Unused talent/skills (the 8th, added) · Transportation · Inventory · Motion · Extra processing"],
 [36,"Muda","Waste: anything that doesn’t add value."],
 [36,"Value Added vs Value Enabling","Value Added physically transforms the thing. Value Enabling meets non-paying stakeholder requirements."],
 [37,"Karrass negotiation quote","“You don’t get what you deserve, you get what you negotiate.”"],
@@ -772,10 +940,10 @@ const QS = [
  "Supply Chain Optimization and Reporting","Close, but the “O” is Operations and the “R” is Reference.",
  "Sourcing, Costing, Ordering, Receiving","Those aren’t the SCOR words; SCOR is a reference model name.",
  "Strategic Cost Operations Review","Not the name. SCOR = Supply Chain Operations Reference."],
-[2,"What is the correct order of SCOR’s five processes?",
- "PLAN → SOURCE → MAKE → DELIVER → RETURN","This is the exact SCOR sequence from the review.",
- "SOURCE → PLAN → MAKE → DELIVER → RETURN","PLAN comes first; you plan before you source.",
- "PLAN → MAKE → SOURCE → DELIVER → RETURN","You must source materials before you can make the product.",
+[2,"Which is the class SCOR sequence PJ told you to memorize for the final?",
+ "PLAN → SOURCE → MAKE → DELIVER → RETURN → ENABLE","PJ’s final review gives this six-part sequence. The October sheet stopped at RETURN; ENABLE is the supporting process that keeps the others running.",
+ "SOURCE → PLAN → MAKE → DELIVER → RETURN → ENABLE","PLAN comes first; you plan before you source.",
+ "PLAN → MAKE → SOURCE → DELIVER → RETURN → ENABLE","You must source materials before you can make the product.",
  "DESIGN DEVELOP → SOURCE SELECTION → PLAN → PROCURE → MANAGE","That’s the Traditional method, not SCOR."],
 [2,"Which is NOT one of SCOR’s four components?",
  "Place","Exam reminder: the four P components do NOT include Place.",
@@ -784,7 +952,7 @@ const QS = [
  "People","People is one of the four components."],
 [2,"Which list gives SCOR’s four levels?",
  "Top level, Configuration, Process element, Implementation","These are the four SCOR levels.",
- "Plan, Source, Make, Deliver","Those are SCOR processes, and there are five of them.",
+ "Plan, Source, Make, Deliver","Those are SCOR processes (the class sequence continues with Deliver, Return, Enable), not its levels.",
  "Performance, Processes, Practices, People","Those are SCOR’s four components, not its levels.",
  "Novice, Beginner, Competent, Expert","Those are people competency levels (and there are five)."],
 [2,"Which is NOT one of SCOR’s five performance attributes?",
@@ -1051,21 +1219,21 @@ const QS = [
  "Material","Material is about the supplies themselves.",
  "Measurement","Measurement would be wrong counts or data."],
 
-[11,"What is the correct order of the six supply chain stages?",
- "Raw Materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer","That’s the class transcript order.",
- "Supplier → Raw Materials → Manufacturer → Retailer → Wholesaler → Customer","Raw materials come first, and the wholesaler comes before the retailer.",
- "Raw Materials → Manufacturer → Supplier → Retailer → Wholesaler → Customer","The supplier comes before the manufacturer.",
- "Manufacturer → Supplier → Retailer → Customer → Wholesaler → Raw Materials","This reverses much of the chain."],
-[11,"In the six-stage chain, what comes right after the manufacturer?",
- "Wholesaler/Distributor","Manufacturer → Wholesaler/Distributor → Retailer.",
- "Retailer","The retailer comes after the wholesaler.",
+[11,"What is the correct order of PJ’s eight supply chain steps?",
+ "Raw materials → Supplier → Manufacturer → Wholesaler → Distributor → Retailer → Customer → Consumer","That’s PJ’s order from the final review: wholesaler and distributor are separate steps, and the chain ends with the customer (buys) and the consumer (uses).",
+ "Raw materials → Supplier → Manufacturer → Wholesaler/Distributor → Retailer → Customer","That’s the older six-stage version from October. The final review splits wholesaler and distributor and adds the consumer.",
+ "Supplier → Raw materials → Manufacturer → Distributor → Wholesaler → Retailer → Customer → Consumer","Raw materials come first, and the wholesaler comes before the distributor.",
+ "Raw materials → Manufacturer → Supplier → Wholesaler → Retailer → Distributor → Consumer → Customer","The supplier comes before the manufacturer, the distributor before the retailer, and the customer before the consumer."],
+[11,"In PJ’s eight-step chain, what comes right after the manufacturer?",
+ "Wholesaler","Manufacturer → Wholesaler → Distributor → Retailer.",
+ "Distributor","The distributor comes after the wholesaler in PJ’s order.",
  "Supplier","The supplier comes before the manufacturer.",
  "Customer","The customer is last."],
-[11,"Besides products, what else flows between supply chain organizations?",
- "Information","The review notes information also flows between organizations.",
- "Nothing else","Information also flows.",
- "Only money, never information","Information flows are explicitly mentioned.",
- "Only returned products","Returns exist, but the review highlights information."],
+[11,"A parent buys a shirt and their child wears it. In PJ’s eight steps, who is the customer and who is the consumer?",
+ "The parent is the customer; the child is the consumer","PJ: the customer buys and the consumer uses. One person can be both, but here they’re different people.",
+ "The child is the customer; the parent is the consumer","That’s reversed. The buyer is the customer.",
+ "Both are consumers; the store is the customer","The store is the retailer, a step before the customer.",
+ "Customer and consumer are the same step, so there is no difference","PJ lists them as two steps: customer buys, consumer uses."],
 
 [12,"What are the three constraints of the iron triangle?",
  "Scope, Time, Cost","Exam reminder: know TIME, SCOPE, COST.",
@@ -1197,10 +1365,10 @@ const QS = [
  "Step 3: Review charter with team","Step 3 reviews background and expectations.",
  "Step 8: Pilot and verify","Step 8 is testing the solution."],
 
-[17,"What did the guest speaker emphasize?",
- "Be likable, do what you say, be accountable, build leadership through small responsibilities","That’s the guest speaker summary.",
- "Avoid small responsibilities and aim for top roles","He said leadership builds through smaller responsibilities.",
- "Focus only on technical skills","He stressed likability and accountability.",
+[17,"The October reviewer’s guest-speaker notes (speaker not named) emphasized what?",
+ "Be likable, do what you say, be accountable, build leadership through small responsibilities","That’s the October notes’ summary. Those notes don’t name the speaker, so don’t treat them as Elder Brower’s or Kaylin Uluave’s talk.",
+ "Avoid small responsibilities and aim for top roles","The notes say leadership builds through smaller responsibilities.",
+ "Focus only on technical skills","The notes stress likability and accountability.",
  "Avoid networking until you graduate","Networking is encouraged as a student."],
 [17,"The CRD Keep-Stock project focuses on:",
  "The top 25–50 frequently purchased Grainger items","CRD wants min/max, reorder timing, storage and layout for those items.",
@@ -1317,7 +1485,7 @@ QS.push(
  "The 11+1 implementation plan","It’s the +1 bonus step, not one of the 10 Business Analysis categories.",
  "The 10 Business Analysis categories","The reviewer says it belongs to the separate 11+1 plan.",
  "The six meeting steps","The meeting ends with a confirming e-mail.",
- "SCOR’s five processes","SCOR ends with RETURN."],
+ "The SCOR process sequence","SCOR’s class sequence ends with RETURN → ENABLE, not review and adjust."],
 [21,"Which belongs in the Financial Performance category?",
  "Gross margin, operating margin, economic profit","Use data to show impact.",
  "Strengths and weaknesses","That’s SWOT.",
@@ -1326,7 +1494,7 @@ QS.push(
 [21,"How many categories are in the professor’s Business Analysis?",
  "10","Ten categories, from Strategic Background to External Profile.",
  "11 + 1","That’s the implementation plan.",
- "5","Five is SCOR’s processes.",
+ "5","Five is DMAIC’s phases.",
  "8","Eight is the project charter."],
 [21,"Which is a technique for gathering Business Analysis information?",
  "Interview stakeholders and read the company’s 10-K","Listed techniques include interviews, the website and 10-K, business plans and analysts.",
@@ -1350,7 +1518,7 @@ QS.push(
  "Traditional has no sourcing stage","Traditional has SOURCE SELECTION.",
  "They are identical","They have different stages and emphasis."],
 [22,"Which framework starts with PLAN?",
- "SCOR","SCOR: PLAN → SOURCE → MAKE → DELIVER → RETURN.",
+ "SCOR","SCOR (class sequence): PLAN → SOURCE → MAKE → DELIVER → RETURN → ENABLE.",
  "Traditional","Traditional starts with DESIGN DEVELOP.",
  "DMAIC","DMAIC starts with Define.",
  "11+1","11+1 starts with the resource plan."],
@@ -1572,11 +1740,11 @@ QS.push(
  "Conveyance","Conveyance is moving materials/products, not people walking.",
  "Inventory","Inventory waste is extra stock.",
  "Overproduction","Overproduction is making more than needed."],
-[36,"Which is NOT one of the seven wastes on the class slide?",
- "Unused talent","Often listed as an 8th waste elsewhere, but not on the class slide.",
- "Waiting","Waiting is one of the seven.",
- "Overprocessing","Overprocessing is one of the seven.",
- "Conveyance","Conveyance is one of the seven."],
+[36,"Which waste was added as the eighth Lean waste on the final checklist?",
+ "Unused talent or skills","The TA checklist: “8 types of lean waste, 8th one added: skills/talent.” The class slide listed seven; unused talent is the eighth.",
+ "Waiting","Waiting was already one of the original seven.",
+ "Overprocessing","Overprocessing (extra processing) was already one of the original seven.",
+ "Conveyance","Conveyance (transportation) was already one of the original seven."],
 [36,"In Six Sigma, VOC stands for:",
  "Voice of Customer","Six Sigma uses VOC with statistical rigor.",
  "Volume of Cost","Not the class term.",
@@ -1852,6 +2020,951 @@ QS.push(
  "Business Analysis","Not this quote."]
 );
 
+// Final-review upgrade (Dec 2026). Sources: TA “Last Final Review” checklist (44 items), PJ’s final-review
+// discussion notes (BU371_Final_Review_Highlighted), Business Acronyms & Logistic Terms (35 highlighted terms),
+// and the Fall 2026 Traditional Business Acronyms deck. “Standard” notes are general business/trade usage,
+// labeled so they are never mistaken for the class answer.
+
+/* ---------- New topics 50–62 ---------- */
+TOPICS.push(
+{n:50,g:"final",t:"Incoterms",m:"Three-letter trade terms that say who pays for transport and insurance, who handles customs, and where risk moves from seller to buyer.",
+ p:["EXW (Ex Works): the seller makes goods available at its own named place; the buyer arranges pickup and everything after.",
+ "FOB (Free On Board): the seller loads the goods on the vessel at the port of shipment.",
+ "FAS (Free Alongside Ship): the seller delivers the goods alongside the vessel at the port of shipment.",
+ "CFR / CNF (Cost and Freight): the seller pays ocean freight to the destination port; no seller insurance obligation.",
+ "CIF (Cost, Insurance and Freight): like CFR, plus the seller buys cargo insurance to the destination port.",
+ "CIP (Carriage and Insurance Paid To): the seller pays carriage and insurance to a named place, which can be inland (terminal, warehouse).",
+ "DDU (Delivered Duty Unpaid): older term from class; delivered to destination, the buyer pays import duty and taxes.",
+ "DDP (Delivered Duty Paid): the seller delivers to the named destination and handles import clearance, duties and taxes."],
+ ex:"PJ’s CIF example: a shipment of metal shavings rusted in transit. The seller had arranged the insurance, but who bears the loss depends on when risk transferred, which is a separate question from who paid for the insurance.",
+ r:"Compare CIF vs CFR (insurance) and CIP vs DDP (duties)."},
+{n:51,g:"final",t:"Six Sigma: quality",m:"Six Sigma improves quality by reducing defects and variation, using data and the DMAIC cycle.",
+ f:"DMAIC: Define → Measure → Analyze → Improve → Control",
+ p:["Lean targets waste; Six Sigma targets defects and variation (quality).","Starts from the Voice of the Customer (VOC): what counts as a defect is defined by what the customer needs.","Uses data and statistics rather than opinions to find causes.","Control is the last phase: put measures in place so the improvement lasts."],
+ ex:"A packing line ships 2% of orders with the wrong item. A Six Sigma team defines “wrong item” as the defect, measures the rate, analyzes where picks go wrong, improves the bin labels and controls it with a weekly error check."},
+{n:52,g:"final",t:"Pallets & containers",m:"Standard pallet sizes and how many fit in a shipping container: the class answers.",
+ p:["Typical wood pallet (US): 40 × 48 inches.","Typical Asian pallet discussed in class: 110 × 110 cm, commonly plastic in PJ’s example.","20-foot container: 10 pallets single-stacked, or 20 double-stacked if the load can be stacked.","40-foot container: 20 pallets single-stacked."],
+ ex:"An order of 18 single-stacked, non-stackable pallets will not fit in one 20-foot container (10) but fits in one 40-foot container (20).",
+ r:"40×48 in · 110×110 cm · 20 ft = 10 (20 double) · 40 ft = 20."},
+{n:53,g:"final",t:"Substantial transformation",m:"Processing that changes a product enough to change its country of origin.",
+ p:["Class example: a shirt largely made in one country and given a small finishing step in another. A small final step may leave the origin unchanged.","Why it matters: country of origin affects duties, labels (“Made in …”) and trade rules.","Ask: did the processing turn the inputs into a new and different product, or just finish, pack or label it?"],
+ ex:"Cutting and sewing fabric into a shirt is a big change. Only attaching buttons and tags in a second country usually is not."},
+{n:54,g:"final",t:"NDA & NCNDA",m:"Agreements that protect confidential information (NDA) and also stop a party from going around the middleman (NCNDA).",
+ p:["NDA = Non-Disclosure Agreement: keeps shared information confidential.","NCNDA = Non-Circumvention, Non-Disclosure Agreement: adds non-circumvention, so a party cannot go around the broker to deal directly.","PJ also flagged whether you can accept an NDA: check who is authorized to sign for the organization and what information the agreement covers.","The October sheet wrote “NCDA”; class and PJ’s final review use NCNDA."],
+ ex:"A broker introduces a buyer to a factory. Under an NCNDA, the buyer cannot later cut the broker out and order directly from that factory."},
+{n:55,g:"final",t:"FIFO & LIFO",m:"Two ways to decide which stock leaves first: the oldest (FIFO) or the newest (LIFO).",
+ p:["FIFO = First In, First Out: use older stock first. Class example: milk close to its expiration date.","LIFO = Last In, First Out: use the newest stock first. Class example: shirts taken from the top of a stack.","FIFO protects perishable or dated items; LIFO happens naturally when the newest items sit on top or in front."],
+ ex:"A warehouse rotates batteries so the oldest date code ships first (FIFO). A bin of bolts refilled from the top gets used newest-first (LIFO)."},
+{n:56,g:"final",t:"Interviewing: “Why should I hire you?”",m:"Answer with an example of your work and connect it to what the employer needs.",
+ p:["PJ: practice the underlying question, “Why should I hire you?”","Use the digital business analysis, the project report and the project video as work samples when relevant.","Résumé bullet template (PJ): “Analyzed [process] using [tool] and [delivered result or supported recommendation].” Use a measured result only if you have one.","Be able to explain the project and its results concisely."],
+ ex:"“In my BUSM 371 project I analyzed a campus warehouse’s purchasing data with a Pareto chart and recommended min/max levels for the most-used items. You need someone who can turn messy data into a decision, and here’s the report that shows how I did it.”"},
+{n:57,g:"final",t:"Manufacturer profit margin (8–12%)",m:"PJ’s typical class answer for a manufacturer’s profit margin is 8–12%.",
+ f:"Profit margin % = Profit ÷ Selling price × 100",
+ p:["PJ said 3–5% can occur (for example on expensive machinery) and 15–20% can occur at the high end, but 8–12% is the typical answer.","Margin is measured on the selling price; markup is measured on cost."],
+ ex:"A manufacturer sells a part for $50 and earns $5 profit: 5 ÷ 50 = 10%, inside the typical 8–12% range.",
+ r:"“Manufacturers typically earn 3–5%” is FALSE in PJ’s class; the answer is 8–12%."},
+{n:58,g:"final",t:"Contribution margin",m:"What each sale contributes toward fixed costs and profit after paying its own variable cost.",
+ f:"Contribution margin per unit = Selling price − Variable cost per unit",
+ p:["Variable costs change with each unit (materials, per-unit packaging). Fixed costs do not (rent, salaries).","Compare products by contribution margin to see which sale helps more."],
+ ex:"$50 selling price − $32 variable cost = $18 contribution margin per unit."},
+{n:59,g:"final",t:"BOM (Bill of Materials)",m:"The list and quantities of every component needed to make one product.",
+ p:["A BOM lists parts, quantities and often the unit of measure for one finished unit.","Purchasing and MRP use the BOM to work out how much material to order.","Don’t confuse BOM (what goes into the product) with BOL, the Bill of Lading (shipping document)."],
+ ex:"BOM for one stool: 1 seat, 3 legs, 6 screws, 1 can of finish (per 20 stools). Building 100 stools needs 300 legs and 600 screws."},
+{n:60,g:"final",t:"“Shyness is expensive”",m:"A saying listed on the TA checklist. None of the review materials record PJ’s explanation of it.",
+ p:["The phrase appears on the TA’s Last Final Review checklist (item 38).","PJ’s final-review notes say the TA sheet includes it but do not record his explanation; he singled out the measurement quote instead.","Check your own class notes for how PJ used it before relying on any interpretation."],
+ ex:"Memorize the exact wording: “Shyness is expensive.”"},
+{n:61,g:"final",t:"Root-cause & mistake-proofing tools",m:"Quick tools from the final-review discussion for finding real causes and preventing errors.",
+ p:["Five Whys: ask “why?” repeatedly to get below the symptom.","Buffering: add reserve time, stock or capacity to absorb variation.","Poka-yoke: mistake-proofing, so the error can’t happen or is caught immediately.","Cause-and-effect diagram: PJ may use this name for the fishbone on the exam."],
+ ex:"Late shipments → why? orders held → why? address missing → why? form allows blank address. Poka-yoke fix: the form blocks submission until the address is filled in."},
+{n:62,g:"final",t:"Business & logistics acronyms (35 highlighted)",m:"The 35 terms highlighted in Business Acronyms & Logistic Terms. Drill them both ways on the Practice tab.",
+ p:["Pairs to explain aloud (PJ): AP vs AR · ERP vs MRP vs EDI · FTL vs LTL · 3PL vs 4PL · FIFO vs LIFO · BOM vs BOL.","AP is what the business owes; AR is what customers owe the business.","ERP connects internal functions; MRP plans material needs; EDI exchanges documents between businesses."],
+ ex:"CRD sends a PO to Grainger by EDI; the carrier brings an LTL shipment with a BOL; CRD’s ERP updates AP when the invoice arrives."}
+);
+
+/* ---------- Subjects (study grouping) ---------- */
+const SUBJECTS = [
+ ["sc","Supply chain & logistics",[11,28,18,2,22,43,46,44,55,52,50,53]],
+ ["pi","Process improvement & quality",[30,20,34,29,10,61,23,36,51,6,4]],
+ ["cm","Costs, math & measurement",[1,3,9,58,57,25,19,42,41,32]],
+ ["pm","Projects & teamwork",[8,12,45,13,15,16,7,5]],
+ ["ba","Business analysis (BA essay)",[21,33,26,27]],
+ ["ct","Contracts, documents & acronyms",[54,31,59,14,62]],
+ ["cc","Career & communication",[39,37,38,56,24,40,60,17,48,47,49]]
+];
+
+/* ---------- TA checklist (Last Final Review), items 1–44 ---------- */
+// [number, checklist wording, mapped topic numbers, source-gap flag]
+const CHECKLIST = [
+[1,"SOP",[30]],
+[2,"Upstream vs downstream",[28]],
+[3,"Bullwhip",[18]],
+[4,"Wrench time: what it is, how to calculate it",[1]],
+[5,"3 types of costs",[3]],
+[6,"Incoterms",[50]],
+[7,"8 types of lean waste (8th added: skills/talent)",[36]],
+[8,"Six Sigma: quality",[51,36]],
+[9,"Pallet size & how many pallets fit in a container",[52]],
+[10,"11+1 implementation",[16]],
+[11,"Benchmarking: yourself, your team, similar competitors, industry leaders",[6]],
+[12,"Fishbone: cause and effect diagram",[10,61]],
+[13,"Substantial transformation",[53]],
+[14,"Negotiation",[37]],
+[15,"NDA and NCNDA",[54]],
+[16,"8 steps to supply chain",[11]],
+[17,"Traditional and SCOR method",[22,2]],
+[18,"Effective meetings (0–5)",[5]],
+[19,"Bottleneck",[29]],
+[20,"Effective and efficient",[4]],
+[21,"FIFO and LIFO",[55]],
+[22,"Pareto chart",[23,15]],
+[23,"Gantt chart",[15]],
+[24,"ABC costing",[9]],
+[25,"Iron triangle: triple constraint",[12,45]],
+[26,"Guest speakers: Elder Brower and Kaylin Uluave",[17],true],
+[27,"10 parts to the business analysis",[21,33,26],true],
+[28,"Interviewing: why should I hire you",[56,24]],
+[29,"Manufacturers profit margin: 8–12%",[57]],
+[30,"BOM",[59]],
+[31,"MLA",[31]],
+[32,"Process map shapes",[34,20]],
+[33,"Effective presentation steps",[39],true],
+[34,"Scope creep",[13]],
+[35,"Employee vs employer mindset",[24]],
+[36,"Storyboard",[7]],
+[37,"If you can’t measure it you can’t manage it, if you can’t manage it you can’t improve it",[32]],
+[38,"Shyness is expensive",[60],true],
+[39,"Business acronyms: ERP, MRP, EDI",[14,62]],
+[40,"Gap analysis",[19]],
+[41,"Cost pool vs cost drivers",[9]],
+[42,"Metrics and KPI",[42]],
+[43,"Project charter",[8]],
+[44,"DMAIC: define, measure, analyze, improve, control",[36,51]]
+];
+
+/* ---------- Per-topic study notes ---------- */
+// mk = common mistake · xq = likely exam question · cs = [class answer, standard usage] · gap = what still needs a source
+const NOTES = {
+1:{mk:"Mixing units: convert 2 h 45 min to 2.75 h (not 2.45 h) before dividing.",xq:"Given hands-on time and shift length, find wrench time; or find the hours needed to reach a target %. PJ flagged wrench-time math for the final."},
+2:{mk:"Confusing the SCOR model (maps processes) with a scorecard (tracks performance).",cs:["Memorize the class sequence PLAN → SOURCE → MAKE → DELIVER → RETURN → ENABLE. The October sheet listed only the first five.","ENABLE is SCOR’s supporting process (rules, data, performance and risk management behind the other five). The newest SCOR Digital Standard renames several processes; the class sequence is what the exam uses."]},
+3:{mk:"Counting only cash. Opportunity cost is the value of the best alternative you gave up, even if no money changes hands."},
+4:{mk:"Thinking fast = good. A fast result that fails is efficient-looking but not effective.",xq:"PJ’s shoe example: a secure knot in 3 minutes is effective; a secure knot in 8 seconds is effective AND efficient; a quick knot that comes apart misses the result."},
+5:{mk:"Forgetting step 0 (the agenda), which makes the total six steps, not five.",cs:["PJ’s step 4 wording is “Delegate the work.”","The October sheet’s wording for step 4 is “Confirm assignments going forward.” Both describe the same step."]},
+6:{mk:"Starting with competitors. The class order begins with YOURSELF."},
+8:{mk:"Treating the charter as a schedule. The charter says why, what and scope; the Gantt chart shows when."},
+9:{mk:"Swapping pool and driver: the cost POOL is the dollars ($6,000 of setup cost); the DRIVER is the count that allocates them (300 setups).",xq:"Find the activity rate, then multiply by the product’s driver usage (e.g., 15 setups × $20)."},
+10:{xq:"PJ may call it a cause-and-effect diagram on the exam: same tool as the fishbone/Ishikawa."},
+11:{mk:"Using the old six-stage list, or merging wholesaler and distributor. PJ’s final answer has eight steps ending customer → consumer."},
+12:{xq:"PJ said to expect the name “triple constraint” (scope, time, cost; quality is affected when they change)."},
+13:{xq:"Practice Q: a team starts a report the sponsor never asked for, with the same deadline and budget. Answer: scope creep, which puts pressure on the triple constraint."},
+14:{cs:["MRP: the spoken review said “materials resource planning.”","Standard: MRP = Material Requirements Planning (MRP II = Manufacturing Resource Planning). The acronym sheet writes “Material Requirement Planning.”"]},
+15:{mk:"Starting a dependent task before the task it depends on finishes."},
+16:{gap:"Both wordings line up step for step, but neither is confirmed as the official slide labels. PJ’s notes say the list was cleaned up from a spoken walkthrough. Check the course slides if the exam asks for exact labels."},
+17:{gap:"Needs your class notes from Elder Brower’s and Kaylin Uluave’s talks. PJ’s final review only confirms both speakers; no recording or handout recounts their talks, so this site does not invent their takeaways."},
+18:{xq:"Practice Q: one promotion doubles a retailer’s orders for a week; the supplier treats it as permanent and triples production. Answer: bullwhip effect."},
+19:{mk:"Reporting a gap in percentage points as a percent. 87% vs 95% is an 8 percentage-point gap.",xq:"Scorecard math: actual vs target. Watch whether higher or lower is better (defect rate 4% vs target 1% is 3 points ABOVE target, which is bad)."},
+20:{xq:"PJ flagged process maps and bottlenecks for the final. Be ready to draw a map with the right shapes and spot the slowest step."},
+21:{gap:"The official 10-part list. The list shown is from the October reviewer. PJ’s final review says to study the official 10 parts but they were not recited in class or printed on the TA handout, so confirm against the BA assignment or slides.",xq:"Essay: PJ said internal and external profiles will appear. He also called out the value proposition."},
+22:{cs:["Class description: in the traditional approach, departments operate more independently; SCOR connects the whole chain. PJ highlighted DELIVER and RETURN when comparing.","Standard: SCOR is a published reference model (now maintained by ASCM) used to map, benchmark and improve supply-chain processes."]},
+23:{mk:"Sorting bars alphabetically or by date. A Pareto chart sorts largest to smallest so the vital few show first."},
+24:{xq:"PJ: take ownership of costs and outcomes even when you are not in charge, e.g. care about what problems cost the business."},
+25:{mk:"Lower priority: PJ excluded minimum retail markup from the final review. Keep it for context, but spend your time elsewhere."},
+26:{mk:"A value proposition without numbers. PJ: it MUST show measurable value."},
+27:{mk:"Putting external items (competitors, the economy) under Strengths/Weaknesses. S/W are internal; O/T are external."},
+28:{mk:"Reversing direction: upstream = toward raw materials/suppliers; downstream = toward the customer."},
+29:{mk:"Speeding up a step that is not the bottleneck. Output stays capped by the slowest step.",xq:"Steps at 30/15/25 units per hour: packaging at 15 is the bottleneck and caps flow at 15 per hour."},
+30:{mk:"Mixing up an SOP and a process map: the map shows the flow; the SOP gives the exact instructions for each step."},
+31:{cs:["In this class MLA = Manufacturing License Agreement.","In other settings MLA can also mean Master License Agreement (software) or Modern Language Association (citations); use the class meaning on the exam."]},
+32:{xq:"PJ singled out this quote in the discussion. Know it word for word."},
+33:{xq:"BA essay: name one internal factor and one external factor, explain how they affect your recommendation, and connect it to a measure (see the Practice tab).",mk:"Calling customers or competitors “internal.” Anything outside the organization goes in the external profile."},
+34:{mk:"Using a rectangle for a yes/no check. Any branching decision is a diamond."},
+36:{mk:"Answering “seven wastes.” The final checklist uses eight, with unused talent/skills added.",cs:["Class (TA checklist and PJ): eight wastes, including unused talent/skills.","Standard: Toyota’s original list has seven (TIMWOOD); the eighth, unused talent, was added later in Western Lean practice (DOWNTIME)."]},
+37:{xq:"PJ’s eight practices: flinch · silence/power pause · ask for more · gather information · stay unemotional · perfect practice · know your bottom line and walk-away power · end on a good note."},
+39:{gap:"The exact “effective presentation steps” sequence on the TA checklist. The 0–14 list shown is the “Rock your Presentation” slide list from the October reviewer and is probably the same list. PJ’s final review only gives a short version (problem → evidence → recommendation → takeaway) and says to review the exact sequence from your notes.",cs:["PJ’s short version: explain the problem, show the evidence, state what changed or what you recommend, close with a clear takeaway.","Negotiation note: PJ’s phrase was “perfect practice makes perfect”; the presentation slide says “Practice Makes Permanent.” Use the wording that matches the slide being asked about."]},
+42:{xq:"PJ’s example: “orders packed” is a metric; “on-time delivery rate” is a KPI when delivery reliability is a priority."},
+50:{cs:["Class comparison: CIF = the seller pays ocean freight AND arranges insurance to the destination port. CFR/CNF = same without insurance. PJ used CNF and CFR for the same thing. He also discussed DDU, an older term. He discussed FAS in terms of seller and buyer ports.","Standard (Incoterms 2020): under CIF and CFR, risk passes to the buyer when goods are on board at the port of SHIPMENT, even though the seller pays to the destination. CIF insurance minimum is ICC (C); CIP requires ICC (A). FAS and FOB name the port of shipment. FAS, FOB, CFR and CIF are sea/inland-waterway terms. DDU was dropped in 2010 and replaced mainly by DAP."],mk:"Thinking “the seller insured it, so the seller bears the loss.” Who PAYS for insurance and when RISK transfers are separate questions.",xq:"Practice Q: the buyer wants the seller to pay ocean freight and arrange insurance to the destination port. Answer: CIF."},
+51:{cs:["Class: Six Sigma = quality, by reducing defects and variation.","Standard: “six sigma” performance is about 3.4 defects per million opportunities (DPMO)."]},
+52:{mk:"Forgetting the stacking condition: 20 pallets in a 20-foot container only if the load can be double-stacked."},
+53:{cs:["Class: explain it with PJ’s shirt example; a small final step may leave the origin unchanged.","Standard (U.S. Customs): substantial transformation means a new and different article with a distinct name, character or use."]},
+54:{xq:"Scenario: someone offers you an NDA at work. Check whether you are authorized to sign for the organization and what information it covers."},
+55:{mk:"Reversing them: FIFO = oldest out first (milk); LIFO = newest out first (top of the stack).",cs:["Class: FIFO/LIFO as stock-rotation methods (milk vs a stack of shirts).","Standard accounting: FIFO and LIFO are also inventory-costing methods. LIFO is allowed under U.S. GAAP but not under IFRS."]},
+56:{mk:"Listing duties instead of results. Give one example of your work and tie it to the employer’s need."},
+57:{mk:"Confusing margin (on price) with markup (on cost)."},
+58:{mk:"Subtracting fixed costs per unit. Contribution margin uses only variable cost."},
+59:{mk:"Mixing BOM (Bill of Materials) with BOL (Bill of Lading)."},
+60:{gap:"PJ’s explanation of “Shyness is expensive.” It is on the TA checklist, but the final-review notes record only that the sheet includes it. Bring your class notes on what PJ meant; this site does not invent an interpretation."},
+62:{cs:["Acronym sheet: POD = Point of Delivery. FTE = Full-time employee.","Standard logistics usage: POD most often means Proof of Delivery (the signed delivery receipt). In HR/finance, FTE usually means Full-Time Equivalent (a unit of workload). Use the sheet’s wording on the exam if it asks for the class list."]}
+};
+
+/* ---------- Worked problems (setup → units → calculation → answer) ---------- */
+// src: where the numbers come from
+const PROBLEMS = [
+{id:"wt1",topic:1,title:"Wrench time from a shift",src:"PJ’s class example",
+ q:"A technician spends 3 hours on hands-on repair during an 8-hour shift. What is the wrench time? How many hands-on hours would 55% require?",
+ setup:"Wrench time = hands-on time ÷ total available time × 100.",units:"Both times in hours.",
+ calc:["3 ÷ 8 = 0.375 → × 100 = 37.5%","55% target: 0.55 × 8 h = 4.4 h","0.4 h × 60 = 24 min → 4 h 24 min"],
+ ans:"37.5% now; 4.4 hours (4 h 24 min) to reach 55%."},
+{id:"wt2",topic:1,title:"Wrench time with minutes",src:"PJ’s practice question 1",
+ q:"A technician works 7.5 hours and spends 2 hours 45 minutes on hands-on tasks. What is the wrench time?",
+ setup:"Wrench time = hands-on ÷ total × 100.",units:"Convert to hours: 45 min ÷ 60 = 0.75 h, so 2 h 45 min = 2.75 h (not 2.45).",
+ calc:["2.75 ÷ 7.5 = 0.3667","0.3667 × 100 = 36.7%"],ans:"36.7%"},
+{id:"wt3",topic:1,title:"Raising wrench time",src:"PJ’s practice question 2 + October reviewer",
+ q:"Wrench time rises from 35% to 55% on an 8-hour shift. How many extra hands-on minutes is that, and what is the productivity jump?",
+ setup:"Extra hands-on time = change in wrench time × shift length. Productivity jump = increase ÷ starting value.",units:"8 h = 480 min. Percentage points for the change; percent for the jump.",
+ calc:["55% − 35% = 20 percentage points","0.20 × 480 min = 96 min","Jump: 20 ÷ 35 = 0.571 → 57%"],
+ ans:"96 more hands-on minutes per shift, a 57% jump in productivity."},
+{id:"abc1",topic:9,title:"ABC: setup cost pool",src:"PJ’s class example",
+ q:"Setup costs total $6,000 for 300 setups. A product uses 15 setups. Name the pool and the driver, then find the cost allocated to the product.",
+ setup:"Activity rate = cost pool ÷ total driver quantity. Allocated cost = rate × the product’s driver usage.",units:"Pool in dollars; driver in setups → rate in $ per setup.",
+ calc:["Cost pool = $6,000 (setup activity); cost driver = number of setups","Rate = $6,000 ÷ 300 setups = $20 per setup","Allocated = 15 setups × $20 = $300"],
+ ans:"$20 per setup; $300 allocated to the product."},
+{id:"abc2",topic:9,title:"ABC: inspection cost pool",src:"PJ’s practice question 3",
+ q:"Inspections cost $4,800 for 240 inspections. A product requires 18 inspections. Find the driver rate and allocated cost.",
+ setup:"Rate = pool ÷ driver quantity; allocated = rate × usage.",units:"$ ÷ inspections = $ per inspection.",
+ calc:["$4,800 ÷ 240 = $20 per inspection","18 × $20 = $360"],ans:"$20 per inspection; $360 allocated."},
+{id:"abc3",topic:9,title:"ABC: two activities, one product",src:"Practice built from the class numbers",
+ q:"Using both rates above ($20 per setup and $20 per inspection), a product uses 15 setups and 18 inspections across a batch of 100 units. What overhead does each unit carry?",
+ setup:"Add each activity’s allocation, then divide by units in the batch.",units:"Dollars per batch → dollars per unit.",
+ calc:["Setups: 15 × $20 = $300","Inspections: 18 × $20 = $360","Total = $660 ÷ 100 units = $6.60 per unit"],ans:"$6.60 of overhead per unit."},
+{id:"cm1",topic:58,title:"Contribution margin",src:"PJ’s class example + practice question 4",
+ q:"(a) Selling price $50, variable cost $32. (b) Selling price $75, variable cost $49. Find contribution margin per unit for each.",
+ setup:"Contribution margin = selling price − variable cost per unit.",units:"Dollars per unit.",
+ calc:["(a) $50 − $32 = $18","(b) $75 − $49 = $26"],ans:"(a) $18 per unit; (b) $26 per unit."},
+{id:"cm2",topic:58,title:"Contribution margin vs fixed costs",src:"Standard extension (not in the class notes)",
+ q:"The $18-contribution product has $9,000 of fixed costs per month. How many units cover the fixed costs?",
+ setup:"Each unit contributes $18 toward fixed costs. Units to cover = fixed costs ÷ contribution margin per unit.",units:"$ ÷ ($ per unit) = units.",
+ calc:["$9,000 ÷ $18 = 500 units"],ans:"500 units (the break-even point). Every unit after that adds $18 of profit."},
+{id:"gap1",topic:19,title:"Gap analysis: on-time rate",src:"PJ’s class example",
+ q:"A scorecard shows an actual on-time delivery rate of 87% against a target of 95%. What is the gap?",
+ setup:"Gap = target − actual (higher is better here).",units:"Both are percentages, so the gap is in percentage points.",
+ calc:["95% − 87% = 8 percentage points short"],ans:"8 percentage points below target. Not “8%”: relative to the target that would be 8 ÷ 95 ≈ 8.4%."},
+{id:"gap2",topic:19,title:"Gap analysis: defect rate",src:"PJ’s practice question 5",
+ q:"A scorecard shows 4% defects against a target of 1%. What is the gap?",
+ setup:"Gap = actual − target (lower is better for defects).",units:"Percentage points.",
+ calc:["4% − 1% = 3 percentage points"],ans:"3 percentage points ABOVE target, so performance is worse than the goal."},
+{id:"gap3",topic:19,title:"Gap analysis: stockouts",src:"October reviewer example",
+ q:"A storeroom averages 5 stockouts a month; the target is 1. State the gap and the next step.",
+ setup:"Current state vs desired state, then causes and an action plan.",units:"Stockouts per month.",
+ calc:["5 − 1 = 4 stockouts per month"],ans:"Gap = 4 stockouts per month. Next: analyze causes (fishbone/Five Whys) and propose a plan with an owner and a measure."},
+{id:"bn1",topic:29,title:"Bottleneck: three steps",src:"PJ’s class example",
+ q:"Cutting handles 30 units per hour, packaging 15, and wrapping 25. Which step is the bottleneck, and what is the line’s output in an 8-hour shift?",
+ setup:"The line can go no faster than its slowest step.",units:"Units per hour → units per shift.",
+ calc:["Slowest = packaging at 15 units/h","15 × 8 h = 120 units per shift"],ans:"Packaging is the bottleneck; output = 15/h, or 120 units per shift."},
+{id:"bn2",topic:29,title:"Bottleneck + process-map shape",src:"PJ’s practice question 6",
+ q:"Three steps handle 22, 12 and 18 units per hour. Which should you investigate first, and what shape marks a yes/no quality check on the map?",
+ setup:"Find the minimum capacity; decisions use a diamond.",units:"Units per hour.",
+ calc:["min(22, 12, 18) = 12 → step 2"],ans:"Step 2 (12/h) is the bottleneck. A yes/no check is a diamond."},
+{id:"bn3",topic:29,title:"Fixing the bottleneck",src:"Practice built from the class numbers",
+ q:"In the 22/12/18 line, (a) step 1 is upgraded to 40/h; (b) instead, step 2 is raised to 20/h. What is the new output in each case?",
+ setup:"Output = capacity of the slowest step.",units:"Units per hour.",
+ calc:["(a) min(40, 12, 18) = 12 → no change","(b) min(22, 20, 18) = 18 → step 3 becomes the new bottleneck"],
+ ans:"(a) still 12/h: improving a non-bottleneck doesn’t help. (b) 18/h, and step 3 is now the bottleneck."}
+];
+
+/* ---------- Application sets ---------- */
+// Each item: [prompt, answer, why]
+const APPLY = [
+{id:"shapes",topic:34,title:"Process-map shapes: CRD reorder process",
+ intro:"Name the shape for each piece of this storeroom reorder map.",
+ items:[
+  ["“Technician requests a part” (the map begins here)","Oval","Start/end points are ovals."],
+  ["Count what is on the shelf","Rectangle","A task or action is a rectangle."],
+  ["“Below the minimum?” with Yes and No branches","Diamond","Any yes/no or branching decision is a diamond."],
+  ["Weekly usage report comes in from the ERP","Parallelogram","Data or documents coming in or going out (input/output) use a parallelogram."],
+  ["Submit a purchase request to Grainger","Rectangle","Another process step."],
+  ["Lines showing which step comes next","Arrow","Arrows show the direction of flow."],
+  ["“Part placed on shelf” (the map ends here)","Oval","The end point is an oval, like the start."]]},
+{id:"inco",topic:50,title:"Incoterms: pick the term",
+ intro:"Choose the Incoterm that fits each situation. Answers use the class comparison; the “standard” line shows where the formal rule adds detail.",
+ items:[
+  ["The buyer wants the seller to pay ocean freight and arrange insurance to the destination port.","CIF","Class answer (PJ’s practice question 7). Standard: risk still passes to the buyer once the goods are on board at the port of shipment."],
+  ["The seller pays ocean freight to the destination port, but the buyer arranges its own insurance.","CFR (CNF)","Cost and Freight: like CIF without the seller’s insurance obligation."],
+  ["The buyer’s truck collects the goods at the seller’s factory and handles everything from there.","EXW","Ex Works: the seller only makes the goods available at its own place."],
+  ["The seller delivers to the buyer’s warehouse and pays the import duties and taxes.","DDP","Delivered Duty Paid: the seller handles import clearance and duty. That duty obligation is the key difference from CIP."],
+  ["The seller loads the goods onto the vessel at the port of shipment; the buyer pays the ocean freight.","FOB","Free On Board: the seller’s job ends once goods are on board at the shipment port."],
+  ["The seller pays carriage and insurance to an inland warehouse in the buyer’s country; the buyer pays the import duty.","CIP","Carriage and Insurance Paid To a named place, which can be inland. Duty stays with the buyer (unlike DDP)."],
+  ["The seller places the goods next to the vessel at the port of shipment, not loaded.","FAS","Free Alongside Ship. Standard: the named port is the port of shipment."],
+  ["Goods are delivered to the destination, but the buyer pays the import duty (the older term discussed in class).","DDU","Delivered Duty Unpaid. Standard: DDU was removed in Incoterms 2010; DAP is the closest current term."]]},
+{id:"prof",topic:33,title:"BA essay: internal or external profile?",
+ intro:"Sort each factor into the internal profile (inside the organization) or the external profile (customers, competitors, suppliers, market forces).",
+ items:[
+  ["Staff rely on manual approvals for every purchase.","Internal","Internal processes and people."],
+  ["Customers expect a response within one day.","External","Customer expectations are outside the organization."],
+  ["A competitor now offers next-day delivery.","External","Competitors are part of the external profile."],
+  ["The warehouse has only one forklift and two trained drivers.","Internal","Equipment and staff are internal attributes."],
+  ["A new tariff raises the cost of imported parts.","External","Government and market forces are external."],
+  ["The supplier’s lead time has grown from one week to three.","External","Suppliers are outside stakeholders."],
+  ["The budget approval process takes two weeks.","Internal","An internal approval process."]],
+ model:"Model answer (PJ’s sample): “Internally, staff rely on manual approvals, while externally customers expect a response within a day. I recommend assigning an approval owner and tracking the percentage of requests answered within 24 hours.”",
+ frame:"Frame for your own: Internally, [inside factor]; externally, [outside factor]. I recommend [action], measured by [metric + target]."}
+];
+
+/* ---------- Acronym drill ---------- */
+// [acronym, meaning as written on the highlighted sheet, extra accepted answers, note]
+const ACRO = [
+["ETA","Estimated time of arrival"],["FTE","Full-time employee",["full time equivalent"],"Standard HR/finance usage is Full-Time Equivalent."],
+["AP","Accounts payable"],["AR","Accounts receivable"],["BS","Balance sheet"],["ROI","Return on investment"],
+["P&L","Profit and loss"],["QA","Quality assurance"],["B2B","Business to business"],["ERP","Enterprise Resource Planning"],
+["PO","Purchase Order"],["KPI","Key Performance Indicators"],["SKU","Stock Keeping Unit"],["FIFO","First In First Out"],
+["LIFO","Last In First Out"],["EDI","Electronic Data Interchange"],["RFP","Request for Proposal"],["3PL","Third Party Logistics"],
+["4PL","Fourth Party Logistics"],["ABC","Activity Based Costing"],["BOL","Bill of Lading"],["BOM","Bill of Materials"],
+["CRM","Customer Relationship Management"],["EOQ","Economic Order Quantity"],["FTL","Full Truckload"],["FTZ","Free Trade Zone"],
+["GVW","Gross Vehicle Weight"],["JIT","Just-In-Time"],["LTL","Less than Truckload"],
+["MRP","Material Requirement Planning",["material requirements planning","materials requirements planning","materials resource planning"],"Standard: Material Requirements Planning. The spoken review said “materials resource planning.”"],
+["POS","Point of Sale"],["POD","Point of Delivery",["proof of delivery"],"The sheet says Point of Delivery; standard logistics usage is usually Proof of Delivery."],
+["RFID","Radio Frequency Identification"],["SCM","Supply Chain Management"],["TQM","Total Quality Management"]
+];
+// Extra vocabulary from the Traditional Business Acronyms deck (Fall 2026) and the unhighlighted business list.
+const ACRO_X = [
+["ASP","Average Selling Price"],["CPU","Cost per Unit"],["EBIT","Earnings Before Interest and Taxes"],["FY","Fiscal Year"],
+["IPO","Initial Public Offering"],["IRA","Individual Retirement Account"],["ROA","Return on Assets"],["ROE","Return on Equity"],
+["YTD","Year to Date"],["CEO","Chief Executive Officer"],["CFO","Chief Financial Officer"],["CIO","Chief Information Officer"],
+["CMO","Chief Marketing Officer"],["COO","Chief Operating Officer"],["POC","Point of Contact"],["HR","Human Resources"],
+["B2C","Business to Consumer"],["SEO","Search Engine Optimization"],["ABM","Activity-Based Management"],["BPR","Business Process Reengineering"],
+["MVP","Minimum Viable Product"],["R&D","Research and Development"],["SOP","Standard Operating Procedure"],
+["SWOT","Strengths, Weaknesses, Opportunities, Threats"],["RFQ","Request for Quote"]
+];
+
+/* ---------- Thursday presentation logistics ---------- */
+const LOGISTICS = [
+["Copies","Bring two spiral-bound printed copies of the same project report: one for PJ, one for the project owners."],
+["PJ’s copy only","Add one page at the back (slipped in or bound in) with a résumé bullet and the fee you would have charged as a consulting company, with the calculation and reasoning."],
+["Résumé bullet","Describe what you did and what the project accomplished; teammates can word theirs differently. Template: “Analyzed [process] using [tool] and [delivered result or supported recommendation].” Use a measured result only if you have one."],
+["Consulting fee","Show the math and justify it. PJ’s illustration: 30 team hours × $50/hour + $100 expenses = $1,600. Explain which activities the hours cover and why the rate and expenses make sense. His numbers are only an example."],
+["Interview-ready","Be able to explain the project and its results concisely; it doubles as your answer to “Why should I hire you?”"]
+];
+
+/* ---------- New flashcards ---------- */
+CARDS.push(
+[50,"CIF vs CFR (CNF)","Both: the seller pays freight to the destination port. CIF adds seller-arranged insurance. Standard rule: risk passes on board at the port of shipment for both."],
+[50,"CIP vs DDP","Both deliver to a named place. CIP: the seller pays carriage + insurance; the buyer pays import duty. DDP: the seller also clears import and pays duties/taxes."],
+[50,"EXW · FOB · FAS","EXW: buyer collects at seller’s place. FOB: seller loads on the vessel at the shipment port. FAS: seller delivers alongside the vessel."],
+[51,"Six Sigma focuses on…","Quality: reducing defects and variation, driven by the Voice of the Customer and data (DMAIC). Standard benchmark: 3.4 defects per million opportunities."],
+[52,"Pallet sizes (class answer)","Typical wood pallet 40 × 48 in · Asian pallet 110 × 110 cm (often plastic)"],
+[52,"Pallets per container (class answer)","20-ft: 10 single-stacked (20 double-stacked if stackable) · 40-ft: 20 single-stacked"],
+[53,"Substantial transformation","Processing that changes a product enough to change its country of origin. A small finishing step may leave the origin unchanged (PJ’s shirt example)."],
+[54,"NDA vs NCNDA","NDA protects confidential information. NCNDA adds non-circumvention: you can’t go around the broker to deal directly."],
+[55,"FIFO vs LIFO (class examples)","FIFO: oldest out first (milk near its date). LIFO: newest out first (shirts off the top of a stack)."],
+[56,"Answering “Why should I hire you?”","Give one example of your work (BA, project report, video) and connect it to what the employer needs."],
+[57,"Typical manufacturer profit margin (PJ)","8–12%. 3–5% can happen (expensive machinery); 15–20% at the high end."],
+[58,"Contribution margin","Selling price − variable cost per unit. $50 − $32 = $18."],
+[59,"BOM vs BOL","BOM = Bill of Materials (components to make a product). BOL = Bill of Lading (shipping document from the carrier)."],
+[61,"Five Whys · buffering · poka-yoke","Ask why until you pass the symptom · add reserve time/stock/capacity · mistake-proof so the error can’t happen."],
+[11,"Customer vs consumer","The customer BUYS; the consumer USES. One person can be both."],
+[16,"11+1 in PJ’s final-review wording","Team/resources · schedule · charter · baseline · assess current process & gaps · improvement solution · build & test · pilot & verify · roll out in scope · process controls · scale · +1 review and adjust"],
+[1,"Hours needed for a target wrench time","Target % × shift hours. 55% of 8 h = 4.4 h = 4 h 24 min."],
+[9,"Cost pool vs cost driver","Pool = the dollars grouped for an activity ($6,000 of setups). Driver = the measure that allocates them (300 setups) → $20 per setup."],
+[19,"87% actual vs 95% target","Gap = 8 percentage points"],
+[29,"Line at 30 / 15 / 25 units per hour","Packaging (15/h) is the bottleneck and caps the line at 15 per hour."],
+[33,"Internal vs external profile","Internal = attributes inside the organization (staff, processes, equipment). External = customers, competitors, suppliers, market forces."],
+[42,"Metric vs KPI (PJ’s example)","“Orders packed” is a metric. “On-time delivery rate” is a KPI when delivery reliability is a priority."],
+[4,"PJ’s shoe-tying example","Secure knot in 3 minutes = effective. Secure in 8 seconds = effective + efficient. Quick knot that falls apart = not effective."],
+[2,"SCOR model vs scorecard","A SCOR model maps processes. A scorecard tracks performance against targets."]
+);
+
+/* ---------- Retention challenges ---------- */
+// Put it in order: [id, topic, title, steps in correct order, memory hook]
+const SEQUENCES = [
+["sc8",11,"PJ’s 8 supply chain steps",["Raw materials","Supplier","Manufacturer","Wholesaler","Distributor","Retailer","Customer","Consumer"],"Follow one shirt: cotton → sold by a supplier → sewn → bought in bulk → trucked out → shelved → a parent buys it → the kid wears it."],
+["scor",2,"SCOR class sequence",["Plan","Source","Make","Deliver","Return","Enable"],"“Please Send My Delivery, Return Early.”"],
+["trad",22,"Traditional supply chain method",["Design / Develop","Source selection","Plan","Procure","Manage"],"Design it, pick who supplies it, plan it, buy it, run it."],
+["dmaic",36,"DMAIC",["Define","Measure","Analyze","Improve","Control"],"“Detectives Measure All Important Clues.”"],
+["meet",5,"Effective meetings 0–5",["Have an agenda (step 0)","Meet and review","Brainstorm","The meat: decide","Delegate the work","Send a confirmation"],"“A Ready Brain Makes Decisions Count”: Agenda, Review, Brainstorm, Meat, Delegate, Confirm."],
+["imp",16,"11+1 implementation (PJ’s wording)",["Team, skills & resources","Project schedule","Project charter","Baseline","Assess current process & gaps","Improvement solution","Build & test a working version","Pilot & verify","Roll out within scope","Process control measures","Scale implementation","+1 Review and adjust"],"Chunk it: set up (1–3) → diagnose & design (4–6) → test & launch (7–9) → lock in & grow (10–11) → +1 review."],
+["bench",6,"Benchmarking order",["Yourself","Your team","Your closest, similar competitor","Your industry leader"],"Mirror → huddle → rival → champion."],
+["gap",19,"Gap analysis (slide steps)",["Define the focus","Current state & desired future state","Analyze causes of the gap & give a solution"],"Where? → Now vs goal → Why, and the fix."],
+["abc",9,"ABC costing steps",["Identify the activities","Determine activity cost pools","Calculate activity rates","Allocate rates to products","Calculate unit product costs"],"Activities → pools → rates → allocate → unit cost."],
+["scorimp",2,"SCOR implementation phases",["Understand the scope","Investigate causes","Identify solutions","Design solutions","Plan and launch change projects"],"Scope → causes → ideas → design → launch."],
+["comp",46,"SCOR people competency levels",["Novice","Beginner","Competent","Proficient","Expert"],"From needing instructions to writing them."],
+["net",38,"Networking chain to destiny",["Thought","Word / Picture","Action","Habits","Character","Environment","Destiny"],"What you think becomes what you say, do, repeat, are, surround yourself with, and become."]
+];
+// Fill the blank: [topic, sentence with ___, answer, other accepted answers]
+const CLOZE = [
+[32,"If you can’t measure it, you can’t ___ it. If you can’t manage it, you can’t improve it.","manage"],
+[60,"Shyness is ___.","expensive"],
+[39,"Practice Makes ___.","Permanent"],
+[37,"You don’t get what you deserve, you get what you ___.","negotiate"],
+[37,"The first person that talks, ___!","loses"],
+[40,"You play the game, or you let the game ___ you.","play"],
+[38,"The richest people look for and build NETWORKS, while others look for ___.","work"],
+[1,"Average wrench time is ___–35%.","25"],
+[57,"PJ’s typical manufacturer profit margin: 8–___%.","12"],
+[52,"Typical US wood pallet: 40 × ___ inches.","48"],
+[52,"A 40-foot container holds ___ single-stacked pallets.","20"],
+[52,"A 20-foot container holds ___ single-stacked pallets.","10"],
+[51,"Six sigma quality ≈ 3.4 defects per ___ opportunities.","million"],
+[16,"The +1 bonus step of 11+1 is “___ and adjust.”","review"],
+[23,"Pareto: roughly ___% of effects come from 20% of causes.","80"],
+[58,"Contribution margin = selling price − ___ cost.","variable"],
+[9,"Activity rate = cost pool ÷ cost ___.","driver"],
+[36,"Lean removes ___; Six Sigma reduces defects and variation.","waste"],
+[11,"The customer buys; the ___ uses.","consumer"],
+[39,"W.I.I.F.M. = What Is In It For ___.","them"],
+[6,"Benchmark first against ___.","yourself",["you","yourself first"]],
+[50,"Under CIF the seller pays freight AND ___ to the destination port.","insurance"],
+[50,"Under DDP the seller pays the import ___.","duty",["duties","duties and taxes"]],
+[29,"Steps at 30, 15 and 25 per hour: the line makes ___ per hour.","15"],
+[12,"PJ: expect the name “___ constraint” for scope, time and cost.","triple"],
+[42,"All KPIs are metrics, but not all metrics are ___.","KPIs",["kpi"]],
+[36,"The 8th Lean waste added on the checklist: unused ___.","talent",["skills","talent/skills","skills/talent"]],
+[5,"Meeting step 0 is: have an ___.","agenda"],
+[26,"The value proposition MUST include ___.","numbers"],
+[55,"Milk near its date goes out first: that’s ___.","FIFO"]
+];
+// Memory hooks (memory aids written for this site, not class wording): [topic, hook]
+const HOOKS = [
+[11,"Follow one shirt from cotton field to the kid wearing it: eight hand-offs."],
+[2,"“Please Send My Delivery, Return Early”: Plan, Source, Make, Deliver, Return, Enable."],
+[36,"DOWNTIME = Defects, Overproduction, Waiting, Non-utilized talent, Transportation, Inventory, Motion, Extra processing."],
+[51,"Lean loses the waste; Six Sigma squashes the variation."],
+[5,"“A Ready Brain Makes Decisions Count”: Agenda, Review, Brainstorm, Meat, Delegate, Confirm."],
+[16,"Set up → diagnose & design → test & launch → lock in & grow → +1 review."],
+[6,"Mirror → huddle → rival → champion."],
+[29,"A bottle pours only as fast as its neck."],
+[1,"Hands on the wrench ÷ hours on the clock."],
+[9,"Pool ÷ driver = price per use; price per use × uses = cost."],
+[58,"Contribution = what’s left of each sale after its own variable cost."],
+[55,"Milk goes FIFO (oldest first); a stack of shirts goes LIFO (top first)."],
+[50,"The I in CIF is Insurance. DDP: duty Paid by seller; DDU: duty Unpaid (buyer pays). Paying to the destination ≠ risk at the destination."],
+[52,"40×48 in the US, 110 square in Asia; a 20-ft box takes 10, a 40-ft box takes 20."],
+[12,"Pull one corner of the triangle (scope, time, cost) and quality in the middle gets squeezed."],
+[13,"Scope creep is a quiet extra request with no extra time or money."],
+[28,"Rivers: upstream toward the source (raw materials), downstream toward the sea (customers)."],
+[18,"Crack a whip: a small flick at the handle (customer) becomes a big swing at the tip (suppliers)."],
+[4,"Effective = the knot holds. Efficient = it was quick. Both = quick AND holds."],
+[62,"AP = you Pay out; AR = you Receive. FTL fills the truck; LTL shares it."],
+[32,"Measure → Manage → Improve: you can’t skip a rung."],
+[53,"New name, new character, new use → new origin. A label or a button isn’t enough."],
+[54,"NCNDA: No Cutting out the broker, No Disclosing secrets."],
+[10,"Five M’s on the fish bones: Manpower, Measurement, Machinery, Methods, Material."],
+[33,"Inside the walls = internal profile; outside the walls = external profile."]
+];
+
+// Final-review questions (Dec 2026). Same format as q1/q2:
+// [topic, question, correct, why correct, wrong1, why1, wrong2, why2, wrong3, why3]
+QS.push(
+/* ---- Worked math (PJ’s practice questions and class examples) ---- */
+[1,"A technician works 7.5 hours and spends 2 hours 45 minutes on hands-on tasks. What is the wrench time?",
+ "36.7%","2 h 45 min = 2.75 h; 2.75 ÷ 7.5 = 0.367 → 36.7%.",
+ "32.7%","That uses 2.45 h. 45 minutes is 0.75 h, not 0.45 h.",
+ "27.5%","That divides 2.75 h by 10 h; the shift is 7.5 h.",
+ "63.3%","That’s the non-hands-on share (100% − 36.7%)."],
+[1,"Wrench time rises from 35% to 55% on an 8-hour shift. How many extra hands-on minutes is that?",
+ "96 minutes","20 percentage points × 480 min = 96 min.",
+ "20 minutes","20 is the change in percentage points, not minutes.",
+ "264 minutes","264 min is the total hands-on time at 55%, not the increase.",
+ "57 minutes","57% is the productivity jump (20 ÷ 35), not minutes."],
+[1,"A technician does 3 hands-on hours in an 8-hour shift. How many hands-on hours are needed to reach 55%?",
+ "4.4 hours (4 h 24 min)","0.55 × 8 h = 4.4 h; 0.4 h × 60 = 24 min.",
+ "4 h 40 min","0.4 h is 24 minutes, not 40.",
+ "1.4 hours","That’s the additional time needed (4.4 − 3), not the total.",
+ "5.5 hours","That treats 55% as 5.5 h; 55% of 8 h is 4.4 h."],
+[9,"Inspections cost $4,800 for 240 inspections. A product needs 18 inspections. How much inspection cost is allocated to it?",
+ "$360","Rate = $4,800 ÷ 240 = $20 per inspection; 18 × $20 = $360.",
+ "$20","That’s the activity rate per inspection, not the allocated cost.",
+ "$266.67","That divides $4,800 by 18; divide the pool by total inspections (240) first.",
+ "$4,440","That’s the cost left for the other products ($4,800 − $360), not this product’s share."],
+[9,"Setup costs total $6,000 for 300 setups. In ABC terms, what are the $6,000 and the 300 setups?",
+ "$6,000 is the cost pool; 300 setups is the cost driver","The pool is the dollars grouped for an activity; the driver is the measure used to allocate them.",
+ "$6,000 is the cost driver; 300 setups is the cost pool","That’s swapped. Drivers are counts or measures, pools are dollars.",
+ "Both are cost drivers","Only the setup count drives the allocation.",
+ "$6,000 is the activity rate; 300 is the allocation","The rate is $6,000 ÷ 300 = $20 per setup."],
+[58,"An item sells for $75 and has a variable cost of $49. What is its contribution margin per unit?",
+ "$26","Contribution margin = price − variable cost = $75 − $49.",
+ "$124","That adds price and cost instead of subtracting.",
+ "34.7%","That’s the margin as a percent of price; the question asks for dollars per unit.",
+ "$49","That’s the variable cost, not the contribution."],
+[58,"Selling price $50, variable cost $32. What is the contribution margin per unit?",
+ "$18","$50 − $32 = $18 per unit toward fixed costs and profit.",
+ "$32","That’s the variable cost.",
+ "$82","That adds instead of subtracting.",
+ "36","36% is the contribution margin ratio ($18 ÷ $50), not dollars per unit."],
+[58,"Contribution margin subtracts which cost from the selling price?",
+ "Variable cost per unit","Only costs that change with each unit are subtracted.",
+ "Fixed costs per month","Fixed costs are what the contribution margin helps cover.",
+ "Total cost including rent","Rent is a fixed cost; it isn’t subtracted per unit.",
+ "Markup","Markup is added to cost to set a price; it isn’t subtracted here."],
+[19,"A scorecard shows 4% defects against a target of 1%. What is the gap?",
+ "3 percentage points above target","4% − 1% = 3 points; for defects, above target is worse.",
+ "3 percentage points below target","Lower defects are better, and 4% is higher than the 1% target.",
+ "300%","Relative change is not how the class states a scorecard gap.",
+ "5 percentage points","That adds the two numbers."],
+[19,"Actual on-time delivery is 87%; the target is 95%. What is the gap?",
+ "8 percentage points","95% − 87% = 8 percentage points short of target.",
+ "8.4 percentage points","8.4% is the shortfall relative to the target (8 ÷ 95); the scorecard gap is 8 points.",
+ "13%","No step of the calculation gives 13.",
+ "182 percentage points","That adds the two rates."],
+[29,"Three steps handle 22, 12 and 18 units per hour. Which step do you investigate first?",
+ "Step 2 (12 per hour)","The slowest step is the bottleneck and caps the whole line at 12 per hour.",
+ "Step 1 (22 per hour)","The fastest step isn’t limiting output.",
+ "Step 3 (18 per hour)","Step 3 is slower than step 1 but faster than step 2.",
+ "All equally","Output is capped by the slowest step, so start there."],
+[29,"Cutting handles 30 units/hour, packaging 15, wrapping 25. What is the line’s output in an 8-hour shift?",
+ "120 units","Packaging (15/h) is the bottleneck: 15 × 8 = 120.",
+ "240 units","That uses cutting’s rate of 30/h; the line can’t go faster than packaging.",
+ "560 units","That adds all three rates. Steps run in sequence, so the slowest one sets the pace.",
+ "200 units","That uses wrapping’s rate of 25/h."],
+[29,"In a 22/12/18 line, the first step is upgraded to 40 per hour. What happens to output?",
+ "Nothing: output stays 12 per hour","Improving a non-bottleneck doesn’t raise output.",
+ "Output rises to 40 per hour","The line is still capped by the 12-per-hour step.",
+ "Output rises to 18 per hour","That would happen only if step 2 were fixed.",
+ "Output falls","Upgrading a step doesn’t lower the line’s output."],
+/* ---- Application: process-map shapes ---- */
+[34,"On a storeroom reorder map, which shape is “Below the minimum? Yes/No”?",
+ "Diamond","Decisions with branches use a diamond.",
+ "Rectangle","Rectangles are process steps, not decisions.",
+ "Oval","Ovals are start and end points.",
+ "Parallelogram","Parallelograms are inputs/outputs such as reports."],
+[34,"Which shape shows “Weekly usage report received from the ERP”?",
+ "Parallelogram","Data or documents coming in or out are input/output.",
+ "Diamond","Nothing is being decided here.",
+ "Oval","It isn’t the start or end of the process.",
+ "Arrow","Arrows show flow direction, not data."],
+[34,"Which shape marks “Part placed on shelf”, the final point of the map?",
+ "Oval","Start and end points are ovals.",
+ "Rectangle","A rectangle is used for steps in between, not the terminal point.",
+ "Diamond","Diamonds are decisions.",
+ "Parallelogram","Parallelograms are inputs/outputs."],
+[20,"PJ flagged process maps for the final. Why map the AS IS process before changing it?",
+ "To see what actually happens, so you can find delays and the bottleneck","You can’t improve what you haven’t measured and mapped.",
+ "Because the new process must look identical","The point is to improve it, not copy it.",
+ "To avoid talking to the people who do the work","Mapping AS IS usually means talking to and watching them.",
+ "Because SOPs are not allowed until a map exists","SOPs and maps complement each other; that isn’t the reason."],
+/* ---- Incoterms (class comparison + standard rule) ---- */
+[50,"A buyer wants the seller to pay ocean freight AND arrange insurance to the destination port. Which term fits the class comparison?",
+ "CIF","Cost, Insurance and Freight: the seller pays freight and buys insurance to the destination port.",
+ "CFR / CNF","CFR covers freight only; the seller has no insurance obligation.",
+ "EXW","Under Ex Works the buyer arranges everything from the seller’s premises.",
+ "FAS","FAS ends when goods are alongside the vessel at the shipment port."],
+[50,"Under standard CIF rules, when does transit risk pass from seller to buyer?",
+ "When the goods are on board the vessel at the port of shipment","Standard Incoterms: risk passes on board at origin, even though the seller pays freight and insurance to the destination.",
+ "When the goods arrive at the destination port","That’s a common misreading. Paying to the destination doesn’t move risk there.",
+ "When the buyer pays the invoice","Payment terms are separate from Incoterms risk transfer.",
+ "Only after import duties are paid","Duties are not part of CIF; that’s a DDP-type obligation."],
+[50,"What’s the key difference between CIF and CFR (CNF)?",
+ "CIF includes seller-arranged cargo insurance; CFR does not","Both have the seller paying freight to the destination port.",
+ "CFR includes duties; CIF does not","Neither term makes the seller pay import duties.",
+ "CIF is for trucks; CFR is for ships","Both are sea/inland-waterway terms.",
+ "There is no difference","PJ used CFR and CNF for the same thing, but CIF adds insurance."],
+[50,"Which term has the seller clear import customs and pay the duties and taxes?",
+ "DDP","Delivered Duty Paid: the seller handles import clearance, duties and taxes.",
+ "CIP","Under CIP the seller pays carriage and insurance, but the buyer handles import duty.",
+ "DDU","Delivered Duty Unpaid: the buyer pays the duty.",
+ "FOB","FOB ends at the shipment port."],
+[50,"The buyer’s truck collects goods at the seller’s factory and handles everything after that. Which term?",
+ "EXW","Ex Works: the seller only makes the goods available at its own named place.",
+ "FOB","FOB has the seller load the goods on a vessel at the port.",
+ "DDP","DDP is the opposite extreme: the seller delivers and pays duties.",
+ "CIP","Under CIP the seller pays carriage and insurance to a named place."],
+[50,"Which term has the seller load the goods on the vessel at the port of shipment, with the buyer paying the ocean freight?",
+ "FOB","Free On Board: the seller’s job ends once the goods are on board at the shipment port.",
+ "CIF","Under CIF the seller also pays the freight and insurance.",
+ "FAS","FAS stops alongside the vessel; the goods aren’t loaded.",
+ "EXW","Under EXW the seller doesn’t even deliver to the port."],
+[50,"Which statement about DDU is accurate?",
+ "It was discussed in class as an older term; the buyer pays import duty, and it was dropped from Incoterms in 2010","PJ discussed it; under standard Incoterms it was replaced mainly by DAP.",
+ "It means the seller pays all duties","That’s DDP.",
+ "It is the newest Incoterm","It is an older term no longer in the official set.",
+ "It covers only air freight","DDU wasn’t limited to air."],
+[50,"Under CIP, which can the named place be?",
+ "A terminal or warehouse, including an inland one","CIP works for any mode, so the named place can be inland.",
+ "Only a seaport","CIF and CFR are the port-to-port terms.",
+ "Only the seller’s factory","That describes EXW.",
+ "Only the buyer’s bank","Banks aren’t delivery points under Incoterms."],
+/* ---- Six Sigma ---- */
+[51,"On the TA checklist, Six Sigma is summed up in one word. Which?",
+ "Quality","Six Sigma focuses on quality: fewer defects and less variation.",
+ "Waste","Waste is Lean’s focus.",
+ "Speed","Speed alone isn’t the Six Sigma focus.",
+ "Marketing","Not related."],
+[51,"What does “six sigma” performance mean in standard quality terms?",
+ "About 3.4 defects per million opportunities","That’s the standard benchmark for six-sigma quality.",
+ "Six defects per hundred units","Far too many defects for six sigma.",
+ "Six steps in the DMAIC cycle","DMAIC has five phases.",
+ "Six people on the improvement team","Sigma refers to variation, not team size."],
+[51,"Which DMAIC phase makes sure an improvement lasts?",
+ "Control","Control puts measures in place to hold the gain.",
+ "Define","Define states the problem and goal.",
+ "Measure","Measure records current performance.",
+ "Analyze","Analyze finds the causes."],
+[51,"PJ said process maps help in each DMAIC phase. Which pairing is right?",
+ "Analyze: the map helps locate where issues occur","Define = overall workflow, Measure = details, Analyze = locate issues, Improve = document the new process.",
+ "Define: the map documents the new process","Documenting the new process happens in Improve.",
+ "Control: the map replaces all measurement","Control relies on ongoing measures.",
+ "Measure: maps are not used","Maps capture process details during Measure."],
+/* ---- Eight wastes ---- */
+[36,"A skilled technician spends the day sorting paperwork that a clerk could do. Which Lean waste is this?",
+ "Unused talent (skills)","Not using people’s abilities is the eighth waste on the final checklist.",
+ "Motion","Motion is unnecessary physical movement.",
+ "Overproduction","Overproduction is making more than needed.",
+ "Inventory","Inventory is excess stock."],
+[36,"Polishing the inside of a part the customer never sees, beyond the spec, is which waste?",
+ "Extra processing","Doing more work than the customer or spec requires.",
+ "Defects","Defects are faulty output needing rework.",
+ "Waiting","Waiting is idle time.",
+ "Transportation","Transportation is moving materials unnecessarily."],
+[36,"How many Lean wastes are on the final checklist?",
+ "Eight","Seven original wastes plus unused talent/skills.",
+ "Seven","Seven was the earlier slide; the final checklist adds an eighth.",
+ "Five","Five is DMAIC’s phases.",
+ "Six","Six is the number of meeting steps including zero."],
+/* ---- Pallets ---- */
+[52,"What is the typical wood pallet size (class answer)?",
+ "40 × 48 inches","The standard US pallet from class.",
+ "110 × 110 cm","That’s the Asian pallet discussed in class.",
+ "20 × 40 feet","Those are container lengths.",
+ "48 × 48 cm","Wrong units and size."],
+[52,"How many pallets fit in a 20-foot container (class answer)?",
+ "10 single-stacked, or 20 if they can be double-stacked","Class answer; stacking depends on the load.",
+ "20 single-stacked","20 single-stacked is the 40-foot container.",
+ "40 single-stacked","Too many for either container.",
+ "5 single-stacked","Too few."],
+[52,"How many single-stacked pallets fit in a 40-foot container (class answer)?",
+ "20","Class answer for a 40-foot container.",
+ "10","That’s the 20-foot container.",
+ "40","The number isn’t the container length.",
+ "48","48 is part of the pallet size in inches."],
+[52,"What size was the typical Asian pallet discussed in class?",
+ "110 × 110 cm, often plastic in PJ’s example","Class answer.",
+ "40 × 48 inches","That’s the typical US wood pallet.",
+ "120 × 80 cm","That’s a common European size, not the one from class.",
+ "20 × 20 feet","Far too large for a pallet."],
+/* ---- Substantial transformation ---- */
+[53,"What does substantial transformation decide?",
+ "Whether processing changed a product enough to change its country of origin","That affects duties and labels.",
+ "Whether a product needs an SOP","Unrelated.",
+ "Which Incoterm applies","Incoterms cover delivery, cost and risk, not origin.",
+ "How many pallets fit in a container","Unrelated."],
+[53,"A shirt is made almost entirely in Country A; Country B only sews on the label. Under PJ’s example, the origin is most likely:",
+ "Country A","A small final step may leave the origin unchanged.",
+ "Country B","The last step alone doesn’t decide origin if it’s minor.",
+ "Both countries equally","Origin goes to one country.",
+ "No origin can be assigned","There is still an origin: where it was substantially made."],
+[53,"Which change is most likely to count as a substantial transformation?",
+ "Cutting and sewing fabric into a finished shirt","Fabric becomes a new and different article with a new name and use.",
+ "Repacking shirts into new boxes","Repacking doesn’t change the product.",
+ "Adding a price tag","A minor step.",
+ "Ironing the shirts","A minor finishing step."],
+/* ---- NDA / NCNDA ---- */
+[54,"What does an NCNDA add to a plain NDA?",
+ "Non-circumvention: no going around the broker to deal directly","NCNDA = Non-Circumvention, Non-Disclosure Agreement.",
+ "Non-competition with all other companies","That’s a non-compete, a different agreement.",
+ "A guaranteed price","Neither agreement sets prices.",
+ "Nothing; they’re identical","NCNDA adds the non-circumvention promise."],
+[54,"A broker introduces you to a factory. Which agreement stops you from cutting the broker out and ordering directly?",
+ "NCNDA","The non-circumvention clause protects the broker’s introduction.",
+ "MLA","An MLA covers manufacturing specs and responsibilities.",
+ "BOM","A BOM is a parts list.",
+ "Incoterms","Incoterms cover delivery, cost and risk."],
+[54,"At work, someone asks you to sign an NDA. What did PJ say to check first?",
+ "Whether you are authorized to sign for the organization, and what information it covers","Signing authority and scope come first.",
+ "Whether it has a nice logo","Irrelevant.",
+ "Whether it includes Incoterms","Unrelated.",
+ "Nothing; always sign quickly","PJ flagged authority and scope."],
+[54,"An NDA mainly protects:",
+ "Confidential information","Non-Disclosure Agreement.",
+ "The price of goods","Prices are set in contracts or quotes.",
+ "Delivery risk","That’s Incoterms.",
+ "Country of origin","That’s substantial transformation."],
+/* ---- FIFO / LIFO ---- */
+[55,"Milk close to its expiration date is sold first. Which method is this?",
+ "FIFO","First In, First Out: older stock leaves first (PJ’s milk example).",
+ "LIFO","LIFO uses the newest stock first.",
+ "JIT","Just-In-Time is about receiving stock as needed.",
+ "EOQ","EOQ is an order-size calculation."],
+[55,"Shirts are taken from the top of a stack, so the newest ones go first. Which method is this?",
+ "LIFO","Last In, First Out: PJ’s stacked-shirt example.",
+ "FIFO","FIFO would take the oldest (bottom) shirts first.",
+ "ABC","ABC is a costing method.",
+ "POS","Point of Sale is where the sale happens."],
+[55,"Which items most need FIFO rotation?",
+ "Perishable or dated items like food, medicine and batteries","Older stock must go first before it expires.",
+ "Steel bolts with no expiry","Order matters less for non-perishables.",
+ "Items with no stock at all","No stock, nothing to rotate.",
+ "Digital files","Not physical inventory."],
+[55,"In standard accounting, which statement is true?",
+ "LIFO is allowed under U.S. GAAP but not under IFRS","Standard accounting distinction (not from class).",
+ "LIFO is required everywhere","IFRS prohibits LIFO.",
+ "FIFO is banned under U.S. GAAP","FIFO is allowed.",
+ "FIFO and LIFO are Incoterms","They are inventory methods."],
+/* ---- Interviewing / résumé ---- */
+[56,"How should you answer “Why should I hire you?” according to PJ?",
+ "Give an example of your work and connect it to what the employer needs","Show evidence, then tie it to their need.",
+ "List every class you’ve taken","That doesn’t connect to the employer’s need.",
+ "Say you’re a hard worker and stop","A claim without an example is weak.",
+ "Talk about salary first","Not the point of the question."],
+[56,"Which work samples did PJ suggest using in interviews?",
+ "The digital business analysis, the project report and the project video","He named these as work samples when relevant.",
+ "Your midterm score","A score isn’t a work sample.",
+ "Classmates’ projects","Use your own work.",
+ "Nothing; samples aren’t useful","He encouraged using them."],
+[56,"Which résumé bullet follows PJ’s template best?",
+ "“Analyzed campus storeroom purchasing using a Pareto chart and recommended min/max levels for the 25 most-used items.”","Analyzed [process] using [tool] and [result or recommendation].",
+ "“Responsible for things in a group project.”","Too vague: no process, tool or result.",
+ "“Hard worker and team player.”","A trait, not an accomplishment.",
+ "“Saved the company $1 million.”","Use a measured result only if you really have one."],
+/* ---- Manufacturer margin ---- */
+[57,"What is PJ’s typical answer for a manufacturer’s profit margin?",
+ "8–12%","PJ’s class answer.",
+ "3–5%","PJ said 3–5% can occur (e.g., expensive machinery), but it isn’t the typical answer.",
+ "50%","50% is the retail minimum-markup example.",
+ "15–20%","Possible at the high end, but not typical."],
+[57,"True or false: “Manufacturers typically earn a 3–5% margin.”",
+ "False: the typical class answer is 8–12%","PJ used this exact statement as a false example.",
+ "True: 3–5% is typical","3–5% happens but isn’t the typical answer.",
+ "True: margins are always under 5%","Margins of 15–20% can occur at the high end.",
+ "False: manufacturers earn 50%","50% is the retail markup example, not a manufacturer margin."],
+[57,"A manufacturer sells a part for $50 and makes $5 profit. What is its margin, and is it typical?",
+ "10%, within the typical 8–12%","$5 ÷ $50 = 10%; margin is measured on price.",
+ "11.1%, within range","$5 ÷ $45 cost = 11.1% is markup on cost; margin divides by the $50 price.",
+ "5%, typical","$5 is the dollar profit, not the percent.",
+ "100%, normal","No."],
+/* ---- BOM ---- */
+[59,"What is a BOM?",
+ "Bill of Materials: the list and quantities of components to make a product","Used by purchasing and MRP.",
+ "Bill of Lading","That’s BOL, a shipping document.",
+ "Balance of Money","Not a business term.",
+ "Board of Management","Not the class term."],
+[59,"A stool’s BOM lists 3 legs and 6 screws. How many screws do you need for 100 stools?",
+ "600","6 screws × 100 stools.",
+ "300","That’s the number of legs.",
+ "106","That adds instead of multiplying.",
+ "60","That multiplies by 10, not 100."],
+[59,"Which system uses the BOM to plan how much material to order and when?",
+ "MRP","Material Requirements Planning explodes the BOM into material needs.",
+ "CRM","CRM manages customer relationships.",
+ "POS","POS records sales.",
+ "SEO","SEO is search-engine marketing."],
+/* ---- Root-cause tools ---- */
+[61,"Late shipments → orders held → address missing → form allows blanks. Which tool found this?",
+ "Five Whys","Asking why repeatedly gets below the symptom.",
+ "Gantt chart","A Gantt chart schedules tasks.",
+ "SWOT","SWOT is strategic analysis.",
+ "Pareto chart","Pareto ranks causes; it doesn’t trace one chain."],
+[61,"A form that won’t submit until the address is filled in is an example of:",
+ "Poka-yoke (mistake-proofing)","It prevents the error from happening.",
+ "Buffering","Buffering adds reserve time, stock or capacity.",
+ "Benchmarking","Benchmarking compares performance.",
+ "Scope creep","Scope creep is unplanned added work."],
+[61,"Keeping extra safety stock to absorb supplier delays is:",
+ "Buffering","A buffer adds reserve stock, time or capacity to absorb variation.",
+ "Poka-yoke","Poka-yoke prevents mistakes.",
+ "Five Whys","Five Whys finds causes.",
+ "Value proposition","Not a buffer."],
+/* ---- Acronyms (35 highlighted) ---- */
+[62,"What does EDI stand for?",
+ "Electronic Data Interchange","Systems exchange standardized documents such as purchase orders.",
+ "Enterprise Data Integration","Close, but not the term.",
+ "Electronic Delivery Invoice","Not the term.",
+ "Estimated Delivery Interval","Not the term."],
+[62,"Which AP / AR pair is correct?",
+ "AP = what the business owes; AR = what customers owe the business","Accounts payable vs accounts receivable.",
+ "AP = what customers owe; AR = what the business owes","That’s swapped.",
+ "AP and AR both mean cash on hand","Neither is cash.",
+ "AP = annual profit; AR = annual revenue","Not the terms."],
+[62,"ERP vs MRP vs EDI: which description fits ERP?",
+ "An integrated system connecting business functions like purchasing, inventory and accounting","Enterprise Resource Planning connects internal functions.",
+ "Plans what materials are needed and when","That’s MRP.",
+ "Exchanges documents between businesses","That’s EDI.",
+ "Tracks shipments by radio tags","That’s RFID."],
+[62,"A shipment too small to fill a truck shares trailer space with other shippers. Which term?",
+ "LTL (Less than Truckload)","Partial loads share the trailer.",
+ "FTL (Full Truckload)","FTL is a dedicated full truck.",
+ "GVW","Gross Vehicle Weight is a weight measure.",
+ "FTZ","A Free Trade Zone is a customs area."],
+[62,"3PL vs 4PL: which is right?",
+ "A 3PL performs outsourced logistics; a 4PL manages the whole supply chain, often coordinating 3PLs","Standard distinction.",
+ "A 4PL is just a bigger warehouse","A 4PL is a manager/integrator.",
+ "They are the same","They differ in role.",
+ "A 3PL is always a trucking company only","3PLs can also warehouse, pick and pack."],
+[62,"What does BOL stand for?",
+ "Bill of Lading","The carrier’s shipping document and receipt for the goods.",
+ "Bill of Materials","That’s BOM.",
+ "Balance of Loads","Not the term.",
+ "Bulk Order Limit","Not the term."],
+[62,"What does EOQ stand for?",
+ "Economic Order Quantity","The order size that balances ordering and holding costs.",
+ "Estimated Order Queue","Not the term.",
+ "Efficient Operations Quality","Not the term.",
+ "End of Quarter","Not the term."],
+[62,"What does FTZ stand for?",
+ "Free Trade Zone","An area where goods can be stored or processed with duties deferred.",
+ "Full Truck Zone","Not the term.",
+ "Freight Transfer Zone","Not the term.",
+ "Fixed Tariff Zone","Not the term."],
+[62,"What does JIT stand for?",
+ "Just-In-Time","Receive or make items only as they’re needed.",
+ "Job In Transit","Not the term.",
+ "Joint Inventory Tracking","Not the term.",
+ "Just-In-Transit","Close, but the term is Just-In-Time."],
+[62,"What does SKU stand for?",
+ "Stock Keeping Unit","A unique code for each distinct item.",
+ "Supply Kit Unit","Not the term.",
+ "Standard Key Unit","Not the term.",
+ "Shipping Know-how Unit","Not the term."],
+[62,"What does POD stand for on the highlighted acronym sheet?",
+ "Point of Delivery","That’s how the sheet writes it. Standard logistics usage is usually Proof of Delivery.",
+ "Point of Sale","That’s POS.",
+ "Purchase Order Document","A purchase order is PO.",
+ "Proof of Discount","Not the term."],
+[62,"What does GVW stand for?",
+ "Gross Vehicle Weight","The total weight of a vehicle including its load.",
+ "General Value of Warehouse","Not the term.",
+ "Goods Verified Weekly","Not the term.",
+ "Gross Volume of Wares","Not the term."],
+[62,"What does TQM stand for?",
+ "Total Quality Management","An organization-wide approach to continuous quality improvement.",
+ "Total Quantity Management","Quality, not quantity.",
+ "Technical Quality Measure","Not the term.",
+ "Team Quality Meeting","Not the term."],
+[62,"What does RFID stand for?",
+ "Radio Frequency Identification","Tags read by radio waves to track items.",
+ "Remote File Identification","Not the term.",
+ "Request For Inventory Data","Not the term.",
+ "Retail Freight ID","Not the term."],
+[14,"Per the acronym sheet, MRP is “Material Requirement Planning.” What did the spoken review call it?",
+ "Materials resource planning","PJ’s spoken review used that phrase. Standard: Material Requirements Planning.",
+ "Marketing resource plan","Not what was said.",
+ "Maximum retail price","Not the class meaning.",
+ "Monthly reorder point","Not the term."],
+/* ---- Strengthen thin topics ---- */
+[23,"Two of ten defect types cause about 80% of returns. What does a Pareto chart tell you to do?",
+ "Investigate those two types first","Focus on the vital few that drive most of the effect.",
+ "Fix all ten equally","Pareto is about prioritizing.",
+ "Ignore the data and guess","Pareto is data-driven.",
+ "Sort the bars alphabetically","Bars go from largest to smallest."],
+[23,"How are bars ordered on a Pareto chart?",
+ "Largest to smallest","So the biggest contributors appear first.",
+ "Smallest to largest","That buries the vital few at the end.",
+ "Alphabetically","Order is by size.",
+ "By date","That’s a time series, not a Pareto chart."],
+[28,"From a shirt manufacturer back toward the cotton supplier is:",
+ "Upstream","Toward raw materials and suppliers (PJ’s shirt example).",
+ "Downstream","Downstream is toward the retailer and buyer.",
+ "Midstream","Not the class term.",
+ "Sidestream","Not a supply-chain term."],
+[28,"From the manufacturer through the retailer to the buyer is:",
+ "Downstream","Toward the final customer.",
+ "Upstream","Upstream is toward suppliers.",
+ "Bullwhip","The bullwhip is an effect, not a direction.",
+ "Backflow","Not the class term."],
+[30,"Why write an SOP?",
+ "So people do a recurring task the same way every time, and new employees can be trained","PJ: consistency and training.",
+ "To replace the process map","They work together: the map shows the flow; the SOP gives instructions.",
+ "To set prices","Not its purpose.",
+ "To record guest speakers","Not its purpose."],
+[30,"A process map shows the flow. What does an SOP add?",
+ "Step-by-step instructions for how to do each task","The how-to detail behind each step.",
+ "Shapes for decisions","Shapes belong to the map.",
+ "Cost pools","That’s ABC costing.",
+ "The bullwhip effect","Unrelated."],
+[4,"PJ’s shoe example: a secure knot tied in 8 seconds is:",
+ "Both effective and efficient","It achieves the result (secure) with little time.",
+ "Effective only","It is also fast, so it’s efficient too.",
+ "Efficient only","It does achieve the result.",
+ "Neither","It’s both."],
+[4,"A quick knot that comes apart is:",
+ "Not effective, because it misses the intended result","Speed doesn’t matter if the goal isn’t met.",
+ "Effective and efficient","It fails the goal.",
+ "Effective only","It isn’t effective.",
+ "The best option","It fails."],
+[3,"Two hours of staff training uses time, delays another job and involves paid wages. Which costs are these?",
+ "Time, opportunity and economic (cash) cost","PJ’s example covers all three types.",
+ "Only economic cost","Time and the delayed job also count.",
+ "Fixed and variable cost","Those are a different classification.",
+ "Sunk cost only","Not the class framework."],
+[12,"What name did PJ say to expect on the exam for scope, time and cost?",
+ "Triple constraint","PJ: expect “triple constraint” (also the iron triangle).",
+ "Balanced scorecard","That’s Kaplan and Norton’s framework.",
+ "SCOR model","Supply-chain reference model.",
+ "DMAIC","Six Sigma’s cycle."],
+[13,"The team starts a report the sponsor never requested, with the same deadline and budget. What is this, and what does it affect?",
+ "Scope creep; it pressures the triple constraint (schedule, cost, quality)","PJ’s practice question 9.",
+ "Bullwhip; it affects inventory","The bullwhip is a demand-amplification effect.",
+ "Benchmarking; it affects targets","Benchmarking compares performance.",
+ "Value proposition; it affects price","Not the issue here."],
+[18,"One promotion doubles a retailer’s orders for a week; the supplier treats it as permanent and triples production. What effect is this?",
+ "Bullwhip effect","A small demand change grows as it moves upstream (PJ’s practice question 8).",
+ "Scope creep","That’s about project work.",
+ "Pareto principle","That’s about vital few causes.",
+ "Substantial transformation","That’s about country of origin."],
+[15,"On a Gantt chart, the pilot depends on a test. What must be true?",
+ "The test must finish before the pilot starts","PJ’s dependency example.",
+ "The pilot must finish before the test","Reversed.",
+ "They must start on the same day","A dependency sets an order.",
+ "Dependencies aren’t shown on Gantt charts","Gantt charts show dependencies."],
+[15,"Besides start/end dates, what did PJ’s final review say a Gantt chart also shows?",
+ "Who does what, and which tasks depend on others","PJ: bars show the schedule, who does what, deadlines and dependencies.",
+ "Possible causes of a problem","That’s the fishbone.",
+ "Causes ranked largest to smallest","That’s the Pareto chart.",
+ "The project’s purpose and authorization","That’s the charter."],
+[5,"In PJ’s final-review wording, what is meeting step 4?",
+ "Delegate the work","PJ’s wording; the October sheet says “confirm assignments going forward.”",
+ "Have an agenda","That’s step 0.",
+ "Brainstorm effectively","That’s step 2.",
+ "Send a confirmation","That’s step 5."],
+[16,"In PJ’s final-review wording of 11+1, what is step 3?",
+ "Define the project charter","PJ’s wording; the October sheet says “Review project charter… with the project team.”",
+ "Develop a baseline","That’s step 4.",
+ "Establish the project schedule","That’s step 2.",
+ "Scale implementation","That’s step 11."],
+[42,"Which is a KPI rather than just a metric (PJ’s example)?",
+ "On-time delivery rate, when delivery reliability is a priority","A KPI is a metric chosen to track a key objective.",
+ "Orders packed","A count of activity: a metric.",
+ "Number of emails sent","An activity metric.",
+ "Hours the lights were on","A metric with no key objective."],
+[24,"Which shows an employer mindset (PJ)?",
+ "Caring about what a problem costs the business even when you’re not in charge","Take ownership of costs and outcomes.",
+ "Doing only the assigned task, whatever it costs","That’s an employee mindset.",
+ "Waiting for a manager to notice the problem","Owners act.",
+ "Ignoring costs outside your job description","Employers care about total cost."],
+[10,"PJ said the fishbone may appear on the exam under which name?",
+ "Cause-and-effect diagram","Same tool: problem at the head, causes on the bones.",
+ "Gantt chart","Scheduling tool.",
+ "Pareto chart","Ranking tool.",
+ "Value stream map","Different Lean tool."],
+[2,"What’s the difference between a SCOR model and a scorecard?",
+ "A SCOR model maps processes; a scorecard tracks performance","PJ’s distinction.",
+ "They are the same thing","Different purposes.",
+ "A scorecard maps processes; SCOR tracks performance","Swapped.",
+ "Both are Incoterms","Neither is."],
+[22,"How did the class describe the traditional approach compared with SCOR?",
+ "Departments operate more independently; SCOR connects the whole chain","PJ’s comparison.",
+ "Traditional is more coordinated than SCOR","Reversed.",
+ "Traditional has no planning","It has a PLAN stage.",
+ "SCOR ignores returns","SCOR names RETURN explicitly."],
+[11,"Which statement about PJ’s eight steps is true?",
+ "A distributor can serve many retailers, and some businesses skip steps","Both are from PJ’s final review.",
+ "Every product must pass through all eight steps","Some businesses skip steps.",
+ "The consumer always buys the product","The customer buys; the consumer uses.",
+ "The wholesaler comes after the retailer","Wholesaler → distributor → retailer."],
+/* ---- BA essay: internal vs external profile ---- */
+[33,"For the BA essay, “staff rely on manual approvals” belongs in the:",
+ "Internal profile","An internal process and people.",
+ "External profile","It’s inside the organization.",
+ "SWOT Opportunities","Opportunities are external.",
+ "Value proposition","The value proposition quantifies the solution’s benefit."],
+[33,"“A competitor now offers next-day delivery” belongs in the:",
+ "External profile","Competitors and market forces are external.",
+ "Internal profile","Competitors are outside the organization.",
+ "Project charter","Not a BA profile item.",
+ "SOP","Unrelated."],
+[33,"“The supplier’s lead time grew from one to three weeks” belongs in the:",
+ "External profile","Suppliers are outside stakeholders.",
+ "Internal profile","The supplier is not part of the organization.",
+ "Financial performance only","It’s a profile factor first.",
+ "Nowhere; ignore it","It affects the recommendation."],
+[33,"Which two-sentence BA answer best follows PJ’s sample?",
+ "“Internally, staff rely on manual approvals, while externally customers expect a response within a day. I recommend assigning an approval owner and tracking the % of requests answered within 24 hours.”","One internal factor, one external factor, a recommendation and a measure.",
+ "“The company has problems. They should fix them.”","No factors, no measure.",
+ "“Customers are internal and staff are external.”","Swapped.",
+ "“I recommend more meetings.”","No factors or measure."],
+[26,"PJ called out the value proposition. What must it include?",
+ "Numbers: the measurable value of the solution","“Numbers, numbers, numbers.”",
+ "Only a slogan","No measurable value.",
+ "The full company history","That’s background.",
+ "The Gantt chart","Scheduling, not value."]
+);
+
 </script>
 <script>
 (() => {
@@ -1868,7 +2981,11 @@ const store = {
 };
 
 const TOPIC = {};
-TOPICS.forEach(t => { TOPIC[t.n] = t; });
+TOPICS.forEach(t => { TOPIC[t.n] = Object.assign(t, NOTES[t.n] || {}); });
+const SUBJ_OF = {}, TA_OF = {};
+SUBJECTS.forEach(([id, , list]) => list.forEach(n => { SUBJ_OF[n] = id; }));
+CHECKLIST.forEach(([num, , list]) => list.forEach(n => { (TA_OF[n] = TA_OF[n] || []).push(num); }));
+const GROUP_LABEL = { core: 'Original review, 1–34', extra: 'Additional slides, 36–49', final: 'Added from the final review, 50–62' };
 const QUESTIONS = QS.map((r, i) => ({
   id: i, n: r[0], q: r[1],
   opts: [0, 1, 2, 3].map(k => ({ text: r[2 + k * 2], why: r[3 + k * 2], ok: k === 0 }))
@@ -1882,19 +2999,31 @@ function inScope(n, scope) {
   if (scope === 'all') return true;
   if (scope === 'core') return TOPIC[n].g === 'core';
   if (scope === 'extra') return TOPIC[n].g === 'extra';
+  if (scope === 'final') return TOPIC[n].g === 'final';
+  if (scope.startsWith('s:')) return SUBJ_OF[n] === scope.slice(2);
   if (scope === 'exam') return !!TOPIC[n].r;
+  if (scope.startsWith('ta')) return (qz.taTopics || []).includes(n);
   if (scope[0] === 't') return n === +scope.slice(1);
   return false;
 }
 const opt = (v, label) => `<option value="${v}">${esc(label)}</option>`;
 const countIn = (list, scope) => list.filter(n => inScope(n, scope)).length;
+// Shared deck/quiz scope menu: all, flagged, by subject, by source group, one topic.
+function scopeOptions(topics, total, countOf, extra = '') {
+  return opt('all', `All (${total})`) + opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`) + extra +
+    `<optgroup label="By subject">${SUBJECTS.map(([id, name]) => opt('s:' + id, `${name} (${countIn(topics, 's:' + id)})`)).join('')}</optgroup>` +
+    `<optgroup label="By source">${['core', 'extra', 'final'].map(g => opt(g, `${GROUP_LABEL[g]} (${countIn(topics, g)})`)).join('')}</optgroup>` +
+    `<optgroup label="One topic">${TOPICS.filter(t => countOf[t.n]).sort((a, b) => a.n - b.n).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${countOf[t.n]})`)).join('')}</optgroup>`;
+}
 
 $('#c-topics').textContent = TOPICS.length;
 $('#c-cards').textContent = CARDS.length;
 $('#c-qs').textContent = QUESTIONS.length;
+$('#c-check').textContent = CHECKLIST.length;
+$('#c-prac').textContent = PROBLEMS.length;
 
 /* ---------- Views ---------- */
-const VIEWS = ['review', 'flashcards', 'quiz'];
+const VIEWS = ['review', 'checklist', 'practice', 'flashcards', 'quiz'];
 let view = 'review';
 function go(v, scroll = true) {
   if (!VIEWS.includes(v)) v = 'review';
@@ -1917,50 +3046,61 @@ const SHAPES = `<div class="shapes">
   <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path class="line" d="M6 19 H54"/><path class="line" d="M46 11 L56 19 L46 27"/></svg><figcaption>Arrow<b>Flow</b></figcaption></figure>
 </div>`;
 
+const HOOK_OF = {};
+HOOKS.forEach(([n, h]) => { HOOK_OF[n] = h; });
 function topicHTML(t) {
   const nc = cardCount[t.n] || 0, nq = qCount[t.n] || 0;
   const list = t.p ? `<ul class="points${t.ordered ? ' steps' : ''}">${t.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  return `<article class="topic" id="topic-${t.n}" data-n="${t.n}">
-    <header class="topic-head"><span class="tag">№ ${pad(t.n)}</span><h2>${esc(t.t)}</h2>${t.r ? '<span class="flag">On the test</span>' : ''}</header>
-    <p class="meaning">${esc(t.m)}</p>
+  const p2 = t.p2 ? `<table class="p2"><thead><tr><th>#</th><th>${esc(t.p2h[0])}</th><th>${esc(t.p2h[1])}</th></tr></thead><tbody>${t.p2.map((r, i) => `<tr><td>${i < 11 ? i + 1 : '+1'}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
+  const cs = t.cs ? `<div class="cs"><div><span class="note-label">Class answer</span><p>${esc(t.cs[0])}</p></div><div><span class="note-label">Standard usage</span><p>${esc(t.cs[1])}</p></div></div>` : '';
+  const ta = (TA_OF[t.n] || []).map(x => `<span class="ta" title="TA checklist item ${x}">TA ${x}</span>`).join('');
+  return `<details class="topic" id="topic-${t.n}" data-n="${t.n}">
+    <summary class="topic-sum"><span class="tag">№ ${pad(t.n)}</span>
+      <span class="sum-main"><span class="sum-title">${esc(t.t)}</span><span class="sum-m">${esc(t.m)}</span></span>
+      <span class="sum-badges">${t.gap ? '<span class="cl-gap">Notes needed</span>' : ''}${t.r ? '<i class="dot" title="On the test"></i>' : ''}${ta}</span></summary>
+    <div class="topic-body">
     ${t.f ? `<div class="formula">${esc(t.f).replace(/\n/g, '<br>')}</div>` : ''}
+    ${HOOK_OF[t.n] ? `<p class="hook-line"><span class="note-label">Memory hook</span>${esc(HOOK_OF[t.n])}</p>` : ''}
     ${t.shapes ? SHAPES : ''}
+    ${p2}
     ${list}
     ${t.q ? `<blockquote class="quote">“${esc(t.q)}”</blockquote>` : ''}
+    ${cs}
     <div class="notes">
       <div class="note"><span class="note-label">Example</span><p>${esc(t.ex)}</p></div>
-      ${t.r ? `<div class="note reminder"><span class="note-label">Exam reminder</span><p>${esc(t.r)}</p></div>` : ''}
+      ${t.mk ? `<div class="note mistake"><span class="note-label">Common mistake</span><p>${esc(t.mk)}</p></div>` : ''}
+      ${t.xq ? `<div class="note exam"><span class="note-label">Likely exam question</span><p>${esc(t.xq)}</p></div>` : ''}
+      ${t.r ? `<div class="note reminder"><span class="note-label">On the test</span><p>${esc(t.r)}</p></div>` : ''}
+      ${t.gap ? `<div class="note gap"><span class="note-label">Source gap · bring your class notes</span><p>${esc(t.gap)}</p></div>` : ''}
     </div>
     <div class="topic-actions">
       ${nc ? `<button class="btn sm" data-cards="${t.n}">Flashcards (${nc})</button>` : ''}
       ${nq ? `<button class="btn sm" data-quiz-topic="${t.n}">Microtest this topic (${Math.min(5, nq)} of ${nq})</button>` : ''}
-    </div>
-  </article>`;
+    </div></div>
+  </details>`;
 }
 
 function renderReview() {
   $('#rv-stats').innerHTML = [
-    [TOPICS.length, 'topics'], [examTopics.length, 'flagged for the test'], [CARDS.length, 'flashcards'], [QUESTIONS.length, 'quiz questions']
+    [TOPICS.length, 'topics'], [SUBJECTS.length, 'subjects'], [QUESTIONS.length, 'quiz questions']
   ].map(([v, l]) => `<li><b>${v}</b> ${l}</li>`).join('');
-  $('#rv-topics').innerHTML = TOPICS.map(topicHTML).join('');
-  const core = TOPICS.filter(t => t.g === 'core'), extra = TOPICS.filter(t => t.g === 'extra');
+  $('#rv-topics').innerHTML = SUBJECTS.map(([id, name, list]) =>
+    `<section class="subj" id="subj-${id}" data-subj="${id}"><header class="subj-head"><h2>${esc(name)}</h2><span>${list.length} topics</span></header><div class="topics">${list.map(n => topicHTML(TOPIC[n])).join('')}</div></section>`).join('');
   const link = t => `<li><button class="rail-link" data-jump="${t.n}"><span class="rail-n">${pad(t.n)}</span><span>${esc(t.t)}</span>${t.r ? '<i class="dot" title="On the test"></i>' : ''}</button></li>`;
   $('#rv-index').innerHTML =
-    `<p class="rail-group">Original review · 1–34</p><ol class="rail-list">${core.map(link).join('')}</ol>` +
-    `<p class="rail-group">Additional topics · 36–49</p><ol class="rail-list">${extra.map(link).join('')}</ol>` +
+    SUBJECTS.map(([, name, list]) => `<p class="rail-group">${esc(name)}</p><ol class="rail-list">${list.map(n => link(TOPIC[n])).join('')}</ol>`).join('') +
     `<p class="rail-group">Cheat sheets</p><ol class="rail-list">
       <li><button class="rail-link" data-jump="memory"><span class="rail-n">✦</span><span>Fast memory sheet</span></button></li>
       <li><button class="rail-link" data-jump="quotes"><span class="rail-n">“</span><span>Quote wall</span></button></li></ol>`;
   $('#rv-jump').innerHTML = opt('', 'Jump to a topic…') +
-    `<optgroup label="Original review · 1–34">${core.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
-    `<optgroup label="Additional topics · 36–49">${extra.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
+    SUBJECTS.map(([, name, list]) => `<optgroup label="${esc(name)}">${list.map(n => opt(n, `${pad(n)} · ${TOPIC[n].t}`)).join('')}</optgroup>`).join('') +
     `<optgroup label="Cheat sheets">${opt('memory', 'Fast memory sheet')}${opt('quotes', 'Quote wall')}</optgroup>`;
   $('#rv-memory-list').innerHTML = MEMORY.map(([k, v]) => `<div class="memory-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('#rv-quote-list').innerHTML = QUOTES.map(([cat, q, who]) => `<figure class="qcell"><span class="eyebrow">${esc(cat)}</span><p>“${esc(q)}”</p><cite>${esc(who)}</cite></figure>`).join('');
 }
 
 function topicText(t) {
-  return [t.t, t.m, t.f, t.q, t.ex, t.r, ...(t.p || [])].filter(Boolean).join(' ').toLowerCase();
+  return [t.t, t.m, t.f, t.q, t.ex, t.r, t.mk, t.xq, t.gap, ...(t.cs || []), ...(t.p || []), ...(t.p2 || []).flat(), ...(TA_OF[t.n] || []).map(x => 'ta ' + x)].filter(Boolean).join(' ').toLowerCase();
 }
 function applyFilter() {
   const q = $('#rv-search').value.trim().toLowerCase();
@@ -1973,6 +3113,8 @@ function applyFilter() {
     if (l) l.parentElement.hidden = !vis;
     if (vis) shown++;
   });
+  $$('.subj').forEach(s => { s.hidden = !$$('.topic', s).some(a => !a.hidden); });
+  TOPICS.forEach(t => { const el = $('#topic-' + t.n); if (q) { if (!el.open) { el.open = true; el.dataset.auto = '1'; } } else if (el.dataset.auto) { el.open = false; delete el.dataset.auto; } });
   const filtering = !!q || examOnly;
   $('#rv-memory').hidden = filtering;
   $('#rv-quotes').hidden = filtering;
@@ -1990,6 +3132,7 @@ function jumpTo(id) {
   const el = id === 'memory' ? $('#rv-memory') : id === 'quotes' ? $('#rv-quotes') : $('#topic-' + id);
   if (!el) return;
   if (el.hidden) clearFilter();
+  if (el.tagName === 'DETAILS') el.open = true;
   el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -2013,19 +3156,24 @@ const fc = {
   known: new Set(store.get('known', []).filter(i => i < CARDS.length))
 };
 const cardIds = () => CARDS.map((_, i) => i);
+// Spaced review (Leitner boxes): "Got it" moves a card up a box; each box waits longer before the card is due again.
+const GAPS = [0, 1, 3, 7, 14, 30];
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+fc.srs = store.get('srs', {});
+const dueIds = () => cardIds().filter(i => fc.srs[i] && fc.srs[i][1] <= today());
+function srsMark(i, known) {
+  const b = known ? Math.min(((fc.srs[i] || [0])[0]) + 1, 5) : 0;
+  fc.srs[i] = [b, today() + GAPS[b]];
+  store.set('srs', fc.srs);
+}
 function fcIds(scope = fc.scope) {
+  if (scope === 'due') return dueIds();
   if (scope === 'learning') return cardIds().filter(i => !fc.known.has(i));
   return cardIds().filter(i => inScope(CARDS[i][0], scope));
 }
 function fcFillScope() {
   const topics = CARDS.map(c => c[0]);
-  $('#fc-scope').innerHTML =
-    opt('all', `All cards (${CARDS.length})`) +
-    opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`) +
-    opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`) +
-    opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`) +
-    opt('learning', `Still learning (${CARDS.length - fc.known.size})`) +
-    `<optgroup label="One topic">${TOPICS.filter(t => cardCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${cardCount[t.n]})`)).join('')}</optgroup>`;
+  $('#fc-scope').innerHTML = scopeOptions(topics, CARDS.length, cardCount, opt('due', `Due for review today (${dueIds().length})`) + opt('learning', `Still learning (${CARDS.length - fc.known.size})`));
   $('#fc-scope').value = fc.scope;
   if ($('#fc-scope').value !== fc.scope) { fc.scope = 'all'; $('#fc-scope').value = 'all'; }
 }
@@ -2042,8 +3190,8 @@ function fcRender() {
   ['#fc-prev', '#fc-next', '#fc-learning', '#fc-known'].forEach(s => { $(s).disabled = !showCard; });
   if (showCard) $('#fc-prev').disabled = fc.pos === 0;
   if (!n) {
-    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">Deck is empty</p><h2>${fc.scope === 'learning' ? 'Nothing left to learn here' : 'No cards in this deck'}</h2>
-      <p>${fc.scope === 'learning' ? 'Every card is marked “Got it”. Switch to a full deck to keep them fresh, or take a microtest.' : 'Pick another deck above.'}</p>
+    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">Deck is empty</p><h2>${fc.scope === 'due' ? 'Nothing due right now' : fc.scope === 'learning' ? 'Nothing left to learn here' : 'No cards in this deck'}</h2>
+      <p>${fc.scope === 'due' ? 'Cards you mark come back on a schedule: “Got it” waits 1, then 3, 7, 14 and 30 days; “Still learning” comes back today. Study a subject deck to add more.' : fc.scope === 'learning' ? 'Every card is marked “Got it”. Switch to a full deck to keep them fresh, or take a microtest.' : 'Pick another deck above.'}</p>
       <div class="row"><button class="btn primary" data-deck="all">Study all cards</button><button class="btn" data-start="micro">Take a microtest</button></div></div>`;
   } else if (fc.done) {
     const ids = fcIds(), k = ids.filter(i => fc.known.has(i)).length, l = ids.length - k;
@@ -2085,7 +3233,9 @@ function fcMark(known) {
   const i = fc.order[fc.pos];
   if (known) fc.known.add(i); else fc.known.delete(i);
   store.set('known', [...fc.known]);
-  if (fc.scope === 'learning' && known) {
+  srsMark(i, known);
+  renderToday();
+  if ((fc.scope === 'learning' || fc.scope === 'due') && known) {
     fc.order.splice(fc.pos, 1);
     if (fc.pos >= fc.order.length) fc.done = fc.order.length > 0;
     fc.flipped = false;
@@ -2151,12 +3301,7 @@ function qzSetup() {
     </div>
     <div class="setup-row">
       <label class="field"><span>Topics</span><select id="qz-scope">
-        ${opt('all', `All topics (${QUESTIONS.length})`)}
-        ${opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`)}
-        ${opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`)}
-        ${opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`)}
-        ${opt('missed', `Questions I’ve missed (${missedBank.size})`)}
-        <optgroup label="One topic">${TOPICS.filter(t => qCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${qCount[t.n]})`)).join('')}</optgroup>
+        ${scopeOptions(topics, QUESTIONS.length, qCount, opt('missed', `Questions I’ve missed (${missedBank.size})`) + (qz.scope.startsWith('ta') ? opt(qz.scope, `TA checklist item ${qz.scope.slice(2)} (${qzPool().length})`) : ''))}
       </select></label>
       ${qz.mode === 'test' ? `<div class="field"><span>Length</span><div class="lengths">
         ${lens.map(l => `<button class="chip" data-len="${l}" aria-pressed="${qz.len === l}">${l}</button>`).join('')}
@@ -2303,13 +3448,309 @@ function qzResults() {
   window.scrollTo(0, 0);
 }
 
+/* ---------- Today strip ---------- */
+function renderToday() {
+  const due = dueIds().length, ticked = CHECKLIST.filter(([n]) => cl.done.has(n)).length;
+  $('#today').innerHTML = `
+    <button class="today-step" data-today="due"><span class="today-n">1</span><span><b>Review</b><small>${due ? `${due} card${due === 1 ? '' : 's'} due today` : 'Flashcards by subject'}</small></span></button>
+    <button class="today-step" data-start="micro"><span class="today-n">2</span><span><b>Recall</b><small>5-question microtest</small></span></button>
+    <button class="today-step" data-tab="practice"><span class="today-n">3</span><span><b>Challenge</b><small>Order, blanks, true/false</small></span></button>
+    <button class="today-step" data-tab="checklist"><span class="today-n">✓</span><span><b>Checklist</b><small>${ticked} of ${CHECKLIST.length} ticked</small></span></button>`;
+}
+
+/* ---------- TA checklist ---------- */
+const cl = { done: new Set(store.get('taDone', [])), open: false, gaps: false };
+function renderChecklist() {
+  const rows = CHECKLIST.filter(([num, , , gap]) => (!cl.open || !cl.done.has(num)) && (!cl.gaps || gap));
+  $('#cl-list').innerHTML = rows.map(([num, label, list, gap]) => {
+    const nc = list.reduce((s, n) => s + (cardCount[n] || 0), 0), nq = list.reduce((s, n) => s + (qCount[n] || 0), 0);
+    const done = cl.done.has(num);
+    return `<li class="cl-row${done ? ' done' : ''}"><input type="checkbox" id="cl-${num}" data-cl="${num}" ${done ? 'checked' : ''}>
+      <span class="cl-n">${num}</span>
+      <div class="cl-body"><label class="cl-label" for="cl-${num}">${esc(label)}</label>
+        <div class="cl-links">${list.map(n => `<button class="chip" data-jump="${n}">№ ${pad(n)} ${esc(TOPIC[n].t)}</button>`).join('')}
+          ${gap ? '<span class="cl-gap">Needs class notes</span>' : ''}</div>
+        <div class="cl-links"><span class="cl-meta">${nc} cards · ${nq} questions</span>
+          ${nq ? `<button class="linkbtn" data-cl-quiz="${num}">Quiz this item</button>` : ''}</div></div></li>`;
+  }).join('') || '<li class="cl-row"><span></span><span></span><div class="cl-body">Nothing to show with these filters.</div></li>';
+  const k = CHECKLIST.filter(([num]) => cl.done.has(num)).length;
+  $('#cl-meter').style.width = (k / CHECKLIST.length * 100) + '%';
+  $('#cl-progress').textContent = `${k} of ${CHECKLIST.length} checklist items ticked`;
+  $('#cl-open').setAttribute('aria-pressed', cl.open);
+  $('#cl-gaps').setAttribute('aria-pressed', cl.gaps);
+  const gaps = CHECKLIST.filter(c => c[3]);
+  $('#cl-gap-box').innerHTML = `<h2>Still need a source (${gaps.length} items)</h2><ul>${gaps.map(([num, label, list]) =>
+    `<li><b>${num}. ${esc(label)}.</b> ${esc(list.map(n => TOPIC[n].gap).filter(Boolean)[0] || '')}</li>`).join('')}</ul>`;
+}
+
+/* ---------- Practice ---------- */
+const apState = {};
+const drill = {
+  set: store.get('drSet', 'core'), dir: store.get('drDir', 'mix'), only: false,
+  miss: new Set(store.get('drMiss', [])), right: 0, tries: 0, order: [], pos: 0, cur: null, shown: false
+};
+const norm = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[-–—/,.()’']/g, ' ')
+  .split(/\s+/).filter(w => w && !['the', 'a', 'an', 'of'].includes(w)).map(w => w.length > 3 ? w.replace(/s$/, '') : w).join(' ');
+function drillPool() {
+  let p = drill.set === 'core' ? ACRO : drill.set === 'extra' ? ACRO_X : ACRO.concat(ACRO_X);
+  if (drill.only) p = p.filter(a => drill.miss.has(a[0]));
+  return p;
+}
+function drillBuild() {
+  drill.order = shuffle(drillPool()); drill.pos = 0; drillNext(true);
+}
+function drillNext(first) {
+  if (!first) drill.pos++;
+  if (drill.pos >= drill.order.length) drill.order = shuffle(drillPool()), drill.pos = 0;
+  const a = drill.order[drill.pos];
+  drill.cur = a ? { a, dir: drill.dir === 'mix' ? (Math.random() < .5 ? 'am' : 'ma') : drill.dir } : null;
+  drill.shown = false;
+  renderDrill();
+}
+function drillCheck(reveal) {
+  if (!drill.cur || drill.shown) return;
+  const { a, dir } = drill.cur, input = $('#dr-in').value.trim();
+  if (!reveal && !input) return;
+  const accepts = dir === 'am' ? [a[1], ...(a[2] || [])] : [a[0]];
+  const ok = !reveal && accepts.some(x => norm(x) === norm(input));
+  drill.tries++; if (ok) { drill.right++; drill.miss.delete(a[0]); } else drill.miss.add(a[0]);
+  store.set('drMiss', [...drill.miss]);
+  drill.shown = { ok, reveal, input };
+  renderDrill();
+}
+function drillSelfGrade(ok) {
+  if (!drill.shown || drill.shown.ok) return;
+  const a = drill.cur.a;
+  if (ok) { drill.miss.delete(a[0]); drill.right++; } else drill.miss.add(a[0]);
+  store.set('drMiss', [...drill.miss]);
+  drillNext();
+}
+function renderDrill() {
+  const box = $('#dr-card');
+  if (!box) return;
+  const pool = drillPool();
+  if (!drill.cur) {
+    box.innerHTML = `<p class="drill-dir">Nothing to drill</p><p>${drill.only ? 'No missed terms in this set. Turn off “Only my misses”.' : 'Pick a set above.'}</p>`;
+  } else {
+    const { a, dir } = drill.cur, s = drill.shown;
+    const prompt = dir === 'am' ? a[0] : a[1];
+    box.innerHTML = `<span class="drill-dir">${dir === 'am' ? 'Acronym → meaning' : 'Meaning → acronym'}</span>
+      <span class="drill-prompt${prompt.length > 14 ? ' long' : ''}">${esc(prompt)}</span>
+      ${s ? `<div class="drill-res ${s.ok ? 'ok' : 'bad'}"><span class="big">${s.ok ? '✓ Correct' : s.reveal ? 'Answer' : '✕ Not quite'}: ${esc(a[0])} = ${esc(a[1])}</span>
+          ${s.input && !s.ok ? `<p>You typed “${esc(s.input)}”.</p>` : ''}${a[3] ? `<p>${esc(a[3])}</p>` : ''}
+          <div class="row" style="justify-content:center">${s.ok ? '<button class="btn primary" id="dr-next">Next →</button>'
+            : '<button class="btn" id="dr-miss">Still learning</button><button class="btn primary" id="dr-knew">I knew it (typo)</button>'}</div></div>`
+        : `<form class="drill-form" id="dr-form" autocomplete="off"><input class="search" id="dr-in" placeholder="${dir === 'am' ? 'Type the meaning…' : 'Type the acronym…'}" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn primary">Check</button></form>
+          <div><button class="linkbtn" id="dr-reveal">Show answer</button></div>`}`;
+    const inp = $('#dr-in'); if (inp && view === 'practice') inp.focus({ preventScroll: true });
+    const nx = $('#dr-next') || $('#dr-knew'); if (nx && view === 'practice') nx.focus({ preventScroll: true });
+  }
+  $('#dr-foot').innerHTML = `<span>${drill.right} right of ${drill.tries} tried · ${drill.miss.size} marked to review · card ${Math.min(drill.pos + 1, pool.length)}/${pool.length}</span><span><button class="linkbtn" id="dr-list-btn">${$('#dr-list').hidden ? 'Show the full list' : 'Hide the list'}</button></span>`;
+}
+
+/* Practice hub: one focused challenge at a time */
+const PANELS = [
+  ['order', 'Put it in order', 'Tap the steps in the right order: lists the exam asks you to recite.', () => SEQUENCES.length + ' lists'],
+  ['blank', 'Fill the blank', 'Quotes, numbers and key words from memory.', () => CLOZE.length + ' blanks'],
+  ['tf', 'True or false?', 'A fast round of 10 statements built from the quiz bank, with the reason after each.', () => '10 per round'],
+  ['problems', 'Worked problems', 'Wrench time, ABC, contribution margin, gaps, bottlenecks: try, then reveal.', () => PROBLEMS.length + ' problems'],
+  ['apply', 'Apply it', 'Process-map shapes, Incoterms, and internal vs external profiles for the BA essay.', () => APPLY.reduce((n, s) => n + s.items.length, 0) + ' situations'],
+  ['drill', 'Acronym drill', 'The 35 highlighted terms, either direction.', () => ACRO.length + ' terms'],
+  ['hooks', 'Memory hooks', 'Short pictures and phrases that make the lists stick.', () => HOOKS.length + ' hooks'],
+  ['logi', 'Thursday presentation', 'Two spiral-bound copies, résumé bullet and consulting fee.', () => 'checklist']
+];
+const pr = { panel: null };
+function renderPractice() {
+  $('#pr').innerHTML = `
+    <div class="sec-head"><p class="eyebrow">Practice</p><h1>Pick one challenge</h1>
+      <p class="lede">Each takes about five minutes. Pulling answers out of memory is what makes them stick, so guess before you peek.</p></div>
+    <div class="hub" id="pr-hub">${PANELS.map(([id, name, desc, meta]) => `<button class="tile" data-panel="${id}"><span class="tile-name">${esc(name)}</span><span class="tile-desc">${esc(desc)}</span><span class="mode-meta">${esc(meta())}</span></button>`).join('')}</div>
+    <div id="pr-panel" hidden></div>`;
+}
+function openPanel(id) {
+  pr.panel = id;
+  const P = PANELS.find(x => x[0] === id), host = $('#pr-panel');
+  $('#pr-hub').hidden = !!id; host.hidden = !id;
+  $$('#pr .sec-head')[0].hidden = !!id;
+  if (!id) { host.innerHTML = ''; return; }
+  const back = `<div class="panel-top"><button class="btn sm ghost" data-panel="">← All challenges</button><span class="pill">${esc(P[1])}</span></div>`;
+  let body = '';
+  if (id === 'problems') body = `${PROBLEMS.map(p => `<article class="prob" id="prob-${p.id}"><p class="q-topic"><span class="tag">№ ${pad(p.topic)}</span>${esc(TOPIC[p.topic].t)}</p>
+        <h3>${esc(p.title)}</h3><span class="src">${esc(p.src)}</span>
+        <p class="ask">${esc(p.q)}</p>
+        <button class="btn sm" data-sol="${p.id}" aria-expanded="false">Show the solution</button>
+        <div class="sol" id="sol-${p.id}" hidden><dl>
+          <dt>Setup</dt><dd>${esc(p.setup)}</dd><dt>Units</dt><dd>${esc(p.units)}</dd>
+          <dt>Calculation</dt><dd><ol>${p.calc.map(c => `<li>${esc(c)}</li>`).join('')}</ol></dd>
+          <dt>Answer</dt><dd class="final">${esc(p.ans)}</dd></dl></div></article>`).join('')}`;
+  if (id === 'apply') body = APPLY.map(set => {
+        const choices = [...new Set(set.items.map(i => i[1]))];
+        return `<article class="app" id="app-${set.id}"><p class="q-topic"><span class="tag">№ ${pad(set.topic)}</span>${esc(TOPIC[set.topic].t)}</p>
+          <h3>${esc(set.title)}</h3><p class="ap-why">${esc(set.intro)}</p>
+          ${set.items.map((it, i) => `<div class="ap-item"><p class="ap-q">${i + 1}. ${esc(it[0])}</p>
+            <div class="ap-opts" role="group">${choices.map(c => `<button class="chip" data-ap="${set.id}:${i}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+            <p class="ap-why" id="apw-${set.id}-${i}" hidden></p></div>`).join('')}
+          <p class="ap-score" id="aps-${set.id}"></p>
+          ${set.model ? `<div class="model"><p>${esc(set.model)}</p><p>${esc(set.frame)}</p></div>` : ''}
+          <div class="row" style="margin-top:10px"><button class="linkbtn" data-ap-reset="${set.id}">Reset this set</button></div></article>`;
+      }).join('');
+  if (id === 'drill') {
+    const sets = { core: `35 highlighted terms`, extra: `Acronym deck extras (${ACRO_X.length})`, all: `Both (${ACRO.length + ACRO_X.length})` };
+    body = `<p class="ap-why">Typed answers are checked against the acronym sheet’s wording; capitals, hyphens and plurals don’t matter.</p>
+      <div class="drill">
+        <div class="drill-top">
+          <label class="field"><span>Set</span><select id="dr-set">${Object.entries(sets).map(([v, l]) => opt(v, l)).join('')}</select></label>
+          <label class="field"><span>Direction</span><select id="dr-dir">${opt('mix', 'Mixed')}${opt('am', 'Acronym → meaning')}${opt('ma', 'Meaning → acronym')}</select></label>
+          <button class="chip" id="dr-only" aria-pressed="${drill.only}">Only my misses</button>
+        </div>
+        <div class="drill-card" id="dr-card"></div>
+        <div class="drill-foot" id="dr-foot"></div>
+        <div class="acro-table" id="dr-list" hidden></div>
+      </div>`;
+  }
+  if (id === 'hooks') body = `<p class="ap-why">Memory aids written for this site, not class wording. Read one, look away, and say the list it unlocks.</p>
+    <div class="hooks">${HOOKS.map(([n, h]) => `<article class="hook"><p class="q-topic"><span class="tag">№ ${pad(n)}</span>${esc(TOPIC[n].t)}</p><p class="hook-text">${esc(h)}</p><button class="linkbtn" data-jump="${n}">Open the topic</button></article>`).join('')}</div>`;
+  if (id === 'logi') body = `<div class="logi"><dl>${LOGISTICS.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
+  if (id === 'order' || id === 'blank' || id === 'tf') body = `<div class="game" id="game"></div>`;
+  host.innerHTML = back + body;
+  if (id === 'drill') { $('#dr-set').value = drill.set; $('#dr-dir').value = drill.dir; renderDrillList(); drillBuild(); }
+  if (id === 'order') seqStart(seq.pick);
+  if (id === 'blank') clzStart();
+  if (id === 'tf') tfStart();
+  window.scrollTo(0, 0);
+}
+
+/* Put it in order */
+const seq = { pick: null, cur: null, left: [], done: [], miss: 0, best: store.get('seqBest', {}) };
+function seqStart(id) {
+  const s = id ? SEQUENCES.find(x => x[0] === id) : SEQUENCES[Math.floor(Math.random() * SEQUENCES.length)];
+  seq.cur = s; seq.pick = s[0]; seq.done = []; seq.miss = 0;
+  seq.left = shuffle(s[3].map((t, i) => i));
+  seqRender();
+}
+function seqRender() {
+  const s = seq.cur, total = s[3].length, fin = seq.done.length === total;
+  $('#game').innerHTML = `
+    <div class="seq-pick">${SEQUENCES.map(x => `<button class="chip" data-seq="${x[0]}" aria-pressed="${x[0] === s[0]}">${esc(x[2])}${seq.best[x[0]] === 0 ? ' ✓' : ''}</button>`).join('')}</div>
+    <div class="qcard">
+      <p class="q-topic"><span class="tag">№ ${pad(s[1])}</span>${esc(TOPIC[s[1]].t)}</p>
+      <h2 class="q-text">${esc(s[2])}</h2>
+      <ol class="seq-done">${seq.done.map(i => `<li>${esc(s[3][i])}</li>`).join('')}${fin ? '' : `<li class="seq-next">Tap step ${seq.done.length + 1} of ${total}</li>`}</ol>
+      ${fin ? `<div class="feedback ${seq.miss ? '' : 'ok'}" role="status"><p class="fb-title">${seq.miss ? `Done, with ${seq.miss} slip${seq.miss === 1 ? '' : 's'}` : '✓ Perfect order'}</p>
+          <p class="fb-why"><b>Memory hook:</b> ${esc(s[4])}</p>
+          <div class="row"><button class="btn" data-seq="${s[0]}">Again</button><button class="btn primary" data-seq="">Next list →</button></div></div>`
+        : `<div class="seq-pool">${seq.left.map(i => `<button class="opt seq-opt" data-step="${i}"><span class="opt-text">${esc(s[3][i])}</span></button>`).join('')}</div>`}
+    </div>
+    <p class="hint">${seq.miss} slip${seq.miss === 1 ? '' : 's'} so far · say the whole list out loud once you finish</p>`;
+}
+function seqTap(i, el) {
+  const want = seq.done.length;
+  if (i === want || seq.cur[3][i] === seq.cur[3][want]) {
+    seq.done.push(want); seq.left = seq.left.filter(x => x !== want);
+    if (seq.done.length === seq.cur[3].length) { const b = seq.best[seq.cur[0]]; if (b == null || seq.miss < b) { seq.best[seq.cur[0]] = seq.miss; store.set('seqBest', seq.best); } }
+    seqRender();
+  } else {
+    seq.miss++;
+    el.classList.add('is-bad'); el.disabled = true;
+    setTimeout(() => { if (el.isConnected) { el.classList.remove('is-bad'); el.disabled = false; } }, 650);
+    $('#game .hint').textContent = `${seq.miss} slip${seq.miss === 1 ? '' : 's'} so far · that isn’t step ${want + 1} yet`;
+  }
+}
+
+/* Fill the blank */
+const clz = { order: [], pos: 0, right: 0, shown: null };
+function clzRender() {
+  if (clz.pos >= clz.order.length) {
+    $('#game').innerHTML = `<div class="qcard"><h2 class="q-text">${clz.right} of ${clz.order.length} from memory</h2><p class="fb-why">Blanks you missed come back first next time you start.</p><div class="row"><button class="btn primary" id="clz-again">Go again</button></div></div>`;
+    return;
+  }
+  const c = CLOZE[clz.order[clz.pos]], sh = clz.shown;
+  const [pre, post] = c[1].split('___');
+  $('#game').innerHTML = `<div class="qcard">
+    <p class="q-topic"><span class="tag">№ ${pad(c[0])}</span>${esc(TOPIC[c[0]].t)}<span class="qz-pos" style="margin-left:auto">${clz.pos + 1} / ${clz.order.length}</span></p>
+    <h2 class="q-text cloze">${esc(pre)}<span class="blank${sh ? (sh.ok ? ' ok' : ' bad') : ''}">${sh ? esc(c[2]) : '?'}</span>${esc(post || '')}</h2>
+    ${sh ? `<div class="feedback ${sh.ok ? 'ok' : 'bad'}" role="status"><p class="fb-title">${sh.ok ? '✓ Got it' : sh.reveal ? 'The answer' : `✕ You wrote “${esc(sh.input)}”`}</p>
+        <div class="fb-actions"><button class="btn primary" id="clz-next">Next →</button></div></div>`
+      : `<form class="drill-form" id="clz-form" autocomplete="off" style="margin:0"><input class="search" id="clz-in" placeholder="Fill the blank…" aria-label="Missing word" autocapitalize="off" spellcheck="false"><button class="btn primary">Check</button></form>
+        <p style="margin:10px 0 0"><button class="linkbtn" id="clz-reveal">Show answer</button></p>`}
+  </div><p class="hint">${clz.right} right so far</p>`;
+  const f = $('#clz-in') || $('#clz-next'); if (f) f.focus({ preventScroll: true });
+}
+function clzCheck(reveal) {
+  if (clz.shown) return;
+  const c = CLOZE[clz.order[clz.pos]], input = reveal ? '' : $('#clz-in').value.trim();
+  if (!reveal && !input) return;
+  const ok = !reveal && [c[2], ...(c[3] || [])].some(x => norm(x) === norm(input));
+  if (ok) clz.right++;
+  else { const miss = new Set(store.get('clzMiss', [])); miss.add(clz.order[clz.pos]); store.set('clzMiss', [...miss]); }
+  clz.shown = { ok, reveal, input };
+  clzRender();
+}
+function clzNext() { clz.pos++; clz.shown = null; clzRender(); }
+// Missed blanks come first next time.
+function clzStart() {
+  const miss = new Set(store.get('clzMiss', []));
+  const rest = shuffle(CLOZE.map((_, i) => i).filter(i => !miss.has(i)));
+  clz.order = shuffle([...miss].filter(i => i < CLOZE.length)).concat(rest); store.set('clzMiss', []);
+  clz.pos = 0; clz.right = 0; clz.shown = null; clzRender();
+}
+
+/* True or false speed round */
+const tf = { items: [], pos: 0, right: 0, ans: null };
+function tfStart() {
+  tf.items = shuffle(QUESTIONS).slice(0, 10).map(q => { const truth = Math.random() < .5; const o = truth ? q.opts[0] : q.opts[1 + Math.floor(Math.random() * 3)]; return { q, o, truth }; });
+  tf.pos = 0; tf.right = 0; tf.ans = null; tfRender();
+}
+function tfRender() {
+  if (tf.pos >= tf.items.length) {
+    $('#game').innerHTML = `<div class="qcard"><h2 class="q-text">${tf.right} / ${tf.items.length}</h2><p class="fb-why">${tf.right >= 9 ? 'Sharp.' : tf.right >= 7 ? 'Good. Another round mixes new statements.' : 'Another round will shuffle in new ones. Misses also go to the quiz’s “Questions I’ve missed” pool.'}</p><div class="row"><button class="btn primary" id="tf-again">New round</button></div></div>`;
+    return;
+  }
+  const it = tf.items[tf.pos], a = tf.ans, ok = q => q.opts.find(o => o.ok);
+  $('#game').innerHTML = `<div class="pips">${tf.items.map((x, i) => `<i class="pip ${i < tf.pos ? (x.res ? 'ok' : 'bad') : i === tf.pos ? 'cur' : ''}"></i>`).join('')}</div>
+   <div class="qcard">
+    <p class="q-topic"><span class="tag">№ ${pad(it.q.n)}</span>${esc(TOPIC[it.q.n].t)}</p>
+    <p class="tf-q">${esc(it.q.q)}</p>
+    <h2 class="q-text">“${esc(it.o.text)}”</h2>
+    ${a == null ? `<div class="tf-btns"><button class="btn lg" data-tf="1">True <kbd>T</kbd></button><button class="btn lg" data-tf="0">False <kbd>F</kbd></button></div>`
+      : `<div class="feedback ${it.res ? 'ok' : 'bad'}" role="status"><p class="fb-title">${it.res ? '✓ Right' : '✕ Not this time'}: it’s ${it.truth ? 'true' : 'false'}</p>
+          <p class="fb-why">${esc(it.o.why)}</p>${it.truth ? '' : `<div class="fb-block ok"><span class="fb-label">Correct answer</span><p class="fb-ans">${esc(ok(it.q).text)}</p></div>`}
+          <div class="fb-actions"><button class="btn primary" id="tf-next">Next →</button></div></div>`}
+  </div><p class="hint">T / F to answer · Enter for next</p>`;
+  const nb = $('#tf-next'); if (nb) nb.focus({ preventScroll: true });
+}
+function tfAnswer(v) {
+  const it = tf.items[tf.pos]; if (!it || tf.ans != null) return;
+  tf.ans = v; it.res = v === it.truth;
+  if (it.res) { tf.right++; } else { missedBank.add(it.q.id); store.set('missed', [...missedBank]); }
+  tfRender();
+}
+function tfNext() { if (tf.ans == null) return; tf.pos++; tf.ans = null; tfRender(); }
+
+function renderDrillList() {
+  const p = drill.set === 'core' ? ACRO : drill.set === 'extra' ? ACRO_X : ACRO.concat(ACRO_X);
+  $('#dr-list').innerHTML = p.map(a => `<div><b>${esc(a[0])}</b> ${esc(a[1])}${a[3] ? ' *' : ''}</div>`).join('') +
+    (p.some(a => a[3]) ? `<div style="border:0;color:var(--ink-3);font-size:12.5px">* ${esc(p.filter(a => a[3]).map(a => a[0] + ': ' + a[3]).join(' '))}</div>` : '');
+}
+function apPick(key, choice, el) {
+  const [id, i] = key.split(':'), set = APPLY.find(s => s.id === id), it = set.items[+i];
+  const st = apState[id] = apState[id] || {};
+  if (st[i] != null) return;
+  const ok = choice === it[1];
+  st[i] = ok;
+  $$(`[data-ap="${key}"]`).forEach(b => { b.disabled = true; if (b.dataset.c === it[1]) b.classList.add('is-ok'); else if (b === el) b.classList.add('is-bad'); });
+  const w = $(`#apw-${id}-${i}`); w.hidden = false; w.textContent = (ok ? '✓ ' : `✕ It’s ${it[1]}. `) + it[2];
+  const vals = Object.values(st);
+  $('#aps-' + id).textContent = `${vals.filter(Boolean).length} of ${vals.length} right so far (${set.items.length} total)`;
+}
+
 /* ---------- Events ---------- */
 let quitTimer = null, resetTimer = null;
 document.addEventListener('click', e => {
   const el = e.target.closest('button, [data-jump]');
   if (!el) return;
   const d = el.dataset;
-  if (d.tab) { go(d.tab); return; }
+  if (d.tab) { if (d.tab === 'practice' && pr.panel) openPanel(''); go(d.tab); return; }
   if (d.jump) {
     if (view !== 'review') { go('review', false); requestAnimationFrame(() => jumpTo(d.jump)); }
     else jumpTo(d.jump);
@@ -2323,7 +3764,35 @@ document.addEventListener('click', e => {
   if (d.mode) { qz.mode = d.mode; store.set('qzMode', qz.mode); qzSetup(); return; }
   if (d.len) { qz.len = d.len === 'all' ? 'all' : +d.len; store.set('qzLen', qz.len); qzSetup(); return; }
   if (d.k != null && el.classList.contains('opt')) { qzPick(+d.k); return; }
+  if (d.clQuiz) { const item = CHECKLIST.find(c => c[0] === +d.clQuiz); qz.mode = 'micro'; qz.scope = 'ta' + d.clQuiz; qz.taTopics = item[2]; qzStart(); return; }
+  if (d.pr) { const t = $('#' + d.pr); if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (d.today) { fc.shuffled = false; syncShuffle(); fcSetScope(dueIds().length ? 'due' : 'all'); go('flashcards'); return; }
+  if (d.panel != null) { openPanel(d.panel); return; }
+  if (d.seq != null) { seqStart(d.seq); return; }
+  if (d.step != null) { seqTap(+d.step, el); return; }
+  if (d.tf != null) { tfAnswer(d.tf === '1'); return; }
+  if (d.sol) { const s = $('#sol-' + d.sol), open = s.hidden; s.hidden = !open; el.setAttribute('aria-expanded', open); el.textContent = open ? 'Hide the solution' : 'Show the solution'; return; }
+  if (d.ap) { apPick(d.ap, d.c, el); return; }
+  if (d.apReset) { delete apState[d.apReset]; const a = $('#app-' + d.apReset); $$('[data-ap]', a).forEach(b => { b.disabled = false; b.classList.remove('is-ok', 'is-bad'); }); $$('.ap-why[id]', a).forEach(w => { w.hidden = true; }); $('#aps-' + d.apReset).textContent = ''; return; }
   switch (el.id) {
+    case 'rv-expand': { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.textContent = on ? 'Close all' : 'Open all'; $$('.topic').forEach(d => { d.open = on; delete d.dataset.auto; }); break; }
+    case 'cl-open': cl.open = !cl.open; renderChecklist(); break;
+    case 'cl-gaps': cl.gaps = !cl.gaps; renderChecklist(); break;
+    case 'cl-reset':
+      if (el.classList.contains('armed')) { cl.done.clear(); store.set('taDone', []); el.classList.remove('armed'); el.textContent = 'Clear ticks'; renderChecklist(); }
+      else { el.classList.add('armed'); el.textContent = 'Click again to clear all ticks'; setTimeout(() => { el.classList.remove('armed'); el.textContent = 'Clear ticks'; }, 3500); }
+      break;
+    case 'dr-reveal': drillCheck(true); break;
+    case 'clz-reveal': clzCheck(true); break;
+    case 'clz-next': clzNext(); break;
+    case 'clz-again': clzStart(); break;
+    case 'tf-next': tfNext(); break;
+    case 'tf-again': tfStart(); break;
+    case 'dr-next': drillNext(); break;
+    case 'dr-knew': drillSelfGrade(true); break;
+    case 'dr-miss': drillSelfGrade(false); break;
+    case 'dr-only': drill.only = !drill.only; el.setAttribute('aria-pressed', drill.only); drillBuild(); break;
+    case 'dr-list-btn': $('#dr-list').hidden = !$('#dr-list').hidden; renderDrill(); break;
     case 'rv-exam': el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); applyFilter(); break;
     case 'fc-card': fcFlip(); break;
     case 'fc-prev': fcMove(-1); break;
@@ -2362,9 +3831,16 @@ function syncShuffle() {
 document.addEventListener('change', e => {
   if (e.target.id === 'fc-scope') fcSetScope(e.target.value);
   if (e.target.id === 'qz-scope') { qz.scope = e.target.value; qzSetup(); }
+  if (e.target.dataset.cl) { const n = +e.target.dataset.cl; if (e.target.checked) cl.done.add(n); else cl.done.delete(n); store.set('taDone', [...cl.done]); renderChecklist(); renderToday(); }
+  if (e.target.id === 'dr-set') { drill.set = e.target.value; store.set('drSet', drill.set); renderDrillList(); drillBuild(); }
+  if (e.target.id === 'dr-dir') { drill.dir = e.target.value; store.set('drDir', drill.dir); drillBuild(); }
   if (e.target.id === 'rv-jump' && e.target.value) { jumpTo(e.target.value); e.target.value = ''; }
 });
 $('#rv-search').addEventListener('input', applyFilter);
+document.addEventListener('submit', e => {
+  if (e.target.id === 'dr-form') { e.preventDefault(); drillCheck(false); }
+  if (e.target.id === 'clz-form') { e.preventDefault(); clzCheck(false); }
+});
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -2377,6 +3853,10 @@ document.addEventListener('keydown', e => {
     else if (e.key === 'ArrowLeft') { e.preventDefault(); fcMove(-1); }
     else if (e.key === '1') fcMark(false);
     else if (e.key === '2') fcMark(true);
+  } else if (view === 'practice' && pr.panel === 'tf') {
+    const k = e.key.toLowerCase();
+    if (tf.ans == null && (k === 't' || k === 'f')) { e.preventDefault(); tfAnswer(k === 't'); }
+    else if (tf.ans != null && (e.key === 'Enter' || e.key === 'ArrowRight') && !(onButton && e.target.id === 'tf-next')) { e.preventDefault(); tfNext(); }
   } else if (view === 'quiz' && qz.screen === 'question') {
     const it = qz.items[qz.idx];
     if (it.pick == null) {
@@ -2393,6 +3873,9 @@ document.addEventListener('keydown', e => {
 /* ---------- Boot ---------- */
 renderReview();
 railSpy();
+renderChecklist();
+renderPractice();
+renderToday();
 fcFillScope();
 fcBuild();
 qzSetup();

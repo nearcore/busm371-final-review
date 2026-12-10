@@ -4,7 +4,7 @@ from pathlib import Path
 root = Path(__file__).parent
 src = root / "src"
 app = (src / "app.html").read_text()
-data = "\n".join((src / f).read_text() for f in ["topics.js", "cards.js", "q1.js", "q2.js"])
+data = "\n".join((src / f).read_text() for f in ["topics.js", "cards.js", "q1.js", "q2.js", "final.js", "q3.js"])
 body = app.replace("/*DATA*/", data)
 
 # The Artifact host wraps the page in its own skeleton; the website needs a full document.
@@ -17,7 +17,7 @@ site = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="BUSM 371-02 final review: 48 topics, 126 flashcards, and a 216-question quiz with microtests and full tests.">
+<meta name="description" content="BUSM 371-02 final review: 61 topics by subject, the 44-item checklist, 150 flashcards with spaced review, a 317-question quiz, worked problems and memory challenges.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='6' width='28' height='20' rx='4' fill='%23F4B400'/%3E%3Ccircle cx='9' cy='16' r='3' fill='%23121C27'/%3E%3C/svg%3E">
 {head.strip()}
 <style>

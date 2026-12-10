@@ -258,12 +258,161 @@ select{padding-right:8px;cursor:pointer}
 .miss{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:grid;gap:10px;min-width:0}
 .miss h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.3}
 @media (max-width:560px){.qcard{padding:18px 16px}.result-head{padding:20px 16px}}
+
+/* ---------- Final-review upgrade ---------- */
+.tabs{overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+@media (max-width:640px){.tab{padding:10px 4px;font-size:13px;gap:5px}}
+@media (max-width:430px){.tab .count{display:none}}
+.subj{margin-top:28px;scroll-margin-top:96px}
+.subj:first-child{margin-top:0}
+.subj-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 14px;margin:0 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.subj-head h2{margin:0;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:24px;letter-spacing:-.01em}
+.subj-head span{font-family:var(--f-mono);font-size:12px;color:var(--ink-3)}
+.ta{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 7px;border-radius:4px;border:1px solid var(--ink-3);color:var(--ink-2);white-space:nowrap}
+.note.mistake{background:var(--bad-soft)}
+.note.mistake .note-label{color:var(--bad)}
+.note.exam{background:var(--ok-soft)}
+.note.exam .note-label{color:var(--ok)}
+.note.gap{background:transparent;border:1.5px dashed var(--bad)}
+.note.gap .note-label{color:var(--bad)}
+.cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;margin:0 0 16px;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.cs>div{padding:12px 14px;min-width:0}
+.cs>div+div{border-left:1px solid var(--line);background:var(--surface-2)}
+@media (max-width:560px){.cs>div+div{border-left:0;border-top:1px solid var(--line)}}
+.cs p{margin:0}
+.p2{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+.p2 th{text-align:left;font-family:var(--f-mono);font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:6px 8px;border-bottom:1px solid var(--ink-3)}
+.p2 td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.p2 td:first-child{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);width:2.5em}
+.p2 td:nth-child(3){color:var(--ink-2)}
+@media (max-width:560px){.p2 td:nth-child(3),.p2 th:nth-child(3){display:none}}
+/* Checklist */
+.cl-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cl-list{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cl-row{display:grid;grid-template-columns:auto 34px minmax(0,1fr);gap:10px 12px;align-items:start;padding:12px 16px;border-top:1px solid var(--line)}
+.cl-row:first-child{border-top:0}
+.cl-row input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--ok);cursor:pointer}
+.cl-n{font-family:var(--f-mono);font-weight:600;font-size:13px;color:var(--ink-3);padding-top:2px;font-variant-numeric:tabular-nums}
+.cl-body{display:grid;gap:6px;min-width:0}
+.cl-label{font-weight:600;cursor:pointer}
+.cl-row.done .cl-label{color:var(--ink-3);text-decoration:line-through}
+.cl-links{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.cl-links .chip{padding:4px 9px;font-size:12px}
+.cl-meta{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.cl-gap{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--bad);border:1px dashed var(--bad);border-radius:999px;padding:2px 8px}
+.gaps{background:var(--surface);border:1.5px dashed var(--bad);border-radius:12px;padding:16px 18px}
+.gaps h2{margin:0 0 8px;font-family:var(--f-display);font-weight:800;font-size:19px}
+.gaps ul{margin:0;padding-left:20px;display:grid;gap:6px}
+/* Practice */
+.pr-nav{display:flex;flex-wrap:wrap;gap:8px}
+.pr-sec{display:grid;gap:14px;scroll-margin-top:96px}
+.pr-sec>h2{margin:18px 0 0;font-family:var(--f-display);font-stretch:116%;font-weight:850;font-size:26px;letter-spacing:-.015em}
+.pr-sec>p{margin:0;color:var(--ink-2)}
+.prob,.app,.drill,.logi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px 22px;min-width:0}
+.prob h3,.app h3{margin:0 0 4px;font-family:var(--f-display);font-weight:800;font-size:19px;line-height:1.25}
+.src{font-family:var(--f-mono);font-size:11.5px;color:var(--ink-3)}
+.prob .ask{margin:10px 0 12px;font-size:16px;font-weight:500}
+.sol{display:grid;gap:8px;margin-top:12px}
+.sol dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 14px;margin:0}
+.sol dt{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);padding-top:3px}
+.sol dd{margin:0}
+.sol ol{margin:0;padding-left:18px;font-family:var(--f-mono);font-size:13.5px;display:grid;gap:3px}
+.sol .final{font-weight:700;background:var(--ok-soft);border-radius:6px;padding:6px 10px}
+@media (max-width:560px){.sol dl{grid-template-columns:minmax(0,1fr);gap:2px}.sol dd{margin-bottom:8px}.prob,.app,.drill,.logi{padding:16px}}
+.ap-item{display:grid;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.ap-item:first-of-type{border-top:0}
+.ap-q{margin:0;font-weight:500}
+.ap-opts{display:flex;flex-wrap:wrap;gap:6px}
+.ap-opts .chip{padding:8px 12px}
+.ap-opts .chip.is-ok{background:var(--ok);border-color:var(--ok);color:var(--on-sem)}
+.ap-opts .chip.is-bad{background:var(--bad);border-color:var(--bad);color:var(--on-sem)}
+.ap-why{margin:0;font-size:14px;color:var(--ink-2)}
+.ap-score{font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2)}
+.model{margin:12px 0 0;padding:12px 14px;border-radius:8px;background:var(--surface-2)}
+.model p{margin:0 0 6px}.model p:last-child{margin:0}
+.drill-top{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+.drill-top .field{flex:1 1 200px}
+.drill-top select{width:100%}
+.drill-card{margin-top:16px;padding:26px 22px;border-radius:12px;background:var(--surface-2);display:grid;gap:14px;text-align:center}
+.drill-prompt{font-family:var(--f-display);font-stretch:110%;font-weight:850;font-size:clamp(28px,6vw,44px);line-height:1.1;letter-spacing:-.01em;overflow-wrap:anywhere}
+.drill-prompt.long{font-size:clamp(20px,3.6vw,28px);font-stretch:104%}
+.drill-dir{font-family:var(--f-mono);font-size:12px;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase}
+.drill-form{display:flex;gap:8px;max-width:520px;width:100%;margin:0 auto}
+.drill-form .search{flex:1}
+.drill-res{display:grid;gap:6px;justify-items:center}
+.drill-res .big{font-weight:700;font-size:18px}
+.drill-res.ok .big{color:var(--ok)}
+.drill-res.bad .big{color:var(--bad)}
+.drill-res p{margin:0;max-width:60ch;color:var(--ink-2)}
+.drill-foot{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;margin-top:12px;font-family:var(--f-mono);font-size:12.5px;color:var(--ink-2)}
+.acro-table{columns:2 260px;column-gap:24px;margin:14px 0 0;font-size:14px}
+.acro-table div{break-inside:avoid;padding:4px 0;border-bottom:1px solid var(--line)}
+.acro-table b{font-family:var(--f-mono);display:inline-block;min-width:4.2em}
+.logi dl{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px 16px;margin:0}
+.logi dt{font-weight:700}
+.logi dd{margin:0}
+@media (max-width:560px){.logi dl{grid-template-columns:minmax(0,1fr);gap:2px}.logi dd{margin-bottom:10px}}
+
+/* ---------- Lighter review + challenges ---------- */
+.topics{gap:8px}
+details.topic{padding:0;border-radius:10px}
+.topic-sum{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:13px 16px;cursor:pointer;list-style:none;border-radius:10px}
+.topic-sum::-webkit-details-marker{display:none}
+.topic-sum:hover{background:var(--surface-2)}
+.sum-title{display:block;font-family:var(--f-display);font-stretch:106%;font-weight:800;font-size:17px;line-height:1.25}
+.sum-m{display:block;color:var(--ink-2);font-size:14px;line-height:1.4;margin-top:2px}
+.sum-badges{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.sum-badges::after{content:"";width:9px;height:9px;margin-left:6px;border-right:2px solid var(--ink-3);border-bottom:2px solid var(--ink-3);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.topic[open] .sum-badges::after{transform:rotate(225deg) translateY(-2px)}
+.topic[open] .topic-sum{border-bottom:1px solid var(--line);border-radius:10px 10px 0 0}
+.topic[open] .sum-m{color:var(--ink);font-size:15.5px}
+.topic-body{padding:18px 20px 20px}
+@media (max-width:560px){.topic-sum{grid-template-columns:auto minmax(0,1fr);padding:12px;align-items:start}.sum-badges{grid-column:2;justify-content:flex-start}.topic-body{padding:14px 14px 16px}}
+.hook-line{margin:0 0 16px;padding:10px 14px;border-radius:8px;background:var(--mark-soft);font-weight:600;max-width:74ch}
+.hero h1{font-size:clamp(26px,3.6vw,38px)}
+.today{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;flex:1 1 100%}
+.today-step{appearance:none;display:flex;gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+.today-step:hover{border-color:var(--ink-3)}
+.today-step b{display:block;font-size:15px}
+.today-step small{display:block;color:var(--ink-2);font-size:13px}
+.today-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--mark);color:var(--mark-ink);font-family:var(--f-mono);font-weight:600;font-size:13px}
+@media (max-width:560px){.today{grid-template-columns:1fr 1fr;gap:8px}.today-step{padding:10px;gap:8px;align-items:flex-start}.today-n{width:24px;height:24px;font-size:12px}.today-step small{font-size:12px}}
+.hub{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.tile{appearance:none;display:grid;gap:6px;align-content:start;text-align:left;padding:18px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);cursor:pointer;min-height:128px}
+.tile:hover{border-color:var(--ink)}
+.tile-name{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:20px}
+.tile-desc{color:var(--ink-2);font-size:14px}
+.panel-top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+#pr-panel{display:grid;gap:14px}
+#pr-panel[hidden]{display:none}
+.game{display:grid;gap:14px}
+.seq-pick{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.seq-pick .chip{white-space:nowrap;flex:none}
+.seq-done{list-style:none;counter-reset:s;margin:0 0 16px;padding:0;display:grid;gap:6px}
+.seq-done li{counter-increment:s;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:8px;background:var(--ok-soft);font-weight:600}
+.seq-done li::before{content:counter(s);font-family:var(--f-mono);font-size:12px;width:22px;height:22px;display:grid;place-items:center;border-radius:5px;background:var(--ok);color:var(--on-sem)}
+.seq-done li.seq-next{background:transparent;border:1.5px dashed var(--line);color:var(--ink-3);font-weight:500}
+.seq-done li.seq-next::before{background:var(--line);color:var(--ink-2)}
+.seq-pool{display:grid;gap:8px}
+.seq-opt{grid-template-columns:minmax(0,1fr)}
+.cloze{line-height:1.5}
+.blank{display:inline-block;min-width:3.5ch;padding:0 6px;margin:0 2px;text-align:center;border-bottom:3px solid var(--mark);color:var(--ink-3)}
+.blank.ok{color:var(--ok);border-color:var(--ok)}
+.blank.bad{color:var(--bad);border-color:var(--bad)}
+.tf-q{margin:12px 0 0;color:var(--ink-2)}
+.tf-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hooks{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.hook{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:8px;align-content:start}
+.hook-text{margin:0;font-family:var(--f-display);font-weight:700;font-size:17px;line-height:1.35}
 </style>
 
 <header class="topbar"><div class="wrap">
   <div class="brand"><span class="code">BUSM 371</span><span>Study Kit</span></div>
   <nav class="tabs" aria-label="Sections">
     <button class="tab" data-tab="review">Review <span class="count" id="c-topics"></span></button>
+    <button class="tab" data-tab="checklist">Checklist <span class="count" id="c-check"></span></button>
+    <button class="tab" data-tab="practice">Practice <span class="count" id="c-prac"></span></button>
     <button class="tab" data-tab="flashcards">Flashcards <span class="count" id="c-cards"></span></button>
     <button class="tab" data-tab="quiz">Quiz <span class="count" id="c-qs"></span></button>
   </nav>
@@ -274,14 +423,11 @@ select{padding-right:8px;cursor:pointer}
     <div class="hero">
       <div>
         <p class="eyebrow">BUSM 371-02 · Final review</p>
-        <h1>The whole review sheet, in your professor’s order</h1>
-        <p class="lede">Topics 1–34 follow the original review list (No. 35 was left blank). Topics 36–49 come from the other slides, readings and class discussions. Yellow dots and <span class="flag">On the test</span> mark what was called out in class.</p>
+        <h1>One topic at a time</h1>
+        <p class="lede">Tap a topic to open it. <span class="ta">TA 4</span> = item 4 on the TA checklist · <i class="dot" style="display:inline-block"></i> = called out for the test.</p>
         <ul class="stats" id="rv-stats"></ul>
       </div>
-      <div class="hero-actions">
-        <button class="btn primary" data-start="micro">Start a microtest</button>
-        <button class="btn" data-tab="flashcards">Study flashcards</button>
-      </div>
+      <div class="today" id="today"></div>
     </div>
     <div class="review-grid">
       <aside class="rail" aria-label="Topic index"><nav id="rv-index"></nav></aside>
@@ -289,6 +435,7 @@ select{padding-right:8px;cursor:pointer}
         <div class="rv-tools">
           <input class="search" id="rv-search" type="search" placeholder="Search topics, terms, quotes…" aria-label="Search topics">
           <button class="chip" id="rv-exam" aria-pressed="false">On the test only</button>
+          <button class="chip" id="rv-expand" aria-pressed="false">Open all</button>
           <label class="jump"><select id="rv-jump" aria-label="Jump to topic"></select></label>
         </div>
         <p class="rv-status" id="rv-status" hidden></p>
@@ -306,6 +453,24 @@ select{padding-right:8px;cursor:pointer}
         </section>
       </div>
     </div>
+  </section>
+
+  <section id="view-checklist" aria-label="TA checklist" hidden>
+    <div class="col">
+      <div class="sec-head">
+        <p class="eyebrow">TA · Last Final Review</p>
+        <h1>The 44-item checklist</h1>
+        <p class="lede">Same numbering as the handout. Each item links to its study topics and shows how many flashcards and quiz questions cover it. Tick items off as you master them; your ticks stay on this device.</p>
+      </div>
+      <div class="fc-progress"><div class="meter"><span id="cl-meter"></span></div><p id="cl-progress"></p><button class="linkbtn" id="cl-reset">Clear ticks</button></div>
+      <div class="cl-tools"><button class="chip" id="cl-open" aria-pressed="false">Unticked only</button><button class="chip" id="cl-gaps" aria-pressed="false">Needs class notes</button></div>
+      <ol class="cl-list" id="cl-list"></ol>
+      <div class="gaps" id="cl-gap-box"></div>
+    </div>
+  </section>
+
+  <section id="view-practice" aria-label="Practice" hidden>
+    <div class="col" id="pr"></div>
   </section>
 
   <section id="view-flashcards" aria-label="Flashcards" hidden>
@@ -332,7 +497,7 @@ select{padding-right:8px;cursor:pointer}
         <p id="fc-progress-text"></p>
         <button class="linkbtn" id="fc-reset">Reset marks</button>
       </div>
-      <p class="hint">Space flips · ← → move · 1 still learning · 2 got it</p>
+      <p class="hint">Space flips · ← → move · 1 still learning · 2 got it · “Got it” brings a card back after 1, 3, 7, 14, then 30 days</p>
     </div>
   </section>
 
@@ -359,7 +524,11 @@ const store = {
 };
 
 const TOPIC = {};
-TOPICS.forEach(t => { TOPIC[t.n] = t; });
+TOPICS.forEach(t => { TOPIC[t.n] = Object.assign(t, NOTES[t.n] || {}); });
+const SUBJ_OF = {}, TA_OF = {};
+SUBJECTS.forEach(([id, , list]) => list.forEach(n => { SUBJ_OF[n] = id; }));
+CHECKLIST.forEach(([num, , list]) => list.forEach(n => { (TA_OF[n] = TA_OF[n] || []).push(num); }));
+const GROUP_LABEL = { core: 'Original review, 1–34', extra: 'Additional slides, 36–49', final: 'Added from the final review, 50–62' };
 const QUESTIONS = QS.map((r, i) => ({
   id: i, n: r[0], q: r[1],
   opts: [0, 1, 2, 3].map(k => ({ text: r[2 + k * 2], why: r[3 + k * 2], ok: k === 0 }))
@@ -373,19 +542,31 @@ function inScope(n, scope) {
   if (scope === 'all') return true;
   if (scope === 'core') return TOPIC[n].g === 'core';
   if (scope === 'extra') return TOPIC[n].g === 'extra';
+  if (scope === 'final') return TOPIC[n].g === 'final';
+  if (scope.startsWith('s:')) return SUBJ_OF[n] === scope.slice(2);
   if (scope === 'exam') return !!TOPIC[n].r;
+  if (scope.startsWith('ta')) return (qz.taTopics || []).includes(n);
   if (scope[0] === 't') return n === +scope.slice(1);
   return false;
 }
 const opt = (v, label) => `<option value="${v}">${esc(label)}</option>`;
 const countIn = (list, scope) => list.filter(n => inScope(n, scope)).length;
+// Shared deck/quiz scope menu: all, flagged, by subject, by source group, one topic.
+function scopeOptions(topics, total, countOf, extra = '') {
+  return opt('all', `All (${total})`) + opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`) + extra +
+    `<optgroup label="By subject">${SUBJECTS.map(([id, name]) => opt('s:' + id, `${name} (${countIn(topics, 's:' + id)})`)).join('')}</optgroup>` +
+    `<optgroup label="By source">${['core', 'extra', 'final'].map(g => opt(g, `${GROUP_LABEL[g]} (${countIn(topics, g)})`)).join('')}</optgroup>` +
+    `<optgroup label="One topic">${TOPICS.filter(t => countOf[t.n]).sort((a, b) => a.n - b.n).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${countOf[t.n]})`)).join('')}</optgroup>`;
+}
 
 $('#c-topics').textContent = TOPICS.length;
 $('#c-cards').textContent = CARDS.length;
 $('#c-qs').textContent = QUESTIONS.length;
+$('#c-check').textContent = CHECKLIST.length;
+$('#c-prac').textContent = PROBLEMS.length;
 
 /* ---------- Views ---------- */
-const VIEWS = ['review', 'flashcards', 'quiz'];
+const VIEWS = ['review', 'checklist', 'practice', 'flashcards', 'quiz'];
 let view = 'review';
 function go(v, scroll = true) {
   if (!VIEWS.includes(v)) v = 'review';
@@ -408,50 +589,61 @@ const SHAPES = `<div class="shapes">
   <figure><svg viewBox="0 0 64 38" aria-hidden="true"><path class="line" d="M6 19 H54"/><path class="line" d="M46 11 L56 19 L46 27"/></svg><figcaption>Arrow<b>Flow</b></figcaption></figure>
 </div>`;
 
+const HOOK_OF = {};
+HOOKS.forEach(([n, h]) => { HOOK_OF[n] = h; });
 function topicHTML(t) {
   const nc = cardCount[t.n] || 0, nq = qCount[t.n] || 0;
   const list = t.p ? `<ul class="points${t.ordered ? ' steps' : ''}">${t.p.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
-  return `<article class="topic" id="topic-${t.n}" data-n="${t.n}">
-    <header class="topic-head"><span class="tag">№ ${pad(t.n)}</span><h2>${esc(t.t)}</h2>${t.r ? '<span class="flag">On the test</span>' : ''}</header>
-    <p class="meaning">${esc(t.m)}</p>
+  const p2 = t.p2 ? `<table class="p2"><thead><tr><th>#</th><th>${esc(t.p2h[0])}</th><th>${esc(t.p2h[1])}</th></tr></thead><tbody>${t.p2.map((r, i) => `<tr><td>${i < 11 ? i + 1 : '+1'}</td><td>${esc(r[0])}</td><td>${esc(r[1])}</td></tr>`).join('')}</tbody></table>` : '';
+  const cs = t.cs ? `<div class="cs"><div><span class="note-label">Class answer</span><p>${esc(t.cs[0])}</p></div><div><span class="note-label">Standard usage</span><p>${esc(t.cs[1])}</p></div></div>` : '';
+  const ta = (TA_OF[t.n] || []).map(x => `<span class="ta" title="TA checklist item ${x}">TA ${x}</span>`).join('');
+  return `<details class="topic" id="topic-${t.n}" data-n="${t.n}">
+    <summary class="topic-sum"><span class="tag">№ ${pad(t.n)}</span>
+      <span class="sum-main"><span class="sum-title">${esc(t.t)}</span><span class="sum-m">${esc(t.m)}</span></span>
+      <span class="sum-badges">${t.gap ? '<span class="cl-gap">Notes needed</span>' : ''}${t.r ? '<i class="dot" title="On the test"></i>' : ''}${ta}</span></summary>
+    <div class="topic-body">
     ${t.f ? `<div class="formula">${esc(t.f).replace(/\n/g, '<br>')}</div>` : ''}
+    ${HOOK_OF[t.n] ? `<p class="hook-line"><span class="note-label">Memory hook</span>${esc(HOOK_OF[t.n])}</p>` : ''}
     ${t.shapes ? SHAPES : ''}
+    ${p2}
     ${list}
     ${t.q ? `<blockquote class="quote">“${esc(t.q)}”</blockquote>` : ''}
+    ${cs}
     <div class="notes">
       <div class="note"><span class="note-label">Example</span><p>${esc(t.ex)}</p></div>
-      ${t.r ? `<div class="note reminder"><span class="note-label">Exam reminder</span><p>${esc(t.r)}</p></div>` : ''}
+      ${t.mk ? `<div class="note mistake"><span class="note-label">Common mistake</span><p>${esc(t.mk)}</p></div>` : ''}
+      ${t.xq ? `<div class="note exam"><span class="note-label">Likely exam question</span><p>${esc(t.xq)}</p></div>` : ''}
+      ${t.r ? `<div class="note reminder"><span class="note-label">On the test</span><p>${esc(t.r)}</p></div>` : ''}
+      ${t.gap ? `<div class="note gap"><span class="note-label">Source gap · bring your class notes</span><p>${esc(t.gap)}</p></div>` : ''}
     </div>
     <div class="topic-actions">
       ${nc ? `<button class="btn sm" data-cards="${t.n}">Flashcards (${nc})</button>` : ''}
       ${nq ? `<button class="btn sm" data-quiz-topic="${t.n}">Microtest this topic (${Math.min(5, nq)} of ${nq})</button>` : ''}
-    </div>
-  </article>`;
+    </div></div>
+  </details>`;
 }
 
 function renderReview() {
   $('#rv-stats').innerHTML = [
-    [TOPICS.length, 'topics'], [examTopics.length, 'flagged for the test'], [CARDS.length, 'flashcards'], [QUESTIONS.length, 'quiz questions']
+    [TOPICS.length, 'topics'], [SUBJECTS.length, 'subjects'], [QUESTIONS.length, 'quiz questions']
   ].map(([v, l]) => `<li><b>${v}</b> ${l}</li>`).join('');
-  $('#rv-topics').innerHTML = TOPICS.map(topicHTML).join('');
-  const core = TOPICS.filter(t => t.g === 'core'), extra = TOPICS.filter(t => t.g === 'extra');
+  $('#rv-topics').innerHTML = SUBJECTS.map(([id, name, list]) =>
+    `<section class="subj" id="subj-${id}" data-subj="${id}"><header class="subj-head"><h2>${esc(name)}</h2><span>${list.length} topics</span></header><div class="topics">${list.map(n => topicHTML(TOPIC[n])).join('')}</div></section>`).join('');
   const link = t => `<li><button class="rail-link" data-jump="${t.n}"><span class="rail-n">${pad(t.n)}</span><span>${esc(t.t)}</span>${t.r ? '<i class="dot" title="On the test"></i>' : ''}</button></li>`;
   $('#rv-index').innerHTML =
-    `<p class="rail-group">Original review · 1–34</p><ol class="rail-list">${core.map(link).join('')}</ol>` +
-    `<p class="rail-group">Additional topics · 36–49</p><ol class="rail-list">${extra.map(link).join('')}</ol>` +
+    SUBJECTS.map(([, name, list]) => `<p class="rail-group">${esc(name)}</p><ol class="rail-list">${list.map(n => link(TOPIC[n])).join('')}</ol>`).join('') +
     `<p class="rail-group">Cheat sheets</p><ol class="rail-list">
       <li><button class="rail-link" data-jump="memory"><span class="rail-n">✦</span><span>Fast memory sheet</span></button></li>
       <li><button class="rail-link" data-jump="quotes"><span class="rail-n">“</span><span>Quote wall</span></button></li></ol>`;
   $('#rv-jump').innerHTML = opt('', 'Jump to a topic…') +
-    `<optgroup label="Original review · 1–34">${core.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
-    `<optgroup label="Additional topics · 36–49">${extra.map(t => opt(t.n, `${pad(t.n)} · ${t.t}`)).join('')}</optgroup>` +
+    SUBJECTS.map(([, name, list]) => `<optgroup label="${esc(name)}">${list.map(n => opt(n, `${pad(n)} · ${TOPIC[n].t}`)).join('')}</optgroup>`).join('') +
     `<optgroup label="Cheat sheets">${opt('memory', 'Fast memory sheet')}${opt('quotes', 'Quote wall')}</optgroup>`;
   $('#rv-memory-list').innerHTML = MEMORY.map(([k, v]) => `<div class="memory-row"><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('#rv-quote-list').innerHTML = QUOTES.map(([cat, q, who]) => `<figure class="qcell"><span class="eyebrow">${esc(cat)}</span><p>“${esc(q)}”</p><cite>${esc(who)}</cite></figure>`).join('');
 }
 
 function topicText(t) {
-  return [t.t, t.m, t.f, t.q, t.ex, t.r, ...(t.p || [])].filter(Boolean).join(' ').toLowerCase();
+  return [t.t, t.m, t.f, t.q, t.ex, t.r, t.mk, t.xq, t.gap, ...(t.cs || []), ...(t.p || []), ...(t.p2 || []).flat(), ...(TA_OF[t.n] || []).map(x => 'ta ' + x)].filter(Boolean).join(' ').toLowerCase();
 }
 function applyFilter() {
   const q = $('#rv-search').value.trim().toLowerCase();
@@ -464,6 +656,8 @@ function applyFilter() {
     if (l) l.parentElement.hidden = !vis;
     if (vis) shown++;
   });
+  $$('.subj').forEach(s => { s.hidden = !$$('.topic', s).some(a => !a.hidden); });
+  TOPICS.forEach(t => { const el = $('#topic-' + t.n); if (q) { if (!el.open) { el.open = true; el.dataset.auto = '1'; } } else if (el.dataset.auto) { el.open = false; delete el.dataset.auto; } });
   const filtering = !!q || examOnly;
   $('#rv-memory').hidden = filtering;
   $('#rv-quotes').hidden = filtering;
@@ -481,6 +675,7 @@ function jumpTo(id) {
   const el = id === 'memory' ? $('#rv-memory') : id === 'quotes' ? $('#rv-quotes') : $('#topic-' + id);
   if (!el) return;
   if (el.hidden) clearFilter();
+  if (el.tagName === 'DETAILS') el.open = true;
   el.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
 }
 
@@ -504,19 +699,24 @@ const fc = {
   known: new Set(store.get('known', []).filter(i => i < CARDS.length))
 };
 const cardIds = () => CARDS.map((_, i) => i);
+// Spaced review (Leitner boxes): "Got it" moves a card up a box; each box waits longer before the card is due again.
+const GAPS = [0, 1, 3, 7, 14, 30];
+const today = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);
+fc.srs = store.get('srs', {});
+const dueIds = () => cardIds().filter(i => fc.srs[i] && fc.srs[i][1] <= today());
+function srsMark(i, known) {
+  const b = known ? Math.min(((fc.srs[i] || [0])[0]) + 1, 5) : 0;
+  fc.srs[i] = [b, today() + GAPS[b]];
+  store.set('srs', fc.srs);
+}
 function fcIds(scope = fc.scope) {
+  if (scope === 'due') return dueIds();
   if (scope === 'learning') return cardIds().filter(i => !fc.known.has(i));
   return cardIds().filter(i => inScope(CARDS[i][0], scope));
 }
 function fcFillScope() {
   const topics = CARDS.map(c => c[0]);
-  $('#fc-scope').innerHTML =
-    opt('all', `All cards (${CARDS.length})`) +
-    opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`) +
-    opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`) +
-    opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`) +
-    opt('learning', `Still learning (${CARDS.length - fc.known.size})`) +
-    `<optgroup label="One topic">${TOPICS.filter(t => cardCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${cardCount[t.n]})`)).join('')}</optgroup>`;
+  $('#fc-scope').innerHTML = scopeOptions(topics, CARDS.length, cardCount, opt('due', `Due for review today (${dueIds().length})`) + opt('learning', `Still learning (${CARDS.length - fc.known.size})`));
   $('#fc-scope').value = fc.scope;
   if ($('#fc-scope').value !== fc.scope) { fc.scope = 'all'; $('#fc-scope').value = 'all'; }
 }
@@ -533,8 +733,8 @@ function fcRender() {
   ['#fc-prev', '#fc-next', '#fc-learning', '#fc-known'].forEach(s => { $(s).disabled = !showCard; });
   if (showCard) $('#fc-prev').disabled = fc.pos === 0;
   if (!n) {
-    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">Deck is empty</p><h2>${fc.scope === 'learning' ? 'Nothing left to learn here' : 'No cards in this deck'}</h2>
-      <p>${fc.scope === 'learning' ? 'Every card is marked “Got it”. Switch to a full deck to keep them fresh, or take a microtest.' : 'Pick another deck above.'}</p>
+    stage.innerHTML = `<div class="fc-done"><p class="eyebrow">Deck is empty</p><h2>${fc.scope === 'due' ? 'Nothing due right now' : fc.scope === 'learning' ? 'Nothing left to learn here' : 'No cards in this deck'}</h2>
+      <p>${fc.scope === 'due' ? 'Cards you mark come back on a schedule: “Got it” waits 1, then 3, 7, 14 and 30 days; “Still learning” comes back today. Study a subject deck to add more.' : fc.scope === 'learning' ? 'Every card is marked “Got it”. Switch to a full deck to keep them fresh, or take a microtest.' : 'Pick another deck above.'}</p>
       <div class="row"><button class="btn primary" data-deck="all">Study all cards</button><button class="btn" data-start="micro">Take a microtest</button></div></div>`;
   } else if (fc.done) {
     const ids = fcIds(), k = ids.filter(i => fc.known.has(i)).length, l = ids.length - k;
@@ -576,7 +776,9 @@ function fcMark(known) {
   const i = fc.order[fc.pos];
   if (known) fc.known.add(i); else fc.known.delete(i);
   store.set('known', [...fc.known]);
-  if (fc.scope === 'learning' && known) {
+  srsMark(i, known);
+  renderToday();
+  if ((fc.scope === 'learning' || fc.scope === 'due') && known) {
     fc.order.splice(fc.pos, 1);
     if (fc.pos >= fc.order.length) fc.done = fc.order.length > 0;
     fc.flipped = false;
@@ -642,12 +844,7 @@ function qzSetup() {
     </div>
     <div class="setup-row">
       <label class="field"><span>Topics</span><select id="qz-scope">
-        ${opt('all', `All topics (${QUESTIONS.length})`)}
-        ${opt('core', `Original review, 1–34 (${countIn(topics, 'core')})`)}
-        ${opt('extra', `Additional topics, 36–49 (${countIn(topics, 'extra')})`)}
-        ${opt('exam', `Flagged “on the test” (${countIn(topics, 'exam')})`)}
-        ${opt('missed', `Questions I’ve missed (${missedBank.size})`)}
-        <optgroup label="One topic">${TOPICS.filter(t => qCount[t.n]).map(t => opt('t' + t.n, `${pad(t.n)} · ${t.t} (${qCount[t.n]})`)).join('')}</optgroup>
+        ${scopeOptions(topics, QUESTIONS.length, qCount, opt('missed', `Questions I’ve missed (${missedBank.size})`) + (qz.scope.startsWith('ta') ? opt(qz.scope, `TA checklist item ${qz.scope.slice(2)} (${qzPool().length})`) : ''))}
       </select></label>
       ${qz.mode === 'test' ? `<div class="field"><span>Length</span><div class="lengths">
         ${lens.map(l => `<button class="chip" data-len="${l}" aria-pressed="${qz.len === l}">${l}</button>`).join('')}
@@ -794,13 +991,309 @@ function qzResults() {
   window.scrollTo(0, 0);
 }
 
+/* ---------- Today strip ---------- */
+function renderToday() {
+  const due = dueIds().length, ticked = CHECKLIST.filter(([n]) => cl.done.has(n)).length;
+  $('#today').innerHTML = `
+    <button class="today-step" data-today="due"><span class="today-n">1</span><span><b>Review</b><small>${due ? `${due} card${due === 1 ? '' : 's'} due today` : 'Flashcards by subject'}</small></span></button>
+    <button class="today-step" data-start="micro"><span class="today-n">2</span><span><b>Recall</b><small>5-question microtest</small></span></button>
+    <button class="today-step" data-tab="practice"><span class="today-n">3</span><span><b>Challenge</b><small>Order, blanks, true/false</small></span></button>
+    <button class="today-step" data-tab="checklist"><span class="today-n">✓</span><span><b>Checklist</b><small>${ticked} of ${CHECKLIST.length} ticked</small></span></button>`;
+}
+
+/* ---------- TA checklist ---------- */
+const cl = { done: new Set(store.get('taDone', [])), open: false, gaps: false };
+function renderChecklist() {
+  const rows = CHECKLIST.filter(([num, , , gap]) => (!cl.open || !cl.done.has(num)) && (!cl.gaps || gap));
+  $('#cl-list').innerHTML = rows.map(([num, label, list, gap]) => {
+    const nc = list.reduce((s, n) => s + (cardCount[n] || 0), 0), nq = list.reduce((s, n) => s + (qCount[n] || 0), 0);
+    const done = cl.done.has(num);
+    return `<li class="cl-row${done ? ' done' : ''}"><input type="checkbox" id="cl-${num}" data-cl="${num}" ${done ? 'checked' : ''}>
+      <span class="cl-n">${num}</span>
+      <div class="cl-body"><label class="cl-label" for="cl-${num}">${esc(label)}</label>
+        <div class="cl-links">${list.map(n => `<button class="chip" data-jump="${n}">№ ${pad(n)} ${esc(TOPIC[n].t)}</button>`).join('')}
+          ${gap ? '<span class="cl-gap">Needs class notes</span>' : ''}</div>
+        <div class="cl-links"><span class="cl-meta">${nc} cards · ${nq} questions</span>
+          ${nq ? `<button class="linkbtn" data-cl-quiz="${num}">Quiz this item</button>` : ''}</div></div></li>`;
+  }).join('') || '<li class="cl-row"><span></span><span></span><div class="cl-body">Nothing to show with these filters.</div></li>';
+  const k = CHECKLIST.filter(([num]) => cl.done.has(num)).length;
+  $('#cl-meter').style.width = (k / CHECKLIST.length * 100) + '%';
+  $('#cl-progress').textContent = `${k} of ${CHECKLIST.length} checklist items ticked`;
+  $('#cl-open').setAttribute('aria-pressed', cl.open);
+  $('#cl-gaps').setAttribute('aria-pressed', cl.gaps);
+  const gaps = CHECKLIST.filter(c => c[3]);
+  $('#cl-gap-box').innerHTML = `<h2>Still need a source (${gaps.length} items)</h2><ul>${gaps.map(([num, label, list]) =>
+    `<li><b>${num}. ${esc(label)}.</b> ${esc(list.map(n => TOPIC[n].gap).filter(Boolean)[0] || '')}</li>`).join('')}</ul>`;
+}
+
+/* ---------- Practice ---------- */
+const apState = {};
+const drill = {
+  set: store.get('drSet', 'core'), dir: store.get('drDir', 'mix'), only: false,
+  miss: new Set(store.get('drMiss', [])), right: 0, tries: 0, order: [], pos: 0, cur: null, shown: false
+};
+const norm = s => String(s).toLowerCase().replace(/&/g, ' and ').replace(/[-–—/,.()’']/g, ' ')
+  .split(/\s+/).filter(w => w && !['the', 'a', 'an', 'of'].includes(w)).map(w => w.length > 3 ? w.replace(/s$/, '') : w).join(' ');
+function drillPool() {
+  let p = drill.set === 'core' ? ACRO : drill.set === 'extra' ? ACRO_X : ACRO.concat(ACRO_X);
+  if (drill.only) p = p.filter(a => drill.miss.has(a[0]));
+  return p;
+}
+function drillBuild() {
+  drill.order = shuffle(drillPool()); drill.pos = 0; drillNext(true);
+}
+function drillNext(first) {
+  if (!first) drill.pos++;
+  if (drill.pos >= drill.order.length) drill.order = shuffle(drillPool()), drill.pos = 0;
+  const a = drill.order[drill.pos];
+  drill.cur = a ? { a, dir: drill.dir === 'mix' ? (Math.random() < .5 ? 'am' : 'ma') : drill.dir } : null;
+  drill.shown = false;
+  renderDrill();
+}
+function drillCheck(reveal) {
+  if (!drill.cur || drill.shown) return;
+  const { a, dir } = drill.cur, input = $('#dr-in').value.trim();
+  if (!reveal && !input) return;
+  const accepts = dir === 'am' ? [a[1], ...(a[2] || [])] : [a[0]];
+  const ok = !reveal && accepts.some(x => norm(x) === norm(input));
+  drill.tries++; if (ok) { drill.right++; drill.miss.delete(a[0]); } else drill.miss.add(a[0]);
+  store.set('drMiss', [...drill.miss]);
+  drill.shown = { ok, reveal, input };
+  renderDrill();
+}
+function drillSelfGrade(ok) {
+  if (!drill.shown || drill.shown.ok) return;
+  const a = drill.cur.a;
+  if (ok) { drill.miss.delete(a[0]); drill.right++; } else drill.miss.add(a[0]);
+  store.set('drMiss', [...drill.miss]);
+  drillNext();
+}
+function renderDrill() {
+  const box = $('#dr-card');
+  if (!box) return;
+  const pool = drillPool();
+  if (!drill.cur) {
+    box.innerHTML = `<p class="drill-dir">Nothing to drill</p><p>${drill.only ? 'No missed terms in this set. Turn off “Only my misses”.' : 'Pick a set above.'}</p>`;
+  } else {
+    const { a, dir } = drill.cur, s = drill.shown;
+    const prompt = dir === 'am' ? a[0] : a[1];
+    box.innerHTML = `<span class="drill-dir">${dir === 'am' ? 'Acronym → meaning' : 'Meaning → acronym'}</span>
+      <span class="drill-prompt${prompt.length > 14 ? ' long' : ''}">${esc(prompt)}</span>
+      ${s ? `<div class="drill-res ${s.ok ? 'ok' : 'bad'}"><span class="big">${s.ok ? '✓ Correct' : s.reveal ? 'Answer' : '✕ Not quite'}: ${esc(a[0])} = ${esc(a[1])}</span>
+          ${s.input && !s.ok ? `<p>You typed “${esc(s.input)}”.</p>` : ''}${a[3] ? `<p>${esc(a[3])}</p>` : ''}
+          <div class="row" style="justify-content:center">${s.ok ? '<button class="btn primary" id="dr-next">Next →</button>'
+            : '<button class="btn" id="dr-miss">Still learning</button><button class="btn primary" id="dr-knew">I knew it (typo)</button>'}</div></div>`
+        : `<form class="drill-form" id="dr-form" autocomplete="off"><input class="search" id="dr-in" placeholder="${dir === 'am' ? 'Type the meaning…' : 'Type the acronym…'}" aria-label="Your answer" autocapitalize="off" spellcheck="false"><button class="btn primary">Check</button></form>
+          <div><button class="linkbtn" id="dr-reveal">Show answer</button></div>`}`;
+    const inp = $('#dr-in'); if (inp && view === 'practice') inp.focus({ preventScroll: true });
+    const nx = $('#dr-next') || $('#dr-knew'); if (nx && view === 'practice') nx.focus({ preventScroll: true });
+  }
+  $('#dr-foot').innerHTML = `<span>${drill.right} right of ${drill.tries} tried · ${drill.miss.size} marked to review · card ${Math.min(drill.pos + 1, pool.length)}/${pool.length}</span><span><button class="linkbtn" id="dr-list-btn">${$('#dr-list').hidden ? 'Show the full list' : 'Hide the list'}</button></span>`;
+}
+
+/* Practice hub: one focused challenge at a time */
+const PANELS = [
+  ['order', 'Put it in order', 'Tap the steps in the right order: lists the exam asks you to recite.', () => SEQUENCES.length + ' lists'],
+  ['blank', 'Fill the blank', 'Quotes, numbers and key words from memory.', () => CLOZE.length + ' blanks'],
+  ['tf', 'True or false?', 'A fast round of 10 statements built from the quiz bank, with the reason after each.', () => '10 per round'],
+  ['problems', 'Worked problems', 'Wrench time, ABC, contribution margin, gaps, bottlenecks: try, then reveal.', () => PROBLEMS.length + ' problems'],
+  ['apply', 'Apply it', 'Process-map shapes, Incoterms, and internal vs external profiles for the BA essay.', () => APPLY.reduce((n, s) => n + s.items.length, 0) + ' situations'],
+  ['drill', 'Acronym drill', 'The 35 highlighted terms, either direction.', () => ACRO.length + ' terms'],
+  ['hooks', 'Memory hooks', 'Short pictures and phrases that make the lists stick.', () => HOOKS.length + ' hooks'],
+  ['logi', 'Thursday presentation', 'Two spiral-bound copies, résumé bullet and consulting fee.', () => 'checklist']
+];
+const pr = { panel: null };
+function renderPractice() {
+  $('#pr').innerHTML = `
+    <div class="sec-head"><p class="eyebrow">Practice</p><h1>Pick one challenge</h1>
+      <p class="lede">Each takes about five minutes. Pulling answers out of memory is what makes them stick, so guess before you peek.</p></div>
+    <div class="hub" id="pr-hub">${PANELS.map(([id, name, desc, meta]) => `<button class="tile" data-panel="${id}"><span class="tile-name">${esc(name)}</span><span class="tile-desc">${esc(desc)}</span><span class="mode-meta">${esc(meta())}</span></button>`).join('')}</div>
+    <div id="pr-panel" hidden></div>`;
+}
+function openPanel(id) {
+  pr.panel = id;
+  const P = PANELS.find(x => x[0] === id), host = $('#pr-panel');
+  $('#pr-hub').hidden = !!id; host.hidden = !id;
+  $$('#pr .sec-head')[0].hidden = !!id;
+  if (!id) { host.innerHTML = ''; return; }
+  const back = `<div class="panel-top"><button class="btn sm ghost" data-panel="">← All challenges</button><span class="pill">${esc(P[1])}</span></div>`;
+  let body = '';
+  if (id === 'problems') body = `${PROBLEMS.map(p => `<article class="prob" id="prob-${p.id}"><p class="q-topic"><span class="tag">№ ${pad(p.topic)}</span>${esc(TOPIC[p.topic].t)}</p>
+        <h3>${esc(p.title)}</h3><span class="src">${esc(p.src)}</span>
+        <p class="ask">${esc(p.q)}</p>
+        <button class="btn sm" data-sol="${p.id}" aria-expanded="false">Show the solution</button>
+        <div class="sol" id="sol-${p.id}" hidden><dl>
+          <dt>Setup</dt><dd>${esc(p.setup)}</dd><dt>Units</dt><dd>${esc(p.units)}</dd>
+          <dt>Calculation</dt><dd><ol>${p.calc.map(c => `<li>${esc(c)}</li>`).join('')}</ol></dd>
+          <dt>Answer</dt><dd class="final">${esc(p.ans)}</dd></dl></div></article>`).join('')}`;
+  if (id === 'apply') body = APPLY.map(set => {
+        const choices = [...new Set(set.items.map(i => i[1]))];
+        return `<article class="app" id="app-${set.id}"><p class="q-topic"><span class="tag">№ ${pad(set.topic)}</span>${esc(TOPIC[set.topic].t)}</p>
+          <h3>${esc(set.title)}</h3><p class="ap-why">${esc(set.intro)}</p>
+          ${set.items.map((it, i) => `<div class="ap-item"><p class="ap-q">${i + 1}. ${esc(it[0])}</p>
+            <div class="ap-opts" role="group">${choices.map(c => `<button class="chip" data-ap="${set.id}:${i}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>
+            <p class="ap-why" id="apw-${set.id}-${i}" hidden></p></div>`).join('')}
+          <p class="ap-score" id="aps-${set.id}"></p>
+          ${set.model ? `<div class="model"><p>${esc(set.model)}</p><p>${esc(set.frame)}</p></div>` : ''}
+          <div class="row" style="margin-top:10px"><button class="linkbtn" data-ap-reset="${set.id}">Reset this set</button></div></article>`;
+      }).join('');
+  if (id === 'drill') {
+    const sets = { core: `35 highlighted terms`, extra: `Acronym deck extras (${ACRO_X.length})`, all: `Both (${ACRO.length + ACRO_X.length})` };
+    body = `<p class="ap-why">Typed answers are checked against the acronym sheet’s wording; capitals, hyphens and plurals don’t matter.</p>
+      <div class="drill">
+        <div class="drill-top">
+          <label class="field"><span>Set</span><select id="dr-set">${Object.entries(sets).map(([v, l]) => opt(v, l)).join('')}</select></label>
+          <label class="field"><span>Direction</span><select id="dr-dir">${opt('mix', 'Mixed')}${opt('am', 'Acronym → meaning')}${opt('ma', 'Meaning → acronym')}</select></label>
+          <button class="chip" id="dr-only" aria-pressed="${drill.only}">Only my misses</button>
+        </div>
+        <div class="drill-card" id="dr-card"></div>
+        <div class="drill-foot" id="dr-foot"></div>
+        <div class="acro-table" id="dr-list" hidden></div>
+      </div>`;
+  }
+  if (id === 'hooks') body = `<p class="ap-why">Memory aids written for this site, not class wording. Read one, look away, and say the list it unlocks.</p>
+    <div class="hooks">${HOOKS.map(([n, h]) => `<article class="hook"><p class="q-topic"><span class="tag">№ ${pad(n)}</span>${esc(TOPIC[n].t)}</p><p class="hook-text">${esc(h)}</p><button class="linkbtn" data-jump="${n}">Open the topic</button></article>`).join('')}</div>`;
+  if (id === 'logi') body = `<div class="logi"><dl>${LOGISTICS.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl></div>`;
+  if (id === 'order' || id === 'blank' || id === 'tf') body = `<div class="game" id="game"></div>`;
+  host.innerHTML = back + body;
+  if (id === 'drill') { $('#dr-set').value = drill.set; $('#dr-dir').value = drill.dir; renderDrillList(); drillBuild(); }
+  if (id === 'order') seqStart(seq.pick);
+  if (id === 'blank') clzStart();
+  if (id === 'tf') tfStart();
+  window.scrollTo(0, 0);
+}
+
+/* Put it in order */
+const seq = { pick: null, cur: null, left: [], done: [], miss: 0, best: store.get('seqBest', {}) };
+function seqStart(id) {
+  const s = id ? SEQUENCES.find(x => x[0] === id) : SEQUENCES[Math.floor(Math.random() * SEQUENCES.length)];
+  seq.cur = s; seq.pick = s[0]; seq.done = []; seq.miss = 0;
+  seq.left = shuffle(s[3].map((t, i) => i));
+  seqRender();
+}
+function seqRender() {
+  const s = seq.cur, total = s[3].length, fin = seq.done.length === total;
+  $('#game').innerHTML = `
+    <div class="seq-pick">${SEQUENCES.map(x => `<button class="chip" data-seq="${x[0]}" aria-pressed="${x[0] === s[0]}">${esc(x[2])}${seq.best[x[0]] === 0 ? ' ✓' : ''}</button>`).join('')}</div>
+    <div class="qcard">
+      <p class="q-topic"><span class="tag">№ ${pad(s[1])}</span>${esc(TOPIC[s[1]].t)}</p>
+      <h2 class="q-text">${esc(s[2])}</h2>
+      <ol class="seq-done">${seq.done.map(i => `<li>${esc(s[3][i])}</li>`).join('')}${fin ? '' : `<li class="seq-next">Tap step ${seq.done.length + 1} of ${total}</li>`}</ol>
+      ${fin ? `<div class="feedback ${seq.miss ? '' : 'ok'}" role="status"><p class="fb-title">${seq.miss ? `Done, with ${seq.miss} slip${seq.miss === 1 ? '' : 's'}` : '✓ Perfect order'}</p>
+          <p class="fb-why"><b>Memory hook:</b> ${esc(s[4])}</p>
+          <div class="row"><button class="btn" data-seq="${s[0]}">Again</button><button class="btn primary" data-seq="">Next list →</button></div></div>`
+        : `<div class="seq-pool">${seq.left.map(i => `<button class="opt seq-opt" data-step="${i}"><span class="opt-text">${esc(s[3][i])}</span></button>`).join('')}</div>`}
+    </div>
+    <p class="hint">${seq.miss} slip${seq.miss === 1 ? '' : 's'} so far · say the whole list out loud once you finish</p>`;
+}
+function seqTap(i, el) {
+  const want = seq.done.length;
+  if (i === want || seq.cur[3][i] === seq.cur[3][want]) {
+    seq.done.push(want); seq.left = seq.left.filter(x => x !== want);
+    if (seq.done.length === seq.cur[3].length) { const b = seq.best[seq.cur[0]]; if (b == null || seq.miss < b) { seq.best[seq.cur[0]] = seq.miss; store.set('seqBest', seq.best); } }
+    seqRender();
+  } else {
+    seq.miss++;
+    el.classList.add('is-bad'); el.disabled = true;
+    setTimeout(() => { if (el.isConnected) { el.classList.remove('is-bad'); el.disabled = false; } }, 650);
+    $('#game .hint').textContent = `${seq.miss} slip${seq.miss === 1 ? '' : 's'} so far · that isn’t step ${want + 1} yet`;
+  }
+}
+
+/* Fill the blank */
+const clz = { order: [], pos: 0, right: 0, shown: null };
+function clzRender() {
+  if (clz.pos >= clz.order.length) {
+    $('#game').innerHTML = `<div class="qcard"><h2 class="q-text">${clz.right} of ${clz.order.length} from memory</h2><p class="fb-why">Blanks you missed come back first next time you start.</p><div class="row"><button class="btn primary" id="clz-again">Go again</button></div></div>`;
+    return;
+  }
+  const c = CLOZE[clz.order[clz.pos]], sh = clz.shown;
+  const [pre, post] = c[1].split('___');
+  $('#game').innerHTML = `<div class="qcard">
+    <p class="q-topic"><span class="tag">№ ${pad(c[0])}</span>${esc(TOPIC[c[0]].t)}<span class="qz-pos" style="margin-left:auto">${clz.pos + 1} / ${clz.order.length}</span></p>
+    <h2 class="q-text cloze">${esc(pre)}<span class="blank${sh ? (sh.ok ? ' ok' : ' bad') : ''}">${sh ? esc(c[2]) : '?'}</span>${esc(post || '')}</h2>
+    ${sh ? `<div class="feedback ${sh.ok ? 'ok' : 'bad'}" role="status"><p class="fb-title">${sh.ok ? '✓ Got it' : sh.reveal ? 'The answer' : `✕ You wrote “${esc(sh.input)}”`}</p>
+        <div class="fb-actions"><button class="btn primary" id="clz-next">Next →</button></div></div>`
+      : `<form class="drill-form" id="clz-form" autocomplete="off" style="margin:0"><input class="search" id="clz-in" placeholder="Fill the blank…" aria-label="Missing word" autocapitalize="off" spellcheck="false"><button class="btn primary">Check</button></form>
+        <p style="margin:10px 0 0"><button class="linkbtn" id="clz-reveal">Show answer</button></p>`}
+  </div><p class="hint">${clz.right} right so far</p>`;
+  const f = $('#clz-in') || $('#clz-next'); if (f) f.focus({ preventScroll: true });
+}
+function clzCheck(reveal) {
+  if (clz.shown) return;
+  const c = CLOZE[clz.order[clz.pos]], input = reveal ? '' : $('#clz-in').value.trim();
+  if (!reveal && !input) return;
+  const ok = !reveal && [c[2], ...(c[3] || [])].some(x => norm(x) === norm(input));
+  if (ok) clz.right++;
+  else { const miss = new Set(store.get('clzMiss', [])); miss.add(clz.order[clz.pos]); store.set('clzMiss', [...miss]); }
+  clz.shown = { ok, reveal, input };
+  clzRender();
+}
+function clzNext() { clz.pos++; clz.shown = null; clzRender(); }
+// Missed blanks come first next time.
+function clzStart() {
+  const miss = new Set(store.get('clzMiss', []));
+  const rest = shuffle(CLOZE.map((_, i) => i).filter(i => !miss.has(i)));
+  clz.order = shuffle([...miss].filter(i => i < CLOZE.length)).concat(rest); store.set('clzMiss', []);
+  clz.pos = 0; clz.right = 0; clz.shown = null; clzRender();
+}
+
+/* True or false speed round */
+const tf = { items: [], pos: 0, right: 0, ans: null };
+function tfStart() {
+  tf.items = shuffle(QUESTIONS).slice(0, 10).map(q => { const truth = Math.random() < .5; const o = truth ? q.opts[0] : q.opts[1 + Math.floor(Math.random() * 3)]; return { q, o, truth }; });
+  tf.pos = 0; tf.right = 0; tf.ans = null; tfRender();
+}
+function tfRender() {
+  if (tf.pos >= tf.items.length) {
+    $('#game').innerHTML = `<div class="qcard"><h2 class="q-text">${tf.right} / ${tf.items.length}</h2><p class="fb-why">${tf.right >= 9 ? 'Sharp.' : tf.right >= 7 ? 'Good. Another round mixes new statements.' : 'Another round will shuffle in new ones. Misses also go to the quiz’s “Questions I’ve missed” pool.'}</p><div class="row"><button class="btn primary" id="tf-again">New round</button></div></div>`;
+    return;
+  }
+  const it = tf.items[tf.pos], a = tf.ans, ok = q => q.opts.find(o => o.ok);
+  $('#game').innerHTML = `<div class="pips">${tf.items.map((x, i) => `<i class="pip ${i < tf.pos ? (x.res ? 'ok' : 'bad') : i === tf.pos ? 'cur' : ''}"></i>`).join('')}</div>
+   <div class="qcard">
+    <p class="q-topic"><span class="tag">№ ${pad(it.q.n)}</span>${esc(TOPIC[it.q.n].t)}</p>
+    <p class="tf-q">${esc(it.q.q)}</p>
+    <h2 class="q-text">“${esc(it.o.text)}”</h2>
+    ${a == null ? `<div class="tf-btns"><button class="btn lg" data-tf="1">True <kbd>T</kbd></button><button class="btn lg" data-tf="0">False <kbd>F</kbd></button></div>`
+      : `<div class="feedback ${it.res ? 'ok' : 'bad'}" role="status"><p class="fb-title">${it.res ? '✓ Right' : '✕ Not this time'}: it’s ${it.truth ? 'true' : 'false'}</p>
+          <p class="fb-why">${esc(it.o.why)}</p>${it.truth ? '' : `<div class="fb-block ok"><span class="fb-label">Correct answer</span><p class="fb-ans">${esc(ok(it.q).text)}</p></div>`}
+          <div class="fb-actions"><button class="btn primary" id="tf-next">Next →</button></div></div>`}
+  </div><p class="hint">T / F to answer · Enter for next</p>`;
+  const nb = $('#tf-next'); if (nb) nb.focus({ preventScroll: true });
+}
+function tfAnswer(v) {
+  const it = tf.items[tf.pos]; if (!it || tf.ans != null) return;
+  tf.ans = v; it.res = v === it.truth;
+  if (it.res) { tf.right++; } else { missedBank.add(it.q.id); store.set('missed', [...missedBank]); }
+  tfRender();
+}
+function tfNext() { if (tf.ans == null) return; tf.pos++; tf.ans = null; tfRender(); }
+
+function renderDrillList() {
+  const p = drill.set === 'core' ? ACRO : drill.set === 'extra' ? ACRO_X : ACRO.concat(ACRO_X);
+  $('#dr-list').innerHTML = p.map(a => `<div><b>${esc(a[0])}</b> ${esc(a[1])}${a[3] ? ' *' : ''}</div>`).join('') +
+    (p.some(a => a[3]) ? `<div style="border:0;color:var(--ink-3);font-size:12.5px">* ${esc(p.filter(a => a[3]).map(a => a[0] + ': ' + a[3]).join(' '))}</div>` : '');
+}
+function apPick(key, choice, el) {
+  const [id, i] = key.split(':'), set = APPLY.find(s => s.id === id), it = set.items[+i];
+  const st = apState[id] = apState[id] || {};
+  if (st[i] != null) return;
+  const ok = choice === it[1];
+  st[i] = ok;
+  $$(`[data-ap="${key}"]`).forEach(b => { b.disabled = true; if (b.dataset.c === it[1]) b.classList.add('is-ok'); else if (b === el) b.classList.add('is-bad'); });
+  const w = $(`#apw-${id}-${i}`); w.hidden = false; w.textContent = (ok ? '✓ ' : `✕ It’s ${it[1]}. `) + it[2];
+  const vals = Object.values(st);
+  $('#aps-' + id).textContent = `${vals.filter(Boolean).length} of ${vals.length} right so far (${set.items.length} total)`;
+}
+
 /* ---------- Events ---------- */
 let quitTimer = null, resetTimer = null;
 document.addEventListener('click', e => {
   const el = e.target.closest('button, [data-jump]');
   if (!el) return;
   const d = el.dataset;
-  if (d.tab) { go(d.tab); return; }
+  if (d.tab) { if (d.tab === 'practice' && pr.panel) openPanel(''); go(d.tab); return; }
   if (d.jump) {
     if (view !== 'review') { go('review', false); requestAnimationFrame(() => jumpTo(d.jump)); }
     else jumpTo(d.jump);
@@ -814,7 +1307,35 @@ document.addEventListener('click', e => {
   if (d.mode) { qz.mode = d.mode; store.set('qzMode', qz.mode); qzSetup(); return; }
   if (d.len) { qz.len = d.len === 'all' ? 'all' : +d.len; store.set('qzLen', qz.len); qzSetup(); return; }
   if (d.k != null && el.classList.contains('opt')) { qzPick(+d.k); return; }
+  if (d.clQuiz) { const item = CHECKLIST.find(c => c[0] === +d.clQuiz); qz.mode = 'micro'; qz.scope = 'ta' + d.clQuiz; qz.taTopics = item[2]; qzStart(); return; }
+  if (d.pr) { const t = $('#' + d.pr); if (t) t.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); return; }
+  if (d.today) { fc.shuffled = false; syncShuffle(); fcSetScope(dueIds().length ? 'due' : 'all'); go('flashcards'); return; }
+  if (d.panel != null) { openPanel(d.panel); return; }
+  if (d.seq != null) { seqStart(d.seq); return; }
+  if (d.step != null) { seqTap(+d.step, el); return; }
+  if (d.tf != null) { tfAnswer(d.tf === '1'); return; }
+  if (d.sol) { const s = $('#sol-' + d.sol), open = s.hidden; s.hidden = !open; el.setAttribute('aria-expanded', open); el.textContent = open ? 'Hide the solution' : 'Show the solution'; return; }
+  if (d.ap) { apPick(d.ap, d.c, el); return; }
+  if (d.apReset) { delete apState[d.apReset]; const a = $('#app-' + d.apReset); $$('[data-ap]', a).forEach(b => { b.disabled = false; b.classList.remove('is-ok', 'is-bad'); }); $$('.ap-why[id]', a).forEach(w => { w.hidden = true; }); $('#aps-' + d.apReset).textContent = ''; return; }
   switch (el.id) {
+    case 'rv-expand': { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', on); el.textContent = on ? 'Close all' : 'Open all'; $$('.topic').forEach(d => { d.open = on; delete d.dataset.auto; }); break; }
+    case 'cl-open': cl.open = !cl.open; renderChecklist(); break;
+    case 'cl-gaps': cl.gaps = !cl.gaps; renderChecklist(); break;
+    case 'cl-reset':
+      if (el.classList.contains('armed')) { cl.done.clear(); store.set('taDone', []); el.classList.remove('armed'); el.textContent = 'Clear ticks'; renderChecklist(); }
+      else { el.classList.add('armed'); el.textContent = 'Click again to clear all ticks'; setTimeout(() => { el.classList.remove('armed'); el.textContent = 'Clear ticks'; }, 3500); }
+      break;
+    case 'dr-reveal': drillCheck(true); break;
+    case 'clz-reveal': clzCheck(true); break;
+    case 'clz-next': clzNext(); break;
+    case 'clz-again': clzStart(); break;
+    case 'tf-next': tfNext(); break;
+    case 'tf-again': tfStart(); break;
+    case 'dr-next': drillNext(); break;
+    case 'dr-knew': drillSelfGrade(true); break;
+    case 'dr-miss': drillSelfGrade(false); break;
+    case 'dr-only': drill.only = !drill.only; el.setAttribute('aria-pressed', drill.only); drillBuild(); break;
+    case 'dr-list-btn': $('#dr-list').hidden = !$('#dr-list').hidden; renderDrill(); break;
     case 'rv-exam': el.setAttribute('aria-pressed', el.getAttribute('aria-pressed') === 'true' ? 'false' : 'true'); applyFilter(); break;
     case 'fc-card': fcFlip(); break;
     case 'fc-prev': fcMove(-1); break;
@@ -853,9 +1374,16 @@ function syncShuffle() {
 document.addEventListener('change', e => {
   if (e.target.id === 'fc-scope') fcSetScope(e.target.value);
   if (e.target.id === 'qz-scope') { qz.scope = e.target.value; qzSetup(); }
+  if (e.target.dataset.cl) { const n = +e.target.dataset.cl; if (e.target.checked) cl.done.add(n); else cl.done.delete(n); store.set('taDone', [...cl.done]); renderChecklist(); renderToday(); }
+  if (e.target.id === 'dr-set') { drill.set = e.target.value; store.set('drSet', drill.set); renderDrillList(); drillBuild(); }
+  if (e.target.id === 'dr-dir') { drill.dir = e.target.value; store.set('drDir', drill.dir); drillBuild(); }
   if (e.target.id === 'rv-jump' && e.target.value) { jumpTo(e.target.value); e.target.value = ''; }
 });
 $('#rv-search').addEventListener('input', applyFilter);
+document.addEventListener('submit', e => {
+  if (e.target.id === 'dr-form') { e.preventDefault(); drillCheck(false); }
+  if (e.target.id === 'clz-form') { e.preventDefault(); clzCheck(false); }
+});
 
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
@@ -868,6 +1396,10 @@ document.addEventListener('keydown', e => {
     else if (e.key === 'ArrowLeft') { e.preventDefault(); fcMove(-1); }
     else if (e.key === '1') fcMark(false);
     else if (e.key === '2') fcMark(true);
+  } else if (view === 'practice' && pr.panel === 'tf') {
+    const k = e.key.toLowerCase();
+    if (tf.ans == null && (k === 't' || k === 'f')) { e.preventDefault(); tfAnswer(k === 't'); }
+    else if (tf.ans != null && (e.key === 'Enter' || e.key === 'ArrowRight') && !(onButton && e.target.id === 'tf-next')) { e.preventDefault(); tfNext(); }
   } else if (view === 'quiz' && qz.screen === 'question') {
     const it = qz.items[qz.idx];
     if (it.pick == null) {
@@ -884,6 +1416,9 @@ document.addEventListener('keydown', e => {
 /* ---------- Boot ---------- */
 renderReview();
 railSpy();
+renderChecklist();
+renderPractice();
+renderToday();
 fcFillScope();
 fcBuild();
 qzSetup();
